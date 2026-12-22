@@ -5,6 +5,7 @@ using DeskBox.Helpers;
 using DeskBox.Models;
 using DeskBox.Platform;
 using DeskBox.Services;
+using DeskBox.Services.Performance;
 using DeskBox.Services.Storage;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -828,7 +829,7 @@ public partial class WidgetViewModel
                 .ThenBy(item => item.SortOrder)
                 .ToList());
 
-        for (int start = 0; start < items.Count; start += IconHydrationBatchSize)
+        for (int start = 0; start < items.Count;)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (generation != Volatile.Read(ref _itemHydrationGeneration))
@@ -836,11 +837,15 @@ public partial class WidgetViewModel
                 return;
             }
 
-            await WaitForCompactTransitionHydrationPauseAsync(generation, cancellationToken);
+            await WaitForIconHydrationAsync(generation, cancellationToken);
+            if (_isDisposed || generation != Volatile.Read(ref _itemHydrationGeneration)) return;
             int batchStart = start;
             var batch = await RunOnHydrationCollectionThreadAsync(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                // A queued callback may cross the start of an animation. Leave
+                // the cursor here so we retry the same slice after the signal.
+                if (IconHydrationPaused) return null;
                 int signature = ComputeCurrentIconRequestSignature();
                 var slice = items.Skip(batchStart).Take(IconHydrationBatchSize)
                     .Where(item => Items.Contains(item) && NeedsIconDelivery(item, cooling, retryCooling))
@@ -855,6 +860,8 @@ public partial class WidgetViewModel
                     .Select(item => HydrateIconAsync(item, signature, cancellationToken))
                     .ToList();
             });
+            if (batch is null) continue;
+            start += IconHydrationBatchSize;
             if (batch.Count == 0) continue;
 
             // Drain what is ready without allowing a ninth request to start.
@@ -865,13 +872,13 @@ public partial class WidgetViewModel
                 bool delivered;
                 do
                 {
-                    await WaitForCompactTransitionHydrationPauseAsync(generation, cancellationToken);
+                    await WaitForIconHydrationAsync(generation, cancellationToken);
                     if (_isDisposed || generation != Volatile.Read(ref _itemHydrationGeneration)) return;
                     delivered = await RunOnHydrationCollectionThreadAsync(() =>
                     {
                         cancellationToken.ThrowIfCancellationRequested();
                         // A transition can start while this callback is queued.
-                        if (Volatile.Read(ref _compactTransitionHydrationPauseCount) > 0) return false;
+                        if (IconHydrationPaused) return false;
                         foreach (var (item, path, version, result) in ready)
                             SetItemIconOnCurrentThread(item, result, path, version, generation, cooling);
                         return true;
@@ -925,17 +932,15 @@ public partial class WidgetViewModel
         return ready;
     }
 
-    /// <summary>
-    /// A compact bounds-transition animation owns the UI thread's frame
-    /// budget. Holding a resolved batch here also holds the next batch's
-    /// bitmap decode, which the icon pipeline dispatches onto the UI thread.
-    /// </summary>
-    private async Task WaitForCompactTransitionHydrationPauseAsync(
+    private bool IconHydrationPaused => _compactHydration.IsPaused || IconHydrationGate.DesktopMotion.IsPaused;
+
+    // Recheck both signals after every resume. A drag or tray transition may have
+    // started while this particular widget was expanding (and vice versa).
+    private async Task WaitForIconHydrationAsync(
         int generation,
         CancellationToken cancellationToken)
     {
-        while (!_isDisposed &&
-            Volatile.Read(ref _compactTransitionHydrationPauseCount) > 0)
+        while (!_isDisposed && IconHydrationPaused)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (generation != Volatile.Read(ref _itemHydrationGeneration))
@@ -943,20 +948,19 @@ public partial class WidgetViewModel
                 return;
             }
 
-            await Task.Delay(
-                CompactTransitionHydrationPausePollMilliseconds,
-                cancellationToken);
+            await _compactHydration.WaitAsync(cancellationToken);
+            await IconHydrationGate.DesktopMotion.WaitAsync(cancellationToken);
         }
     }
 
     internal void PauseIconHydrationForCompactTransition()
     {
-        Interlocked.Increment(ref _compactTransitionHydrationPauseCount);
+        _compactHydration.Pause();
     }
 
     internal void ResumeIconHydrationAfterCompactTransition()
     {
-        Interlocked.Decrement(ref _compactTransitionHydrationPauseCount);
+        _compactHydration.Resume();
     }
 
     // Snapshot model state on the collection thread. Some entries only carry

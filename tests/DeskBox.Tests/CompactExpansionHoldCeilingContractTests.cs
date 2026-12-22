@@ -39,10 +39,12 @@ public sealed class CompactExpansionHoldCeilingContractTests
     }
 
     [Fact]
-    public void UrgentWarmup_PrimesWithAFullFrameBudget()
+    public void UrgentWarmup_UsesDisplayBudgetAndHigherNodeCeiling()
     {
         string source = Read("src/DeskBox/Views/WidgetWindowBase.Collapse.cs");
 
+        Assert.Contains("WidgetMotionPolicy.PrimeBudgetMs(", source, StringComparison.Ordinal);
+        Assert.Contains("WidgetCompactAnimationCoordinator.GetFrameBudgetMilliseconds(HWnd), urgent", source, StringComparison.Ordinal);
         Assert.Contains(
             "private const int CompactExpansionPrimeNodeBudgetUrgent = 192;",
             source,

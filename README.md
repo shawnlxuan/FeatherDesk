@@ -1,8 +1,12 @@
+# FeatherDesk
+
+An **unofficial performance fork** of [DeskBox](https://github.com/Tianyu199509/DeskBox/tree/e9185f35), independent of the upstream project and without its endorsement. Changes dated 2026-12-22 cover animation scheduling, icon loading and memory management. The source remains under [GPL-3.0-only](LICENSE).
+
+See the [design and verification notes in Chinese](docs/FeatherDesk.md). This branch is for source development only. All download links, screenshots, CI badges and service descriptions below refer to upstream. No FeatherDesk binaries have been released.
+
+## Upstream project notes
+
 <div align="center">
-
-<img src="docs/images/brand/logo-200.png" alt="DeskBox" width="80" />
-
-# DeskBox
 
 **An open-source, local-first Windows 10/11 desktop organizer with native-feeling WinUI 3 widgets and a declarative custom widget ecosystem.**
 

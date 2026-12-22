@@ -26,12 +26,10 @@ internal static class WidgetCompactAnimationCoordinator
     internal const int MaximumConcurrentBoundsTransitions = int.MaxValue;
 
     /// <summary>
-    /// How long a hover-pre-armed idle clock stays up without a real
-    /// registration. Hover intent precedes every capsule expansion, so a
-    /// short window keeps repeated hover/expand cycles warm without holding
-    /// the compositor clock boost at rest.
+    /// A scheduled hover may defer to finish layout. Release an abandoned
+    /// clock after that bounded wait, even when the pointer remains nearby.
     /// </summary>
-    internal const double PreArmLingerSeconds = 5;
+    private const int PreArmGraceMs = WidgetCompactExpansionReadinessPolicy.ExtendedDeadlineMilliseconds;
 
     private static readonly Dictionary<long, Action> FrameCallbacks = [];
     private static readonly Dictionary<long, FrameTarget> FrameTargets = [];
@@ -168,10 +166,17 @@ internal static class WidgetCompactAnimationCoordinator
     /// opening frames. Pointer-entered hover intent is the caller. The linger
     /// timer tears an unused clock back down.
     /// </summary>
-    internal static void PreArmFrameClock(IntPtr windowHandle)
+    internal static void PreArmFrameClock(IntPtr windowHandle, int dwellMs)
     {
+        TimeSpan lifetime = TimeSpan.FromMilliseconds(Math.Max(0, dwellMs) + (double)PreArmGraceMs);
         if (s_isRenderingSubscribed)
         {
+            if (s_isClockPreArmed && s_preArmLingerTimer is { } timer)
+            {
+                timer.Stop();
+                timer.Interval = lifetime;
+                timer.Start();
+            }
             return;
         }
 
@@ -206,7 +211,7 @@ internal static class WidgetCompactAnimationCoordinator
                 s_preArmLingerTimer.Tick += OnPreArmLingerTick;
             }
 
-            s_preArmLingerTimer.Interval = TimeSpan.FromSeconds(PreArmLingerSeconds);
+            s_preArmLingerTimer.Interval = lifetime;
             s_preArmLingerTimer.Start();
         }
         catch

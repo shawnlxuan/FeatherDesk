@@ -6,6 +6,7 @@ using System.Text;
 using DeskBox.Helpers;
 using DeskBox.Models;
 using DeskBox.Services;
+using DeskBox.Services.Performance;
 using Microsoft.Win32.SafeHandles;
 
 namespace DeskBox.Platform;
@@ -2989,7 +2990,10 @@ public static partial class Win32Helper
         }
     }
 
-    public static bool TrimWorkingSet()
+    public static bool TrimWorkingSet() =>
+        WorkingSetTrimCoordinator.Shared.TryTrim(TrimWorkingSetCore);
+
+    private static bool TrimWorkingSetCore()
     {
         try
         {

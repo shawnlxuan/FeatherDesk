@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using DeskBox.Platform;
 using DeskBox.Services;
+using DeskBox.Services.Performance;
 using Microsoft.UI.Dispatching;
 
 namespace DeskBox;
@@ -211,7 +212,7 @@ public partial class App
 
         EnsureQuiescenceWorkingSetTrimTimerCreated();
         _quiescenceWorkingSetTrimTimer!.Stop();
-        _quiescenceWorkingSetTrimTimer.Interval = nextDelay.Value;
+        _quiescenceWorkingSetTrimTimer.Interval = WorkingSetTrimCoordinator.Shared.NextCheck(nextDelay.Value);
         _quiescenceWorkingSetTrimTimer.Start();
     }
 
@@ -653,7 +654,7 @@ public partial class App
             activity);
         if (nextDelay is not null && _quiescenceWorkingSetTrimTimer is not null)
         {
-            _quiescenceWorkingSetTrimTimer.Interval = nextDelay.Value;
+            _quiescenceWorkingSetTrimTimer.Interval = WorkingSetTrimCoordinator.Shared.NextCheck(nextDelay.Value);
             _quiescenceWorkingSetTrimTimer.Start();
         }
     }

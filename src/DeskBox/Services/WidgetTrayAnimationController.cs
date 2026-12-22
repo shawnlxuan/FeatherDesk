@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using DeskBox.Helpers;
 using DeskBox.Models;
 using DeskBox.Platform;
+using DeskBox.Services.Performance;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
@@ -31,7 +32,11 @@ public sealed record WidgetTrayAnimationProfile(
     float HideEndRotation = 0f,
     double CenterAnchorX = 0.5,
     double CenterAnchorY = 0.5,
-    string? WipeDirection = null);
+    string? WipeDirection = null)
+{
+    // Keep the physical offsets for directional stagger ordering and fallback.
+    internal Vector2 VisualSlideDip { get; init; }
+}
 
 public sealed class WidgetTrayAnimationController : IDisposable
 {
@@ -450,7 +455,10 @@ public sealed class WidgetTrayAnimationController : IDisposable
                     shortX, shortY,
                     SoftOpacity, SoftOpacity,
                     SoftScale, SoftScale,
-                    durationMs, true);
+                    durationMs, true)
+                {
+                    VisualSlideDip = WidgetMotionPolicy.ShortSlide(shortX, shortY, dpiScale)
+                };
             }
         }
     }
@@ -705,22 +713,24 @@ public sealed class WidgetTrayAnimationController : IDisposable
         string easingIntensity,
         Action completed,
         Action? failed = null,
-        int delayMs = 0)
+        int delayMs = 0,
+        Vector2 visualSlideDip = default)
     {
         try
         {
         int clampedDelayMs = Math.Max(0, delayMs);
+        bool visualSlide = visualSlideDip != Vector2.Zero && durationMs > 1;
         _log(
             $"SharedAnimateStart mode={(isShowing ? "show" : "hide")} gen={generation} durationMs={durationMs} delayMs={clampedDelayMs} " +
             $"windowOffset=({fromOffsetX:F0},{fromOffsetY:F0})->({toOffsetX:F0},{toOffsetY:F0})");
         Stop();
         if (_targetPosition is null)
         {
-            PrepareVisualState(fromOffsetX, fromOffsetY, fromOpacity, fromScale);
+            PrepareVisualState(visualSlide ? 0 : fromOffsetX, visualSlide ? 0 : fromOffsetY, fromOpacity, fromScale);
         }
         else
         {
-            ApplyWindowOffset(fromOffsetX, fromOffsetY);
+            ApplyWindowOffset(visualSlide ? 0 : fromOffsetX, visualSlide ? 0 : fromOffsetY);
         }
 
         var visual = GetCachedRootVisual();
@@ -765,6 +775,29 @@ public sealed class WidgetTrayAnimationController : IDisposable
 
         StartTiltAnimation(visual, compositor, easing, duration, isShowing);
         StartWipeAnimation(visual, compositor, easing, duration, isShowing, delay);
+
+        if (visualSlide)
+        {
+            try
+            {
+                Vector3 delta = new(visualSlideDip, 0);
+                var offset = _compositionResources.GetVector3(compositor, WidgetAnimationTemplate.TrayOffset);
+                offset.DelayTime = delay;
+                offset.DelayBehavior = Microsoft.UI.Composition.AnimationDelayBehavior.SetInitialValueBeforeDelay;
+                offset.Duration = duration;
+                offset.InsertKeyFrame(0, isShowing ? delta : Vector3.Zero);
+                offset.InsertKeyFrame(1, isShowing ? Vector3.Zero : delta, easing);
+                visual.StartAnimation("Offset", offset);
+                fromOffsetX = fromOffsetY = toOffsetX = toOffsetY = 0;
+            }
+            catch (Exception ex)
+            {
+                _log($"Visual slide unavailable, using native positions: {ex.GetType().Name}");
+                visual.StopAnimation("Offset");
+                visual.Offset = Vector3.Zero;
+                ApplyWindowOffset(fromOffsetX, fromOffsetY);
+            }
+        }
 
         // Position frames are owned by the batch driver from here on.
         var basePosition = _targetPosition ?? GetCurrentBasePosition();
@@ -1474,6 +1507,7 @@ public sealed class WidgetTrayAnimationController : IDisposable
     {
         visual.StopAnimation("CenterPoint");
         visual.StopAnimation("Offset");
+        visual.Offset = Vector3.Zero;
         visual.StopAnimation("Opacity");
         visual.StopAnimation("Scale");
         visual.StopAnimation("RotationAngleInDegrees");

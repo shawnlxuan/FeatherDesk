@@ -8,6 +8,7 @@ internal enum WidgetAnimationTemplate
 {
     TrayOpacity,
     TrayScale,
+    TrayOffset,
     CompactOpacity,
     CompactScale,
     CompactTranslation,

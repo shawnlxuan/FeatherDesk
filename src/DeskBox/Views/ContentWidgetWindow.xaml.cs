@@ -1204,8 +1204,8 @@ private bool PrepareTrayShowAnimationCore(bool restoreBoundsForCurrentTopology)
                 $"boundsRestored={boundsRestored} effect={options.Effect} " +
                 $"speed={options.Speed} enabled={profile.IsEnabled} durationMs={profile.DurationMs}");
             TrayAnimation.PrepareVisualState(
-                profile.ShowOffsetX,
-                profile.ShowOffsetY,
+                profile.VisualSlideDip == default ? profile.ShowOffsetX : 0,
+                profile.VisualSlideDip == default ? profile.ShowOffsetY : 0,
                 profile.ShowStartOpacity,
                 profile.ShowStartScale);
         }, CompleteTrayShowWithoutAnimation,

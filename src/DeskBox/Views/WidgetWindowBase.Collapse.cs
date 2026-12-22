@@ -6,6 +6,7 @@ using DeskBox.Helpers;
 using DeskBox.Models;
 using DeskBox.Platform;
 using DeskBox.Services;
+using DeskBox.Services.Performance;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -57,15 +58,8 @@ public abstract partial class WidgetWindowBase
     private const int CompactExpansionUrgentWarmupRetryDelayMs = 48;
     private const int CompactExpansionWarmupSpacingMs = 24;
     private const int CompactExpansionPrimeNodeBudget = 48;
-    private const double CompactExpansionPrimeTimeBudgetMs = 4;
-    // The urgent lane (pointer waiting on the capsule, or a hosted-content
-    // swap's imminent re-entry) primes with a whole frame budget instead of
-    // a quarter of one: a switched-in member's tree primes in one or two
-    // slices (~60-90 ms) instead of ~20 (~930 ms at 48 nodes/slice), so the
-    // re-entry expand does not sit in the readiness hold while the slice
-    // queue drains (2026-10-20 group tab-switch hover delay).
+    // Node ceilings supplement the per-display time budget even for cheap trees.
     private const int CompactExpansionPrimeNodeBudgetUrgent = 192;
-    private const double CompactExpansionPrimeTimeBudgetUrgentMs = 16;
     private const int CompactHoverRecoveryProbeMs = 120;
     internal const int PostCollapseSoftTrimDelayMs = 15_000;
     internal const int PostCollapseHibernationDelayMs = 90_000;
@@ -169,6 +163,7 @@ public abstract partial class WidgetWindowBase
     private int _perfPeakConcurrent;
     private bool _perfLayoutHooksAttached;
     private string? _pendingCompactPerfLine;
+    private CompactExpansionTrace? _activeHoverTrace;
     private double _compactWarmupRenderBeginElapsedMs;
     private int _compactWarmupRenderFramesRemaining;
     private TaskCompletionSource<bool>? _compactWarmupFramesCommitted;
@@ -232,7 +227,8 @@ public abstract partial class WidgetWindowBase
         bool AllowDuringInteraction,
         bool RequireHoverEligibility,
         bool AllowInteractionRegionDwell,
-        long RequestedAtTimestamp);
+        long RequestedAtTimestamp,
+        CompactExpansionTrace? Trace);
 
     private bool IsCompactExpansionReady =>
         WidgetCompactWarmupPolicy.IsExpansionReady(_isCompactExpansionWarmed, IsCollapsedContentHibernated);
@@ -1582,13 +1578,12 @@ public abstract partial class WidgetWindowBase
                 _compactExpansionPrimeQueue.Enqueue(bodyRoot);
             }
         }
+        double timeBudgetMs = WidgetMotionPolicy.PrimeBudgetMs(
+            WidgetCompactAnimationCoordinator.GetFrameBudgetMilliseconds(HWnd), urgent);
         long started = Stopwatch.GetTimestamp();
         int nodeBudget = urgent
             ? CompactExpansionPrimeNodeBudgetUrgent
             : CompactExpansionPrimeNodeBudget;
-        double timeBudgetMs = urgent
-            ? CompactExpansionPrimeTimeBudgetUrgentMs
-            : CompactExpansionPrimeTimeBudgetMs;
         int visited = 0;
         while (_compactExpansionPrimeQueue.Count > 0)
         {
@@ -2868,9 +2863,8 @@ public abstract partial class WidgetWindowBase
         _isPointerOverCompactMoveHandle = false;
         _isPointerOverCompactActions = false;
         CancelTimer(ref _collapseLeaveTimer);
-        // Hover intent precedes every expansion; start paying the shared
-        // animation clock's cold-start cost here instead of on frame one.
-        WidgetCompactAnimationCoordinator.PreArmFrameClock(HWnd);
+        // Prime content for click and hover alike. Only a scheduled hover
+        // expansion needs the display clock before an actual input gesture.
         QueueCompactExpansionWarmup(urgent: true);
         ScheduleCompactHoverIntentPrewarmIfNeeded();
         TryScheduleCompactHoverExpansion();
@@ -2940,7 +2934,6 @@ public abstract partial class WidgetWindowBase
         MarkCompactRoutedPointerActivity();
         _isPointerOverCompactActions = true;
         CancelTimer(ref _collapseHoverTimer);
-        WidgetCompactAnimationCoordinator.PreArmFrameClock(HWnd);
         QueueCompactExpansionWarmup(urgent: true);
         UpdateCompactViewState();
         TryScheduleCompactHoverExpansion(
@@ -2962,8 +2955,6 @@ public abstract partial class WidgetWindowBase
         if (_targetCollapsed)
         {
             _compactState = WidgetCompactState.Collapsed;
-            WidgetCompactAnimationCoordinator.PreArmFrameClock(HWnd);
-            QueueCompactExpansionWarmup(urgent: true);
         }
         UpdateCompactViewState();
         // The identity strip is drag-only. Hover expansion begins only after
@@ -3025,7 +3016,10 @@ public abstract partial class WidgetWindowBase
         _collapseHoverTimerAllowsInteractionRegionDwell =
             scheduledForInteractionRegion;
         _compactState = WidgetCompactState.ExpandPending;
-        WidgetCompactAnimationCoordinator.PreArmFrameClock(HWnd);
+        var trace = PerformanceLogger.IsEnabled
+            ? new CompactExpansionTrace(Stopwatch.GetTimestamp(), effectiveDelay)
+            : null;
+        WidgetCompactAnimationCoordinator.PreArmFrameClock(HWnd, effectiveDelay);
         // The hover dwell is otherwise dead time. Starting the pointer-
         // promoted warm-up now lets a cold capsule finish its expanded
         // layout inside the dwell instead of inside the readiness deadline.
@@ -3048,6 +3042,7 @@ public abstract partial class WidgetWindowBase
                         scheduledForInteractionRegion) &&
                     IsPointerRoutedToThisWindow())
                 {
+                    trace?.Request(Stopwatch.GetTimestamp());
                     PerformanceLogger.Mark(
                         "CompactHoverExpandRequested",
                         $"region={(scheduledForInteractionRegion ? "interaction" : "body")} " +
@@ -3058,7 +3053,8 @@ public abstract partial class WidgetWindowBase
                         animate: true,
                         requireHoverEligibility: true,
                         allowInteractionRegionHoverEligibility:
-                            scheduledForInteractionRegion);
+                            scheduledForInteractionRegion,
+                        hoverTrace: trace);
                 }
             });
     }
@@ -3636,7 +3632,8 @@ public abstract partial class WidgetWindowBase
         bool allowInteractionRegionHoverEligibility = false,
         bool bypassExpansionReadiness = false,
         WidgetCompactTransitionReason transitionReason =
-            WidgetCompactTransitionReason.Interaction)
+            WidgetCompactTransitionReason.Interaction,
+        CompactExpansionTrace? hoverTrace = null)
     {
         if (!_collapseInitialized || IsClosing ||
             !WidgetCompactInteractionPolicy.CanChangeCollapsedState(
@@ -3783,7 +3780,8 @@ public abstract partial class WidgetWindowBase
                 durationMs,
                 allowDuringInteraction,
                 requireHoverEligibility,
-                allowInteractionRegionHoverEligibility);
+                allowInteractionRegionHoverEligibility,
+                hoverTrace);
             return;
         }
 
@@ -3945,7 +3943,8 @@ public abstract partial class WidgetWindowBase
             animate ? (collapsed ? ResolveCompactTransitionDuration(durationMs) : plannedExpandDurationMs) : 0,
             transitionAnchor,
             transitionPivot,
-            deferExpandedContentHydration);
+            deferExpandedContentHydration,
+            hoverTrace);
     }
 
     private RectInt32 ResolvePersistedExpandedHostBounds()
@@ -3972,7 +3971,8 @@ public abstract partial class WidgetWindowBase
         int? durationMs,
         bool allowDuringInteraction,
         bool requireHoverEligibility,
-        bool allowInteractionRegionDwell)
+        bool allowInteractionRegionDwell,
+        CompactExpansionTrace? hoverTrace)
     {
         long generation = ++_compactExpansionRequestGeneration;
         // A re-request while an identical deferral is already parked must
@@ -3992,7 +3992,8 @@ public abstract partial class WidgetWindowBase
             allowDuringInteraction,
             requireHoverEligibility,
             allowInteractionRegionDwell,
-            requestedAt);
+            requestedAt,
+            _pendingCompactExpansion?.Trace ?? hoverTrace);
         _compactState = WidgetCompactState.ExpandPending;
         UpdateCompactViewState();
 
@@ -4092,7 +4093,8 @@ public abstract partial class WidgetWindowBase
             requireHoverEligibility: request.RequireHoverEligibility,
             allowInteractionRegionHoverEligibility:
                 request.AllowInteractionRegionDwell,
-            bypassExpansionReadiness: true);
+            bypassExpansionReadiness: true,
+            hoverTrace: request.Trace);
     }
 
     private void CancelPendingCompactExpansion()
@@ -4110,7 +4112,8 @@ public abstract partial class WidgetWindowBase
         int durationMs,
         WidgetCompactExpansionAnchor? expansionAnchor = null,
         PointInt32 expansionPivot = default,
-        bool deferContentHydration = false)
+        bool deferContentHydration = false,
+        CompactExpansionTrace? hoverTrace = null)
     {
         bool redirectedMidFlight = _isCollapseAnimationRendering || _isShellTransitionActive;
         double remainingShare = 1.0;
@@ -4173,9 +4176,11 @@ public abstract partial class WidgetWindowBase
             deferContentPresentation: effectiveDeferContentHydration);
         _perfFreezeLayoutMs = Stopwatch.GetElapsedTime(perfFreezeStart).TotalMilliseconds;
         long generation = ++_collapseAnimationGeneration;
+        _activeHoverTrace = hoverTrace;
 
         if (isInstantTransition)
         {
+            hoverTrace?.Prepared(Stopwatch.GetTimestamp());
             // Instant transition: no rendering frames will fire, so apply
             // the backdrop synchronously (no animation to stutter).
             if (!collapsed)
@@ -4232,6 +4237,7 @@ public abstract partial class WidgetWindowBase
         // query, border visuals, and composition animation starts above used
         // to consume the opening progress, skipping the first eased frames.
         _collapseAnimationStarted = Stopwatch.GetTimestamp();
+        hoverTrace?.Prepared(_collapseAnimationStarted);
         _perfPrepareShellMs = Stopwatch.GetElapsedTime(perfShellPrepStart, _collapseAnimationStarted).TotalMilliseconds;
         PerformanceLogger.Mark(
             "CompactBoundsTransitionPrep",
@@ -4365,6 +4371,7 @@ public abstract partial class WidgetWindowBase
                 workMs);
             if (boundsChanged)
             {
+                if (_activeHoverTrace is { } trace) trace.Commit(timestamp);
                 _collapseAnimationLastCommittedBounds = bounds;
                 _compactAnimationFrameTracker?.RecordBoundsUpdate(timestamp, workMs);
             }
@@ -4483,6 +4490,7 @@ public abstract partial class WidgetWindowBase
             WidgetShellControl.ClearCompactBitmaps();
             StopCompactHoverRecoveryProbe();
             ApplyBackdropPreference();
+            _activeHoverTrace?.Settled(Stopwatch.GetTimestamp());
             if (UsesSmartCollapseBehavior() && !_isSmartPinnedOpen)
             {
                 ScheduleSmartCollapse(SmartCollapseProbeMs);
@@ -4496,6 +4504,7 @@ public abstract partial class WidgetWindowBase
 
             _isCompactExpansionWarmed = true;
             _compactExpansionWorkingSetEpoch = App.WorkingSetTrimEpoch;
+            FinishHoverTrace(generation);
         }
 
         OnCompactExpansionReady();
@@ -4596,6 +4605,7 @@ public abstract partial class WidgetWindowBase
         }
 
         double hydrateMs = Stopwatch.GetElapsedTime(hydrateStarted).TotalMilliseconds;
+        FinishHoverTrace(transitionGeneration);
         PerformanceLogger.Mark(
             "CompactDeferredContentHydrated",
             $"hydrateMs={hydrateMs:F1} hasContent={WidgetShellControl.ShellContent is not null} " +
@@ -4604,6 +4614,15 @@ public abstract partial class WidgetWindowBase
             $"[CompactPerf] DeferredContentHydrated kind={Config.WidgetKind} id={Config.Id} " +
             $"hydrateMs={hydrateMs:F1} hasContent={WidgetShellControl.ShellContent is not null}");
         OnCompactExpansionReady();
+    }
+
+    private void FinishHoverTrace(long generation)
+    {
+        if (generation != _collapseAnimationGeneration || _activeHoverTrace is not { } trace) return;
+        _activeHoverTrace = null;
+        PerformanceLogger.Mark("CompactHoverTimeline", trace.Format(
+            Stopwatch.GetTimestamp(), App.WorkingSetTrimEpoch,
+            CompositorPressureCoordinator.Current.VisibleIndependentWindowCount));
     }
 
     private void CancelDeferredExpandedContentHydration()

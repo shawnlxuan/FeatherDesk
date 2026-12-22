@@ -239,6 +239,17 @@ public sealed class WidgetTrayAdaptiveMotionTests
     }
 
     [Fact]
+    public void NativeTransaction_ReusesOnlyActiveResultSlotsOnFallback()
+    {
+        bool[] results = [false, false, false];
+        WidgetTrayWindowPositionCommitter.CommitInto(Positions, results, new FakeNativeApi());
+        Assert.Equal(new[] { true, true, false }, results);
+        var retry = new FakeNativeApi { FailBegin = true, FailedSetWindow = new IntPtr(1) };
+        WidgetTrayWindowPositionCommitter.CommitInto([Positions[0]], results, retry);
+        Assert.Equal(new[] { false, true, false }, results);
+    }
+
+    [Fact]
     public void FailedDefer_DoesNotEndInvalidTransaction_AndRetriesEveryWindow()
     {
         var api = new FakeNativeApi { FailDeferAt = 2, FailedSetWindow = new IntPtr(2) };

@@ -3,6 +3,7 @@
 using System.Diagnostics;
 using DeskBox.Helpers;
 using DeskBox.Platform;
+using DeskBox.Services.Performance;
 
 namespace DeskBox.Services;
 
@@ -71,19 +72,24 @@ internal static class WidgetTrayWindowPositionCommitter
 
     public static bool[] Commit(IReadOnlyList<WidgetTrayWindowPosition> positions, INativeApi? api = null)
     {
-        api ??= SystemApi;
         var results = new bool[positions.Count];
-        if (positions.Count == 0)
-        {
-            return results;
-        }
+        CommitInto(positions, results, api);
+        return results;
+    }
+
+    internal static void CommitInto(
+        IReadOnlyList<WidgetTrayWindowPosition> positions, Span<bool> results, INativeApi? api = null)
+    {
+        results = results[..positions.Count];
+        if (positions.Count == 0) return;
+        api ??= SystemApi;
 
         IntPtr transaction = api.Begin(positions.Count);
         if (transaction != IntPtr.Zero)
         {
-            foreach (var position in positions)
+            for (int i = 0; i < positions.Count; i++)
             {
-                transaction = api.Defer(transaction, position);
+                transaction = api.Defer(transaction, positions[i]);
                 if (transaction == IntPtr.Zero)
                 {
                     // DeferWindowPos destroys the transaction on failure. Do
@@ -94,8 +100,8 @@ internal static class WidgetTrayWindowPositionCommitter
 
             if (transaction != IntPtr.Zero && api.End(transaction))
             {
-                Array.Fill(results, true);
-                return results;
+                results.Fill(true);
+                return;
             }
         }
 
@@ -105,7 +111,6 @@ internal static class WidgetTrayWindowPositionCommitter
         {
             results[i] = api.Set(positions[i]);
         }
-        return results;
     }
 }
 
@@ -133,9 +138,12 @@ public sealed class WidgetTrayBatchAnimationDriver
     private readonly Action<string> _warnLog;
     private readonly Func<Action, Func<double>, IDisposable>? _registerFrame;
     private readonly Func<WidgetTrayBatchAnimationEntry, double> _getFrameBudget;
-    private readonly Func<IReadOnlyList<WidgetTrayWindowPosition>, bool[]> _commitPositions;
+    private readonly Func<IReadOnlyList<WidgetTrayWindowPosition>, bool[]>? _commitPositions;
+    private bool[] _moveResults = [];
     private readonly Func<long> _getTimestamp;
     private readonly Func<TimeSpan, Action, IDisposable>? _scheduleDeadline;
+    private readonly IconHydrationGate? _hydrationGate;
+    private long? _compositionStart;
     private long? _startedTimestamp;
     private double _durationMs = 1;
     private double _maxStaggerDelayMs;
@@ -154,22 +162,24 @@ public sealed class WidgetTrayBatchAnimationDriver
             null,
             entry => WidgetCompactAnimationCoordinator.GetFrameBudgetMillisecondsForPoint(
                 entry.RefreshAnchorX ?? entry.BaseX, entry.RefreshAnchorY ?? entry.BaseY),
-            positions => WidgetTrayWindowPositionCommitter.Commit(positions),
+            null,
             Stopwatch.GetTimestamp,
             log,
             WidgetCompactAnimationCoordinator.ScheduleDeadline,
-            App.Log)
+            App.Log,
+            IconHydrationGate.DesktopMotion)
     {
     }
 
     internal WidgetTrayBatchAnimationDriver(
         Func<Action, Func<double>, IDisposable>? registerFrame,
         Func<WidgetTrayBatchAnimationEntry, double> getFrameBudget,
-        Func<IReadOnlyList<WidgetTrayWindowPosition>, bool[]> commitPositions,
+        Func<IReadOnlyList<WidgetTrayWindowPosition>, bool[]>? commitPositions,
         Func<long> getTimestamp,
         Action<string>? log = null,
         Func<TimeSpan, Action, IDisposable>? scheduleDeadline = null,
-        Action<string>? warnLog = null)
+        Action<string>? warnLog = null,
+        IconHydrationGate? hydrationGate = null)
     {
         _registerFrame = registerFrame;
         _getFrameBudget = getFrameBudget;
@@ -178,6 +188,7 @@ public sealed class WidgetTrayBatchAnimationDriver
         _log = log ?? (_ => { });
         _warnLog = warnLog ?? _log;
         _scheduleDeadline = scheduleDeadline;
+        _hydrationGate = hydrationGate;
     }
 
     public bool IsRunning => _isRunning;
@@ -283,15 +294,33 @@ public sealed class WidgetTrayBatchAnimationDriver
             TaskCreationOptions.RunContinuationsAsynchronously);
         _idleTask = _idleCompletion.Task;
         _isRunning = true;
+        _hydrationGate?.Pause();
         try
         {
-            StartFrameClock();
-            int deadlineMs = Math.Max(
-                MinimumDeadlineMilliseconds,
-                (int)Math.Ceiling(_durationMs + _maxStaggerDelayMs) + DeadlineGraceMilliseconds);
-            _deadlineRegistration = _scheduleDeadline?.Invoke(
-                TimeSpan.FromMilliseconds(deadlineMs),
-                OnBatchDeadlineExpired);
+            int duration = (int)Math.Ceiling(_durationMs + _maxStaggerDelayMs);
+            // Opacity, scale, wipe and visual-only slides already run on the
+            // compositor. No HWND positions to submit, so wake the UI just once.
+            // Keep the frame path when a real frame barrier was requested.
+            Task run = _idleTask;
+            if (_scheduleDeadline is not null && _remainingDelayFrames == 0 &&
+                _motionStates.Values.All(static state => state.IsStationary))
+            {
+                _compositionStart = _getTimestamp();
+                _deadlineRegistration = _scheduleDeadline(TimeSpan.FromMilliseconds(duration), () =>
+                {
+                    if (_isRunning && ReferenceEquals(run, _idleTask)) FinishBatch();
+                });
+            }
+            else
+            {
+                StartFrameClock();
+                int deadlineMs = Math.Max(MinimumDeadlineMilliseconds, duration + DeadlineGraceMilliseconds);
+                _deadlineRegistration = _scheduleDeadline?.Invoke(
+                    TimeSpan.FromMilliseconds(deadlineMs), () =>
+                    {
+                        if (ReferenceEquals(run, _idleTask)) OnBatchDeadlineExpired();
+                    });
+            }
         }
         catch
         {
@@ -310,7 +339,16 @@ public sealed class WidgetTrayBatchAnimationDriver
     private void StartFrameClock()
     {
         StopFrameClock();
-        double Budget() => _entries.Select(_getFrameBudget).DefaultIfEmpty(1000d / 60).Min();
+        double Budget()
+        {
+            double budget = double.PositiveInfinity;
+            foreach (var entry in _entries)
+            {
+                if (!_motionStates[entry].IsStationary)
+                    budget = Math.Min(budget, _getFrameBudget(entry));
+            }
+            return double.IsFinite(budget) ? budget : 1000d / 60;
+        }
         _frameRegistration = _registerFrame is null
             ? WidgetCompactAnimationCoordinator.Register(OnRenderingFrame, Budget, OnFrameClockFault)
             : _registerFrame(OnRenderingFrame, Budget);
@@ -521,10 +559,21 @@ public sealed class WidgetTrayBatchAnimationDriver
         }
 
         long started = Stopwatch.GetTimestamp();
-        bool[] results = _commitPositions(moves);
+        bool[] results;
+        if (_commitPositions is null)
+        {
+            // The active subset changes with pacing. Only read the slots written this frame.
+            if (_moveResults.Length < moves.Count) _moveResults = new bool[_entries.Count];
+            results = _moveResults;
+            WidgetTrayWindowPositionCommitter.CommitInto(moves, results);
+        }
+        else
+        {
+            results = _commitPositions(moves);
+        }
         double workMs = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
         bool allCommitted = true;
-        for (int i = 0; i < results.Length; i++)
+        for (int i = 0; i < moves.Count; i++)
         {
             participants[i].State.Pacing.RecordSubmission(nowMs, workMs);
             if (results[i])
@@ -596,6 +645,17 @@ public sealed class WidgetTrayBatchAnimationDriver
 
     private void ReportFrameMetrics(string outcome)
     {
+        if (_compositionStart is long start)
+        {
+            // Measure scheduling latency only. No presentation timestamps are available here.
+            double elapsedMs = Stopwatch.GetElapsedTime(start, _getTimestamp()).TotalMilliseconds;
+            string details = $"mode={(_isShowing ? "show" : "hide")} outcome={outcome} " +
+                $"participants={_entries.Count} plannedMs={_durationMs + _maxStaggerDelayMs:F0} " +
+                $"elapsedMs={elapsedMs:F1}";
+            PerformanceLogger.Mark("TrayCompositionBatch", details);
+            _log($"[TrayCompositionBatch] {details}");
+            return;
+        }
         WidgetTrayAnimationFrameTracker? tracker = _frameTracker;
         _frameTracker = null;
         WidgetTrayAnimationDiagnostics.Report(
@@ -609,6 +669,7 @@ public sealed class WidgetTrayBatchAnimationDriver
 
     private void StopCore(Exception? failure = null)
     {
+        if (_isRunning) _hydrationGate?.Resume();
         _deadlineRegistration?.Dispose();
         _deadlineRegistration = null;
         TaskCompletionSource? idleCompletion = _idleCompletion;
@@ -618,6 +679,7 @@ public sealed class WidgetTrayBatchAnimationDriver
         _motionStates.Clear();
         _pendingMoves.Clear();
         _pendingParticipants.Clear();
+        _compositionStart = null;
         _startedTimestamp = null;
         _frameTracker = null;
         StopFrameClock();

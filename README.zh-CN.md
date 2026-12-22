@@ -1,8 +1,12 @@
+# FeatherDesk
+
+这是基于 [DeskBox](https://github.com/Tianyu199509/DeskBox/tree/e9185f35) 的**非官方性能实验分支**，与原作者及官方团队无关联，也未获其背书。2026-12-22 修改了动画、图标加载和内存调度，沿用 [GPL-3.0-only](LICENSE)。
+
+请先阅读[重构说明和验证方法](docs/FeatherDesk.md)。此分支只提供开发源码，未发布安装包。下方的下载链接、截图、CI 徽章和服务说明均来自上游项目，仅作原版资料参考。
+
+## 上游项目说明
+
 <div align="center">
-
-<img src="docs/images/brand/logo-200.png" alt="DeskBox" width="80" />
-
-# DeskBox
 
 **开源、本地优先的 Windows 10/11 桌面整理工具，提供原生质感的 WinUI 3 格子与自定义组件生态。**
 

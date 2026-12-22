@@ -65,7 +65,8 @@ public sealed partial class ContentWidgetWindow
                 NotifyVisibleContentRevealCompleted();
             },
             failed: NotifyVisibleContentRevealCompleted,
-            delayMs: delayMs);
+            delayMs: delayMs,
+            visualSlideDip: profile.VisualSlideDip);
     }
 
     public WidgetTrayBatchAnimationEntry? BeginSharedTrayHideAnimation(int delayMs = 0)
@@ -107,7 +108,8 @@ public sealed partial class ContentWidgetWindow
                 }
             },
             failed: CompleteTrayHideAnimation,
-            delayMs: delayMs);
+            delayMs: delayMs,
+            visualSlideDip: profile.VisualSlideDip);
     }
 
     private void PlayTrayRaiseAnimation()

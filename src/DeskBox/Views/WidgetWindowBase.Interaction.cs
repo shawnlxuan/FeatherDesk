@@ -4,6 +4,7 @@ using DeskBox.Helpers;
 using DeskBox.Models;
 using DeskBox.Platform;
 using DeskBox.Services;
+using DeskBox.Services.Performance;
 using Microsoft.UI;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Composition.SystemBackdrops;
@@ -405,8 +406,12 @@ public abstract partial class WidgetWindowBase
                 InitialWindowSize.Height),
             deltaX,
             deltaY);
-        _titleBarDragFrameRegistration ??=
-            WidgetCompactAnimationCoordinator.Register(ApplyPendingTitleBarDragFrame, HWnd, paceToDisplay: true, onFault: CancelPendingTitleBarDragFrame);
+        if (_titleBarDragFrameRegistration is null)
+        {
+            _titleBarDragFrameRegistration =
+                WidgetCompactAnimationCoordinator.Register(ApplyPendingTitleBarDragFrame, HWnd, paceToDisplay: true, onFault: CancelPendingTitleBarDragFrame);
+            IconHydrationGate.DesktopMotion.Pause();
+        }
     }
 
     private void ApplyPendingTitleBarDragFrame()
@@ -485,12 +490,18 @@ public abstract partial class WidgetWindowBase
 
     private void FlushPendingTitleBarDragFrame()
     {
-        if (CallbackDepth.Depth == 0)
+        try
         {
-            ApplyPendingTitleBarDragFrame();
+            if (CallbackDepth.Depth == 0)
+            {
+                ApplyPendingTitleBarDragFrame();
+            }
         }
-        CancelPendingTitleBarDragFrame();
-        CompleteBoundsInteractionFrameMetrics(ref _titleBarDragFrameMetrics, "drag");
+        finally
+        {
+            CancelPendingTitleBarDragFrame();
+            CompleteBoundsInteractionFrameMetrics(ref _titleBarDragFrameMetrics, "drag");
+        }
     }
 
     /// <summary>
@@ -507,8 +518,11 @@ public abstract partial class WidgetWindowBase
     private void CancelPendingTitleBarDragFrame()
     {
         _pendingTitleBarDragFrame = null;
-        _titleBarDragFrameRegistration?.Dispose();
+        var registration = _titleBarDragFrameRegistration;
+        if (registration is null) return;
         _titleBarDragFrameRegistration = null;
+        try { registration.Dispose(); }
+        finally { IconHydrationGate.DesktopMotion.Resume(); }
     }
 
     protected void EndWindowDragCore(PointerRoutedEventArgs e)

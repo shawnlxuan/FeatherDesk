@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using DeskBox.Helpers;
 using DeskBox.Models;
 using DeskBox.Services;
+using DeskBox.Services.Performance;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 
@@ -29,7 +30,6 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     private const int ShortcutTargetHydrationBatchSize = 4;
     private const int ShellKindHydrationBatchSize = 8;
     private const int FolderCountHydrationYieldMs = 24;
-    private const int CompactTransitionHydrationPausePollMilliseconds = 33;
 
     private readonly DispatcherQueue? _dispatcherQueue;
     private readonly FileService _fileService;
@@ -46,7 +46,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     private int _itemHydrationGeneration;
     private CancellationTokenSource? _itemHydrationCancellation;
     private int _itemHydrationActiveCount;
-    private int _compactTransitionHydrationPauseCount;
+    private readonly IconHydrationGate _compactHydration = new();
     private int _iconDecodePixelWidth;
     private bool _isDisposed;
 
