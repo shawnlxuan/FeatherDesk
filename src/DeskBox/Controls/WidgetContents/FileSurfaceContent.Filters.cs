@@ -130,8 +130,30 @@ public sealed partial class FileSurfaceContent
         Button MakeButton(FileSectionData data)
         {
             string filter = data.Key;
-            return FilterButton(data.Title, data.Members.Length, filter == key, data.Color,
+            var button = FilterButton(data.Title, data.Members.Length, filter == key, data.Color,
                 () => PickFilter(path, mode, filter));
+            if (mode == FileGrouping.Tags && ViewModel.IsWorkspaceDesktop && ViewModel.Tags.Find(filter) != null)
+            {
+                button.AllowDrop = true;
+                button.DragOver += (_, e) =>
+                {
+                    if (!HasActiveOutboundDrag) return;
+                    e.Handled = true;
+                    e.AcceptedOperation = Windows.ApplicationModel.DataTransfer.DataPackageOperation.Copy;
+                    e.DragUIOverride.Caption = data.Title;
+                };
+                button.Drop += async (_, e) =>
+                {
+                    if (!HasActiveOutboundDrag) return;
+                    e.Handled = true;
+                    e.AcceptedOperation = Windows.ApplicationModel.DataTransfer.DataPackageOperation.Copy;
+                    var items = _surfaceReorderDraggedItems.Length != 0
+                        ? _surfaceReorderDraggedItems.ToArray() : GetSelectedItems().ToArray();
+                    try { await ViewModel.MoveToDesktopCategoryAsync(items, filter); }
+                    catch (Exception ex) { App.Log($"[Workspace] Category drop: {ex.Message}"); }
+                };
+            }
+            return button;
         }
 
         static double MeasureWidth(Button b)

@@ -628,13 +628,18 @@ public sealed partial class DisplaySettingsSection : UserControl
             Content = T("Settings.Displays.ScalingMode.ElasticScale"),
             Tag = SettingsService.WidgetDisplayScalingElasticScale
         });
-        ScalingModeCombo.SelectedIndex = string.Equals(
-            SettingsService.NormalizeWidgetDisplayScalingMode(
-                settings.WidgetLayout.WidgetDisplayScalingMode),
-            SettingsService.WidgetDisplayScalingElasticScale,
-            StringComparison.Ordinal)
-            ? 1
-            : 0;
+        ScalingModeCombo.Items.Add(new ComboBoxItem
+        {
+            Content = T("Settings.Displays.ScalingMode.Adaptive"),
+            Tag = SettingsService.WidgetDisplayScalingAdaptive
+        });
+        ScalingModeCombo.SelectedIndex = SettingsService.NormalizeWidgetDisplayScalingMode(
+            settings.WidgetLayout.WidgetDisplayScalingMode) switch
+        {
+            SettingsService.WidgetDisplayScalingAdaptive => 2,
+            SettingsService.WidgetDisplayScalingElasticScale => 1,
+            _ => 0
+        };
 
         // 显示器断开时: move / collapse.
         DisconnectBehaviorCombo.Items.Clear();

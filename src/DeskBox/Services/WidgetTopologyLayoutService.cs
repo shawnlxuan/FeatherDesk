@@ -1312,7 +1312,14 @@ internal sealed partial class WidgetTopologyLayoutService
             realized.Add((surfaceId, config, group, layout, isBorrowedFallback));
         }
 
-        AvoidBorrowedFallbackCollisions(realized, profile.Monitors);
+        if (settings.WidgetLayout.WidgetDisplayScalingMode == SettingsService.WidgetDisplayScalingAdaptive)
+        {
+            ApplyAdaptiveWorkspace(profile, realized);
+        }
+        else
+        {
+            AvoidBorrowedFallbackCollisions(realized, profile.Monitors);
+        }
 
         foreach ((string surfaceId, WidgetConfig config, WidgetGroupConfig? group, WidgetSurfaceLayoutProfile layout, _) in realized)
         {

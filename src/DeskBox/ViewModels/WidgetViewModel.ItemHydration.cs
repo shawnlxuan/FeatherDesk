@@ -79,7 +79,7 @@ public partial class WidgetViewModel
         bool desktop = PathsEqual(folderPath, userDesktop);
         bool incomplete = false;
         string[] confirmedRoots;
-        if (desktop)
+        if (desktop && (!IsWorkspaceDesktop || WorkspacePreferences.Current.IncludeShared))
         {
             var user = await ReadFolderSnapshotAsync(userDesktop, cancellationToken);
             var shared = await ReadFolderSnapshotAsync(publicDesktop, cancellationToken);

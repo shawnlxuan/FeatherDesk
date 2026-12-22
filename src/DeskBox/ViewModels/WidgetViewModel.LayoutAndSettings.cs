@@ -104,6 +104,25 @@ public partial class WidgetViewModel
             : localizationService.T("Widget.Empty.FolderEmpty");
     }
 
+    private double _workspaceViewport;
+    private bool _workspaceTransition;
+    internal void BeginWorkspaceTransition() => _workspaceTransition = true;
+    internal void EndWorkspaceTransition(double width)
+    {
+        _workspaceTransition = false;
+        UpdateWorkspaceViewport(width);
+    }
+
+    internal void UpdateWorkspaceViewport(double width)
+    {
+        if (_workspaceTransition || !double.IsFinite(width) || width < 48) return;
+        double next = _settingsService.Settings.WidgetLayout.WidgetDisplayScalingMode ==
+            SettingsService.WidgetDisplayScalingAdaptive ? Math.Floor(width) : 0;
+        if (next == _workspaceViewport) return;
+        _workspaceViewport = next;
+        ApplyLayoutSettings();
+    }
+
     private void ApplyLayoutSettings()
     {
         var settings = _settingsService.Settings;
@@ -129,6 +148,8 @@ public partial class WidgetViewModel
 
         FileWidgetIconLayout iconLayout = FileWidgetIconLayout.Calculate(
             settings, Config.IconSizeOverride, _systemTextScaleFactor, _iconRasterizationScale);
+        if (_workspaceViewport > 0 && settings.WidgetLayout.WidgetDisplayScalingMode == SettingsService.WidgetDisplayScalingAdaptive)
+            iconLayout = iconLayout.FitToViewport(_workspaceViewport);
         IconLabelMaxWidth = iconLayout.LabelMaxWidth;
         IconTileWidth = iconLayout.TileWidth;
         IconTileMargin = iconLayout.TileMargin;

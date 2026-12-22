@@ -26,8 +26,15 @@ public sealed class FileWidgetContentAdapter :
     IWidgetAddActionContent,
     IWidgetFeedbackSource,
     IWidgetHostContextMenuSource,
+    IWidgetResponsiveLayoutContent,
     IWidgetTransientStateContent
 {
+    public void BeginResponsiveLayoutTransition(double targetContentWidth, double targetContentHeight, bool isCollapsing)
+        => ViewModel.BeginWorkspaceTransition();
+    public void CompleteResponsiveLayoutTransition(double finalContentWidth, double finalContentHeight)
+        => ViewModel.EndWorkspaceTransition(finalContentWidth - 8);
+    public void CancelResponsiveLayoutTransition() => ViewModel.EndWorkspaceTransition(0);
+
     private static readonly long LaunchConsumptionWindowTicks = Stopwatch.Frequency;
 
     private readonly FileService _fileService;

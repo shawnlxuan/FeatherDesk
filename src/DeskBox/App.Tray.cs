@@ -243,7 +243,8 @@ public partial class App
             () => RunTraySettingsActionAsync(OpenAboutSettingsFromTray),
             () => RunTraySettingsActionAsync(OpenSettingsFromTray),
             () => RunTrayMenuActionAsync(ExitApplication),
-            () => RunTraySettingsActionAsync(OpenGlobalSearchFromTray));
+            () => RunTraySettingsActionAsync(OpenGlobalSearchFromTray),
+            () => RunTrayMenuActionAsync(OpenFeatherWorkspace));
     }
 
     internal static IReadOnlyList<NativeTrayMenuEntry> BuildTrayMenuEntriesCore(
@@ -259,7 +260,8 @@ public partial class App
         Func<Task> onOpenUpdate,
         Func<Task> onOpenSettings,
         Func<Task> onExit,
-        Func<Task>? onOpenGlobalSearch = null)
+        Func<Task>? onOpenGlobalSearch = null,
+        Func<Task>? onWorkspace = null)
     {
         var entries = new List<NativeTrayMenuEntry>(18)
         {
@@ -293,6 +295,9 @@ public partial class App
                 () => onCreateWidgetOfKind(kind)));
         }
 
+        if (onWorkspace is not null)
+            entries.Add(NativeTrayMenuEntry.Item(10, localization.T("Tray.FeatherWorkspace"),
+                "\uE8A9", true, onWorkspace));
         entries.Add(NativeTrayMenuEntry.Item(
             TrayCommandMapFolder,
             localization.T("Common.NewFolderMapping"),

@@ -20,6 +20,23 @@ internal readonly record struct FileWidgetIconLayout(
     public double CellWidth => Math.Ceiling(TileWidth + TileMargin.Left + TileMargin.Right);
     public double CellHeight => Math.Ceiling(TileHeight + TileMargin.Top + TileMargin.Bottom);
 
+    internal FileWidgetIconLayout FitToViewport(double available)
+    {
+        if (!double.IsFinite(available) || available < 48 || CellWidth <= 0) return this;
+        int columns = Math.Max(1, (int)Math.Round(available / CellWidth));
+        double cell = Math.Floor(available / columns);
+        if (cell < .80 * CellWidth && columns > 1)
+            cell = Math.Floor(available / --columns);
+        double tile = Math.Max(1, Math.Min(CellWidth * 1.18, cell) - TileMargin.Left - TileMargin.Right);
+        double content = Math.Max(16, tile - TilePadding.Left - TilePadding.Right);
+        double icon = Math.Min(ImageSize, content);
+        return this with
+        {
+            TileWidth = tile, LabelMaxWidth = Math.Min(LabelMaxWidth, content), ImageSize = icon,
+            TileHeight = Math.Max(16, TileHeight - (ImageSize - icon))
+        };
+    }
+
     public static FileWidgetIconLayout Calculate(
         AppSettings settings,
         double? iconSizeOverride = null,

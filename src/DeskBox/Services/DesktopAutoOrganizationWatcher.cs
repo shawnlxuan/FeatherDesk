@@ -116,10 +116,14 @@ public sealed class DesktopAutoOrganizationWatcher : IDisposable
         _settingsService.SettingsChanged += OnSettingsChanged;
     }
 
+    internal void RefreshWorkspacePolicy() => OnSettingsChanged();
+
     private bool IsGeneralAutoOrganizationActive =>
+        !WorkspacePreferences.Current.Takeover &&
         _settingsService.Settings.DesktopOrganization.DesktopAutoOrganizationEnabled;
 
     private bool IsShortcutAutoUpdateActive =>
+        !WorkspacePreferences.Current.Takeover &&
         _settingsService.Settings.DesktopOrganization.DesktopShortcutAutoUpdateEnabled &&
         HasActiveFileWidgets(_settingsService.Settings);
 

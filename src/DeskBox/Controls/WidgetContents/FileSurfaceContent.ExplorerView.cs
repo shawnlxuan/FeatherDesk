@@ -48,6 +48,7 @@ public sealed partial class FileSurfaceContent
         VisualStateManager.GoToState(this, tiles ? "ExplorerTiles" : "ExplorerRows", false);
         if (tiles && ItemsList.ItemsPanelRoot is ItemsWrapGrid grid) SetTileMetrics(grid);
         _explorerWidth = ActualWidth;
+        ViewModel.UpdateWorkspaceViewport(ActualWidth - Root.Padding.Left - Root.Padding.Right - 8);
         ViewModel.UpdateDetailViewport(Math.Max(0, ActualWidth - Root.Padding.Left - Root.Padding.Right));
         bool details = ViewModel.DisplayMode == ExplorerView.Details;
         ExplorerHeader.Children.Clear();

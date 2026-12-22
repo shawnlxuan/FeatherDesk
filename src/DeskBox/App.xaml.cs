@@ -1605,6 +1605,7 @@ public partial class App : Application
 
             RunCriticalStartupStep("widget-manager", () =>
             {
+                WorkspacePreferences.Load();
                 WidgetManager = new WidgetManager(SettingsService, FileService, OrganizerService,
                     themeService, quickCaptureService, localizationService, _todoSettings,
                     _quickCaptureSettings);
@@ -1757,6 +1758,7 @@ public partial class App : Application
                 LogStartupCheckpoint("restore-start");
                 await widgetManager.RestoreWidgetsAsync();
                 LogStartupCheckpoint("restore-complete");
+                RestoreDesktopWorkspace();
 #if DESKBOX_PGO_INSTRUMENTATION
                 PgoProfileSeedRunner.ScheduleInteractiveWarmupIfEnabled(this);
 #endif
@@ -7208,6 +7210,7 @@ public partial class App : Application
     private async Task<bool> ShutdownCoreAsync()
     {
         Interlocked.Exchange(ref s_shutdownRequested, 1);
+        ReleaseWorkspaceIcons();
         // The canonical shutdown moment for UI dispatch: drop pending
         // deferrals and refuse further dispatch so nothing replays post-exit.
         DeskBox.Platform.UiDispatch.MarkShutdown();

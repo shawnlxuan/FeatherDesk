@@ -14,7 +14,24 @@ public sealed partial class WidgetViewModel
         Config.Metadata.TryGetValue(FileViewKey, out var value) && Enum.TryParse<ExplorerView>(value, out var mode)
         && mode is ExplorerView.Content or ExplorerView.Details or ExplorerView.Tiles ? mode : ExplorerView.List;
 
-    internal FileGrouping GroupBy => Config.Metadata.TryGetValue(GroupScope, out var raw) &&
+    private string? _workspaceRoot;
+    internal async Task<bool> MoveToDesktopCategoryAsync(WidgetItem[] items, string category)
+    {
+        if (!IsWorkspaceDesktop || Tags.Find(category) == null) return false;
+        var targets = await CaptureTagTargetsAsync(items);
+        if (targets == null) return false;
+        var changes = Tags.Tags.ToDictionary(t => t.Id, t => t.Id == category, StringComparer.Ordinal);
+        return await AssignTagsAsync(targets, changes, stillActive: () => IsWorkspaceDesktop);
+    }
+
+    internal bool IsWorkspaceDesktop => WorkspacePreferences.Current.Takeover &&
+        WorkspacePreferences.Current.DesktopId == Config.Id &&
+        PathsEqual(CurrentFolderPath, MappedFolderPath) &&
+        PathsEqual(MappedFolderPath, _workspaceRoot ??= FileService.GetDesktopPaths().UserDesktop);
+
+    internal FileGrouping GroupBy => IsWorkspaceDesktop &&
+        !Config.Metadata.ContainsKey("FeatherDesk.ManualGrouping") ? FileGrouping.Tags :
+        Config.Metadata.TryGetValue(GroupScope, out var raw) &&
         Enum.TryParse<FileGrouping>(raw, out var mode) && Enum.IsDefined(mode) ? mode : FileGrouping.None;
     internal bool GroupDescending => Config.Metadata.GetValueOrDefault("Descending:" + GroupScope) == "1";
     internal bool AutoStacking => GroupBy == FileGrouping.None &&
@@ -67,6 +84,11 @@ public sealed partial class WidgetViewModel
         if (mode != FileGrouping.None && EffectiveSortMode == WidgetSortMode.Manual)
             SetSortMode(WidgetSortMode.Name, false);
         bool changed = GroupBy != mode;
+        if (IsWorkspaceDesktop)
+        {
+            if (mode == FileGrouping.Tags) Config.Metadata.Remove("FeatherDesk.ManualGrouping");
+            else Config.Metadata["FeatherDesk.ManualGrouping"] = "1";
+        }
         StoreGrouping(mode, descending, GetCurrentFolderScopeKey());
         if (changed) _filterSelections.Remove(SectionScope);
         RefreshGrouping();
@@ -137,7 +159,10 @@ public sealed partial class WidgetViewModel
         {
             var catalog = Tags;
             EnsureTagIndex(catalog);
-            Sections = catalog.Classify(Items, item => FileTagCatalog.Resolve(Config, item.TagIdentity),
+            Sections = IsWorkspaceDesktop
+                ? DesktopCategories.Project(Items, catalog, item => FileTagCatalog.Resolve(Config, item.TagIdentity),
+                    WorkspacePreferences.Current.AutoSort, _localizationService.IsChinese)
+                : catalog.Classify(Items, item => FileTagCatalog.Resolve(Config, item.TagIdentity),
                 _localizationService.T("FileFilter.Untagged"));
         }
         else

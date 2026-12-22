@@ -2597,13 +2597,14 @@ settings.FocusClickedWidgetOnRaise = false;
 
     public const string WidgetDisplayScalingFixedSize = "FixedSize";
     public const string WidgetDisplayScalingElasticScale = "ElasticScale";
+    public const string WidgetDisplayScalingAdaptive = "Adaptive";
 
-    public static string NormalizeWidgetDisplayScalingMode(string? value)
+    public static string NormalizeWidgetDisplayScalingMode(string? value) => value switch
     {
-        return string.Equals(value, WidgetDisplayScalingElasticScale, StringComparison.Ordinal)
-            ? WidgetDisplayScalingElasticScale
-            : WidgetDisplayScalingFixedSize;
-    }
+        WidgetDisplayScalingAdaptive => WidgetDisplayScalingAdaptive,
+        WidgetDisplayScalingElasticScale => WidgetDisplayScalingElasticScale,
+        _ => WidgetDisplayScalingFixedSize
+    };
 
     private static bool NormalizeWidgetTopologyLayouts(AppSettings settings)
     {
