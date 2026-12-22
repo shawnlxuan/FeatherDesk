@@ -24,7 +24,7 @@ internal sealed class ReadOnlySettingsPersistenceSink : ISettingsPersistenceSink
 
 /// <summary>
 /// Out-of-process <see cref="IStudioHostBridge"/> implementation used inside
-/// <c>DeskBox.exe --studio &lt;mainPid&gt;</c>. Synchronous reads project directly
+/// <c>FeatherDesk.exe --studio &lt;mainPid&gt;</c>. Synchronous reads project directly
 /// from the host's local <see cref="SettingsService"/> mirror (kept fresh via
 /// <c>Bootstrap</c>, mutation responses, and <c>layout-changed</c>/<c>settings-reloaded</c>
 /// pushes), while desktop widget mutations travel over the Studio IPC pipe.

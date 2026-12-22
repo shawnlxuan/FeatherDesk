@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Residency P0 归因汇总：从实验实例的 DeskBox.log 抽切换延迟四点、回切间隔、
+    Residency P0 归因汇总：从实验实例的 FeatherDesk.log 抽切换延迟四点、回切间隔、
     MemorySample 的 per-kind 物化树计数与私有内存阶跃、强制 GC 前后值；
     可选叠加采样器 CSV 的分阶段起/峰/末。协议见 residency-p0-attribution-protocol.md。
 .EXAMPLE
-    ./scripts/summarize-residency-p0.ps1 -LogPath "$env:LOCALAPPDATA\DeskBox-ResidencyP0\DeskBox.log" `
+    ./scripts/summarize-residency-p0.ps1 -LogPath "$env:LOCALAPPDATA\DeskBox-ResidencyP0\FeatherDesk.log" `
         -CsvPath D:\project\wingezi\deskbox-residency-p0-samples.csv
 #>
 param(

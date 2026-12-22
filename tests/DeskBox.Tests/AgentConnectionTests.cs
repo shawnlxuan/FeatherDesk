@@ -17,28 +17,28 @@ public sealed class AgentConnectionTests : IDisposable
     [Fact]
     public void McpCommandGeneration_DistinguishesStoreAliasFromDirectAndSettingsHost()
     {
-        // 1. Store / MSIX packaged channel prefers materialized %LOCALAPPDATA%\Microsoft\WindowsApps\deskbox.exe
-        // and falls back to bare "deskbox.exe" when the alias file is absent.
+        // 1. Store / MSIX packaged channel prefers materialized %LOCALAPPDATA%\Microsoft\WindowsApps\featherdesk.exe
+        // and falls back to bare "featherdesk.exe" when the alias file is absent.
         string emptyLocalAppData = Path.Combine(Home, "EmptyLocalAppData");
         Assert.Equal(
-            "deskbox.exe",
+            "featherdesk.exe",
             CustomWidgetAgentConnectorService.ResolveMcpCommandExecutable(
                 isPackagedOverride: true,
                 localAppDataOverride: emptyLocalAppData));
         Assert.Equal(
-            "deskbox.exe --mcp",
+            "featherdesk.exe --mcp",
             CustomWidgetAgentConnectorService.FormatMcpCommandLine(
                 isPackagedOverride: true,
                 localAppDataOverride: emptyLocalAppData));
         Assert.Null(CustomWidgetAgentConnectorService.ResolveAutoLaunchExecutablePath(
             isPackagedOverride: true,
             localAppDataOverride: emptyLocalAppData,
-            currentProcessPathOverride: @"C:\Program Files\DeskBox\DeskBox.exe"));
+            currentProcessPathOverride: @"C:\Program Files\DeskBox\FeatherDesk.exe"));
 
         string storeLocalAppData = Path.Combine(Home, "StoreLocalAppData");
         string aliasDir = Path.Combine(storeLocalAppData, "Microsoft", "WindowsApps");
         Directory.CreateDirectory(aliasDir);
-        string aliasExe = Path.Combine(aliasDir, "deskbox.exe");
+        string aliasExe = Path.Combine(aliasDir, "featherdesk.exe");
         File.WriteAllBytes(aliasExe, [0]);
         Assert.Equal(
             aliasExe,
@@ -52,21 +52,21 @@ public sealed class AgentConnectionTests : IDisposable
                 localAppDataOverride: storeLocalAppData));
 
         // 2. Direct / Debug unpackaged channel uses quoted full path
-        const string directExe = @"C:\Program Files\DeskBox\DeskBox.exe";
+        const string directExe = @"C:\Program Files\DeskBox\FeatherDesk.exe";
         Assert.Equal(
             directExe,
             CustomWidgetAgentConnectorService.ResolveMcpCommandExecutable(
                 isPackagedOverride: false,
                 currentProcessPathOverride: directExe));
         Assert.Equal(
-            "\"C:\\Program Files\\DeskBox\\DeskBox.exe\" --mcp",
+            "\"C:\\Program Files\\DeskBox\\FeatherDesk.exe\" --mcp",
             CustomWidgetAgentConnectorService.FormatMcpCommandLine(
                 isPackagedOverride: false,
                 currentProcessPathOverride: directExe));
 
-        // 3. Companion settings host (DeskBox.Settings.exe) resolves to sibling DeskBox.exe
+        // 3. Companion settings host (DeskBox.Settings.exe) resolves to sibling FeatherDesk.exe
         const string settingsExe = @"D:\Apps\DeskBox 正式版\DeskBox.Settings.exe";
-        const string expectedSibling = @"D:\Apps\DeskBox 正式版\DeskBox.exe";
+        const string expectedSibling = @"D:\Apps\DeskBox 正式版\FeatherDesk.exe";
         Assert.Equal(
             expectedSibling,
             CustomWidgetAgentConnectorService.ResolveDeskBoxExecutablePath(
@@ -79,8 +79,8 @@ public sealed class AgentConnectionTests : IDisposable
     }
 
     [Theory]
-    [InlineData("C:\\Users\\O'Brien\\DeskBox.exe")]
-    [InlineData("C:\\测试\\😀\\DeskBox.exe")]
+    [InlineData("C:\\Users\\O'Brien\\FeatherDesk.exe")]
+    [InlineData("C:\\测试\\😀\\FeatherDesk.exe")]
     public void SetupPromptAndSnippets_HandleSpecialPathsAndDoNotModifyThirdPartyFiles(string command)
     {
         string codexConfig = Path.Combine(Home, ".codex", "config.toml");
@@ -96,7 +96,7 @@ public sealed class AgentConnectionTests : IDisposable
         string promptStoreEn = CustomWidgetAgentConnectorService.BuildMcpSetupPrompt(
             "en-US",
             isPackagedOverride: true);
-        Assert.Contains("deskbox.exe --mcp", promptStoreEn, StringComparison.Ordinal);
+        Assert.Contains("featherdesk.exe --mcp", promptStoreEn, StringComparison.Ordinal);
         Assert.Contains("deskbox_get_widget_spec", promptStoreEn, StringComparison.Ordinal);
 
         using (JsonDocument stdDoc = JsonDocument.Parse(
@@ -160,7 +160,7 @@ public sealed class AgentConnectionTests : IDisposable
 
         string manifestXml = File.ReadAllText(TestPaths.FromRepository("src/DeskBox/Package.appxmanifest"));
         Assert.Contains("Category=\"windows.appExecutionAlias\"", manifestXml, StringComparison.Ordinal);
-        Assert.Contains("<uap5:ExecutionAlias Alias=\"deskbox.exe\" />", manifestXml, StringComparison.Ordinal);
+        Assert.Contains("<uap5:ExecutionAlias Alias=\"featherdesk.exe\" />", manifestXml, StringComparison.Ordinal);
     }
 
     private string[] Snapshot() => Directory.GetFiles(_root, "*", SearchOption.AllDirectories)

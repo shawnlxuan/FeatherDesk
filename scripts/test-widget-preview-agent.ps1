@@ -1,12 +1,12 @@
 #requires -Version 7.2
 <#
 .SYNOPSIS
-  Native WinUI smoke test for DeskBox.exe --mcp. Requires an interactive Windows desktop.
+  Native WinUI smoke test for FeatherDesk.exe --mcp. Requires an interactive Windows desktop.
   Uses an isolated Debug root, never commits a widget, and retains test evidence under .artifacts.
 #>
 [CmdletBinding()]
 param(
-    [string]$Executable = (Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/DeskBox.exe')
+    [string]$Executable = (Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/FeatherDesk.exe')
 )
 $guidePath = Join-Path $PSScriptRoot '../docs/support/widget-composition-and-refinement.md'
 $outputDirectory = Join-Path $PSScriptRoot ("../.artifacts/preview-smoke-" + [guid]::NewGuid().ToString("N"))

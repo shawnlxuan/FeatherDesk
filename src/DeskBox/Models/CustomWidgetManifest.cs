@@ -681,7 +681,7 @@ public sealed record CustomWidgetManifest
     public string Name { get; init; } = "Custom Widget";
     public string Version { get; init; } = "1.0.0";
     public string? MinAppVersion { get; init; }
-    public string Author { get; init; } = "DeskBox";
+    public string Author { get; init; } = "FeatherDesk";
     public string Description { get; init; } = string.Empty;
     public string Icon { get; init; } = "\uE71D";
     public string Origin { get; init; } = CustomWidgetOriginKinds.Local;

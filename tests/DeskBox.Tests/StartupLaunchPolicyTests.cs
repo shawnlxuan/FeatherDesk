@@ -10,14 +10,14 @@ public sealed class StartupLaunchPolicyTests
     [InlineData("\"--startup\"")]
     public void IsStartupLaunch_AcceptsProcessArgument(string argument)
     {
-        Assert.True(StartupLaunchPolicy.IsStartupLaunch(["DeskBox.exe", argument]));
+        Assert.True(StartupLaunchPolicy.IsStartupLaunch(["FeatherDesk.exe", argument]));
     }
 
     [Fact]
     public void IsStartupLaunch_AcceptsActivationArguments()
     {
         Assert.True(StartupLaunchPolicy.IsStartupLaunch(
-            ["DeskBox.exe"],
+            ["FeatherDesk.exe"],
             "--some-argument --startup"));
     }
 
@@ -25,7 +25,7 @@ public sealed class StartupLaunchPolicyTests
     public void IsStartupLaunch_AcceptsStartupTaskActivation()
     {
         Assert.True(StartupLaunchPolicy.IsStartupLaunch(
-            ["DeskBox.exe"],
+            ["FeatherDesk.exe"],
             isStartupTaskActivation: true));
     }
 
@@ -33,14 +33,14 @@ public sealed class StartupLaunchPolicyTests
     public void IsStartupLaunch_AcceptsScheduledTaskCommandLine()
     {
         Assert.True(StartupLaunchPolicy.IsStartupLaunch(
-            ["DeskBox.exe", "--startup", "--startup-source=scheduled-task"]));
+            ["FeatherDesk.exe", "--startup", "--startup-source=scheduled-task"]));
     }
 
     [Fact]
     public void IsStartupLaunch_RejectsOrdinaryLaunch()
     {
         Assert.False(StartupLaunchPolicy.IsStartupLaunch(
-            ["DeskBox.exe"],
+            ["FeatherDesk.exe"],
             "--some-argument"));
     }
 
@@ -60,7 +60,7 @@ public sealed class StartupLaunchPolicyTests
         Assert.Equal(
             expected,
             StartupLaunchPolicy.IsImplicitOsLogonBareLaunch(
-                ["DeskBox.exe"],
+                ["FeatherDesk.exe"],
                 activationArguments: null,
                 parentExePath,
                 uptimeMs));
@@ -70,12 +70,12 @@ public sealed class StartupLaunchPolicyTests
     public void IsImplicitOsLogonBareLaunch_NeverMatchesExplicitCliOrPackagedArguments()
     {
         Assert.False(StartupLaunchPolicy.IsImplicitOsLogonBareLaunch(
-            ["DeskBox.exe", "--open-settings"],
+            ["FeatherDesk.exe", "--open-settings"],
             activationArguments: null,
             @"C:\Windows\System32\taskhostw.exe",
             systemUptimeMilliseconds: 15_000));
         Assert.False(StartupLaunchPolicy.IsImplicitOsLogonBareLaunch(
-            ["DeskBox.exe"],
+            ["FeatherDesk.exe"],
             activationArguments: "--open-settings",
             @"C:\Windows\System32\winlogon.exe",
             systemUptimeMilliseconds: 15_000));
@@ -137,17 +137,17 @@ public sealed class StartupLaunchPolicyTests
             mainProcessId: 8420,
             currentProcessId: 9100,
             isMainProcessAlive: true,
-            queriedMainExecutablePath: @"C:\Program Files\DeskBox\DeskBox.exe",
+            queriedMainExecutablePath: @"C:\Program Files\DeskBox\FeatherDesk.exe",
             primaryOwnerProcessId: 4200,
             out string mismatchReason));
         Assert.Contains("primary-owner-mismatch", mismatchReason, StringComparison.Ordinal);
 
-        // Live matching primary DeskBox.exe -> accepted.
+        // Live matching primary FeatherDesk.exe -> accepted.
         Assert.True(App.IsValidCompanionMainProcess(
             mainProcessId: 4200,
             currentProcessId: 9100,
             isMainProcessAlive: true,
-            queriedMainExecutablePath: @"C:\Program Files\DeskBox\DeskBox.exe",
+            queriedMainExecutablePath: @"C:\Program Files\DeskBox\FeatherDesk.exe",
             primaryOwnerProcessId: 4200,
             out string okReason));
         Assert.Equal(string.Empty, okReason);

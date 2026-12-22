@@ -97,7 +97,7 @@ try {
     }
     Copy-Item -Path (Join-Path $builtDir "*") -Destination $buildOut -Recurse -Force
 
-    $exePath = Join-Path $buildOut "DeskBox.exe"
+    $exePath = Join-Path $buildOut "FeatherDesk.exe"
     if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
         throw "Built executable not found: '$exePath'."
     }
@@ -138,7 +138,7 @@ try {
         foreach ($kv in $envBackup.GetEnumerator()) {
             [Environment]::SetEnvironmentVariable($kv.Key, $kv.Value, "Process")
         }
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" -ErrorAction SilentlyContinue |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" -ErrorAction SilentlyContinue |
             Where-Object { $_.ExecutablePath -eq $exePath } |
             ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     }

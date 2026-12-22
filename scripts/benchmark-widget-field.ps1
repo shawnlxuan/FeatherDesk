@@ -11,7 +11,7 @@ param(
     [ValidateRange(1,270)][int]$RequestLimit=270,
     [string]$FailedFrom,
     [ValidatePattern('^[ABCD][0-9]{2}-(studio|mcp)$')][string[]]$Only,
-    [string]$Executable=(Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/DeskBox.exe')
+    [string]$Executable=(Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/FeatherDesk.exe')
 )
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))

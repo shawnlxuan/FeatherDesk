@@ -50,19 +50,19 @@ public sealed class MemoryArchitectureLongTermTests
     [Fact]
     public void SingleBinarySettingsHost_RelaunchesMainImageInsteadOfShippingACompanionExecutable()
     {
-        // The settings process is DeskBox.exe --settings <mainPid>: the
+        // The settings process is FeatherDesk.exe --settings <mainPid>: the
         // process boundary returns the settings UI memory on close, while a
         // separate Native AOT settings executable would statically duplicate
         // the whole app image (1.6.0 measured 53 MB of duplicated code).
-        Assert.True(App.SettingsHostLaunch.IsSettingsHostLaunch(["DeskBox.exe", "--settings", "4242"]));
-        Assert.Equal(4242, App.SettingsHostLaunch.TryGetMainProcessId(["DeskBox.exe", "--settings", "4242"]));
-        Assert.False(App.SettingsHostLaunch.IsSettingsHostLaunch(["DeskBox.exe", "--open-settings"]));
-        Assert.Equal(0, App.SettingsHostLaunch.TryGetMainProcessId(["DeskBox.exe", "--settings"]));
+        Assert.True(App.SettingsHostLaunch.IsSettingsHostLaunch(["FeatherDesk.exe", "--settings", "4242"]));
+        Assert.Equal(4242, App.SettingsHostLaunch.TryGetMainProcessId(["FeatherDesk.exe", "--settings", "4242"]));
+        Assert.False(App.SettingsHostLaunch.IsSettingsHostLaunch(["FeatherDesk.exe", "--open-settings"]));
+        Assert.Equal(0, App.SettingsHostLaunch.TryGetMainProcessId(["FeatherDesk.exe", "--settings"]));
 
         Assert.False(
             Directory.Exists(TestPaths.FromRepository("src/DeskBox.Settings")) &&
             File.Exists(TestPaths.FromRepository("src/DeskBox.Settings/DeskBox.Settings.csproj")),
-            "The DeskBox.Settings companion project must not return; the settings host is DeskBox.exe --settings.");
+            "The DeskBox.Settings companion project must not return; the settings host is FeatherDesk.exe --settings.");
         Assert.True(typeof(App).Assembly.GetType("DeskBox.Views.SettingsWindow") is not null,
             "SettingsWindow must compile into the main image for the single-binary settings host.");
 

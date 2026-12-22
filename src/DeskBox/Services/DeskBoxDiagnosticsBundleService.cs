@@ -396,7 +396,7 @@ public sealed partial class DeskBoxDiagnosticsBundleService
         string? exePath = AppExecutablePath.ResolveMainExecutablePath();
         if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
         {
-            exePath = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+            exePath = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         }
 
         return Platform.AuthenticodeTrustVerifier.VerifyFile(exePath);
@@ -516,7 +516,7 @@ public sealed partial class DeskBoxDiagnosticsBundleService
                 string sanitizedLog = await ReadSanitizedLogTailAsync(logFilePath, cancellationToken);
                 await WriteTextEntryAsync(
                     archive,
-                    "DeskBox-sanitized.log",
+                    "FeatherDesk-sanitized.log",
                     sanitizedLog,
                     cancellationToken);
 
@@ -566,13 +566,13 @@ public sealed partial class DeskBoxDiagnosticsBundleService
 
         (string EntryName, string? FilePath)[] optionalLogs =
         [
-            ("DeskBox.Crash-sanitized.log", isAppRootExport
+            ("FeatherDesk.Crash-sanitized.log", isAppRootExport
                 ? Platform.CrashRecovery.ReportPath
                 : (resolvedLogRoot is not null ? Path.Combine(resolvedLogRoot, Platform.CrashRecovery.LogFileName) : null)),
-            ("DeskBox.Settings-sanitized.log", isAppRootExport
+            ("FeatherDesk.Settings-sanitized.log", isAppRootExport
                 ? DeskBoxDataPathService.Current.SettingsHostLogFilePath
                 : (resolvedLogRoot is not null ? Path.Combine(resolvedLogRoot, "DeskBox.Settings.log") : null)),
-            ("DeskBox.Studio-sanitized.log", isAppRootExport
+            ("FeatherDesk.Studio-sanitized.log", isAppRootExport
                 ? DeskBoxDataPathService.Current.StudioHostLogFilePath
                 : (resolvedLogRoot is not null ? Path.Combine(resolvedLogRoot, "DeskBox.Studio.log") : null)),
             ("DeskBox.Updater-sanitized.log", isAppRootExport
@@ -605,12 +605,12 @@ public sealed partial class DeskBoxDiagnosticsBundleService
             }
         }
 
-        // LocalDumps is opt-in. Match only DeskBox.exe.<pid>.dmp in known
+        // LocalDumps is opt-in. Match only FeatherDesk.exe.<pid>.dmp in known
         // folders. Never open a dump or include filenames in the package.
         if (resolvedLogRoot is not null)
         {
             string evidence = GetLocalDumpMetadata(isAppRootExport
-                ? [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DeskBox", "CrashDumps"),
+                ? [Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FeatherDesk", "CrashDumps"),
                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CrashDumps")]
                 : [Path.Combine(resolvedLogRoot, "CrashDumps")]);
             if (evidence.Length > 0)
@@ -699,7 +699,7 @@ public sealed partial class DeskBoxDiagnosticsBundleService
             {
                 var folder = new DirectoryInfo(directory);
                 if (!folder.Exists || folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) continue;
-                foreach (var file in folder.EnumerateFiles("DeskBox.exe.*.dmp").Take(64))
+                foreach (var file in folder.EnumerateFiles("FeatherDesk.exe.*.dmp").Take(64))
                 {
                     var parts = file.Name.Split('.');
                     if (parts.Length == 4 && int.TryParse(parts[2], out int pid) && pid > 0 &&
@@ -1058,7 +1058,7 @@ public sealed partial class DeskBoxDiagnosticsBundleService
     /// <summary>
     /// Redacts a single structured value (event-log properties). Unlike
     /// <see cref="SanitizeLog"/> this keeps the file name of a path — the
-    /// image name is the diagnostic signal ("DeskBox.exe" vs
+    /// image name is the diagnostic signal ("FeatherDesk.exe" vs
     /// "explorer.exe") while the directory is the private part. Log tails
     /// stay fully redacted.
     /// </summary>
@@ -1127,7 +1127,7 @@ public sealed partial class DeskBoxDiagnosticsBundleService
     {
         if (string.IsNullOrWhiteSpace(logFilePath) || !File.Exists(logFilePath))
         {
-            return "DeskBox log was not available when the package was created.";
+            return "FeatherDesk log was not available when the package was created.";
         }
 
         await using var stream = new FileStream(
@@ -1183,7 +1183,7 @@ public sealed partial class DeskBoxDiagnosticsBundleService
         string destinationDirectory,
         DateTimeOffset generatedAtUtc)
     {
-        string stem = FormattableString.Invariant($"DeskBox-Diagnostics-{generatedAtUtc.ToLocalTime():yyyyMMdd-HHmmss}");
+        string stem = FormattableString.Invariant($"FeatherDesk-Diagnostics-{generatedAtUtc.ToLocalTime():yyyyMMdd-HHmmss}");
         string path = Path.Combine(destinationDirectory, stem + ".zip");
         for (int suffix = 2; File.Exists(path) || File.Exists(path + ".tmp"); suffix++)
         {

@@ -50,7 +50,7 @@ $projectVersion = Read-ProjectOrSharedMatch $csproj $srcProps '<Version>([^<]+)<
 $projectVersionInfo = Read-ProjectOrSharedMatch $csproj $srcProps '<FileVersion>([^<]+)</FileVersion>' 'project file version'
 $updaterVersion = Read-ProjectOrSharedMatch $updaterCsproj $srcProps '<Version>([^<]+)</Version>' 'updater version'
 $updaterVersionInfo = Read-ProjectOrSharedMatch $updaterCsproj $srcProps '<FileVersion>([^<]+)</FileVersion>' 'updater file version'
-$appManifestVersionInfo = Read-RequiredMatch $appManifest '<assemblyIdentity\s+version="([^"]+)"\s+name="DeskBox"' 'app.manifest version'
+$appManifestVersionInfo = Read-RequiredMatch $appManifest '<assemblyIdentity\s+version="([^"]+)"\s+name="FeatherDesk"' 'app.manifest version'
 $packageVersionInfo = Read-RequiredMatch $packageManifest 'Version="([^"]+)"' 'package version'
 $x64Version = Read-RequiredMatch $x64Installer '#define MyAppVersion "([^"]+)"' 'x64 installer version'
 $x64VersionInfo = Read-RequiredMatch $x64Installer '#define MyAppVersionInfo "([^"]+)"' 'x64 installer file version'
@@ -76,7 +76,7 @@ if (-not [string]::IsNullOrWhiteSpace($ExpectedVersion)) {
 $failures = @($checks | Where-Object { $_.Actual -ne $_.Expected })
 if ($failures.Count -gt 0) {
     $details = $failures | ForEach-Object { "$($_.Name): actual '$($_.Actual)', expected '$($_.Expected)'" }
-    throw "DeskBox direct release version mismatch:`n$($details -join [Environment]::NewLine)"
+    throw "FeatherDesk direct release version mismatch:`n$($details -join [Environment]::NewLine)"
 }
 
-Write-Output "DeskBox direct release versions are consistent: $projectVersion"
+Write-Output "FeatherDesk direct release versions are consistent: $projectVersion"

@@ -101,7 +101,7 @@ public sealed partial class CitySearchService : IDisposable
                 return new FileStream(candidate, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             }
 
-            string repoCandidate = Path.Combine(directory, "src", "DeskBox", "Assets", "Cities", "cities.json");
+            string repoCandidate = Path.Combine(directory, "src", "FeatherDesk", "Assets", "Cities", "cities.json");
             if (File.Exists(repoCandidate))
             {
                 return new FileStream(repoCandidate, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);

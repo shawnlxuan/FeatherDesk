@@ -533,7 +533,6 @@ public sealed class ModuleBoundaryContractTests
         // included in the moved code.
         ["src/DeskBox/Helpers/NativeDropMaterializationWorker.cs"] = 1,
         ["src/DeskBox/Views/SearchPopupWindow.ResultsAndPreview.cs"] = 2,
-        ["src/DeskBox/Views/SettingsWindow.Feedback.cs"] = 1,
     };
 
     private static readonly string[] LegacyModelsUiExpectedFiles =

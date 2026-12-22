@@ -14,7 +14,7 @@ function shortNowTime(ctx) {
 }
 
 function resolveQuotedCliPath(ctx) {
-  const raw = String((ctx && ctx.env && ctx.env.cliPath) || '').trim() || 'DeskBox.exe';
+  const raw = String((ctx && ctx.env && ctx.env.cliPath) || '').trim() || 'FeatherDesk.exe';
   const escaped = raw.replace(/"/g, '\\"');
   return `"${escaped}"`;
 }

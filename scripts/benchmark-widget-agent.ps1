@@ -20,7 +20,7 @@ param(
     [Parameter(ParameterSetName='Live')][ValidatePattern('^(read|timer|responsive|repair|style|edit|reading|focus|expenses|counter|revise)-(studio|mcp)$')][string]$Single,
     [Parameter(Mandatory,ParameterSetName='Replay')][string]$Replay,
     [switch]$CompareRefinement,
-    [string]$Executable = (Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/DeskBox.exe')
+    [string]$Executable = (Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/FeatherDesk.exe')
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))

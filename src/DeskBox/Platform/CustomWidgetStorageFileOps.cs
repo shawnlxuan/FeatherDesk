@@ -87,7 +87,7 @@ internal static partial class CustomWidgetStorageFileOps
         }
 
         // Never allow repository Debug/Release build outputs to shadow an installed
-        // DeskBox build under HKCU\Software\Classes\deskbox.
+        // FeatherDesk build under HKCU\Software\Classes\featherdesk.
         string normalized = executablePath.Replace('/', '\\');
         if (normalized.Contains(@"\bin\Debug\", StringComparison.OrdinalIgnoreCase) ||
             normalized.Contains(@"\bin\Release\", StringComparison.OrdinalIgnoreCase))
@@ -95,7 +95,7 @@ internal static partial class CustomWidgetStorageFileOps
             return true;
         }
 
-        // When HKLM\Software\Classes\deskbox\shell\open\command is already registered by the
+        // When HKLM\Software\Classes\featherdesk\shell\open\command is already registered by the
         // installer, skip writing HKCU so per-user overrides do not outlive or shadow upgrades.
         if (!string.IsNullOrWhiteSpace(machineRegisteredCommand))
         {
@@ -106,8 +106,8 @@ internal static partial class CustomWidgetStorageFileOps
     }
 
     /// <summary>
-    /// Idempotently registers the per-user <c>deskbox://</c> URI protocol handler under
-    /// <c>HKCU\Software\Classes\deskbox</c> for unpackaged installations when not already
+    /// Idempotently registers the per-user <c>featherdesk://</c> URI protocol handler under
+    /// <c>HKCU\Software\Classes\featherdesk</c> for unpackaged installations when not already
     /// registered at machine scope or pointing to the current executable.
     /// </summary>
     internal static void TryEnsureDeskBoxProtocolRegistered(string executablePath)
@@ -123,7 +123,7 @@ internal static partial class CustomWidgetStorageFileOps
             try
             {
                 using RegistryKey? machineKey = Registry.LocalMachine.OpenSubKey(
-                    @"Software\Classes\deskbox\shell\open\command",
+                    @"Software\Classes\featherdesk\shell\open\command",
                     writable: false);
                 machineCmd = machineKey?.GetValue(null) as string;
             }
@@ -138,7 +138,7 @@ internal static partial class CustomWidgetStorageFileOps
 
             string expectedCommand = $"\"{executablePath}\" \"%1\"";
             using (RegistryKey? existingCmd = Registry.CurrentUser.OpenSubKey(
-                       @"Software\Classes\deskbox\shell\open\command",
+                       @"Software\Classes\featherdesk\shell\open\command",
                        writable: false))
             {
                 if (existingCmd?.GetValue(null) is string currentCmd &&
@@ -148,8 +148,8 @@ internal static partial class CustomWidgetStorageFileOps
                 }
             }
 
-            using RegistryKey rootKey = Registry.CurrentUser.CreateSubKey(@"Software\Classes\deskbox");
-            rootKey.SetValue(null, "URL:DeskBox Protocol");
+            using RegistryKey rootKey = Registry.CurrentUser.CreateSubKey(@"Software\Classes\featherdesk");
+            rootKey.SetValue(null, "URL:FeatherDesk Protocol");
             rootKey.SetValue("URL Protocol", string.Empty);
 
             using (RegistryKey iconKey = rootKey.CreateSubKey("DefaultIcon"))

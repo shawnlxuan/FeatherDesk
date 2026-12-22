@@ -223,7 +223,7 @@ public static partial class CustomWidgetManifestParser
             {
                 diagnostics.Add(new(
                     $"{path}.children",
-                    $"'{type}.children' must be a static JSON array of element ID strings, not {childrenEl.ValueKind}. DeskBox compiles native WinUI visual trees and does NOT support dynamic VDOM arrays in 'children'. For dynamic 2D grids/timetables, use '\"type\": \"ItemsGrid\"' with integer '\"columns\": 5' (or 6), '\"items\": \"${{$computed.cells}}\"', compact cell '\"padding\": \"4,3,4,3\"', and a declarative '\"itemTemplate\"' using 'when' branches for filled cards vs. empty '+' buttons (or use '\"type\": \"List\"').",
+                    $"'{type}.children' must be a static JSON array of element ID strings, not {childrenEl.ValueKind}. FeatherDesk compiles native WinUI visual trees and does NOT support dynamic VDOM arrays in 'children'. For dynamic 2D grids/timetables, use '\"type\": \"ItemsGrid\"' with integer '\"columns\": 5' (or 6), '\"items\": \"${{$computed.cells}}\"', compact cell '\"padding\": \"4,3,4,3\"', and a declarative '\"itemTemplate\"' using 'when' branches for filled cards vs. empty '+' buttons (or use '\"type\": \"List\"').",
                     IsError: true,
                     Code: "InvalidChildrenBinding"));
             }
@@ -1216,7 +1216,7 @@ public static partial class CustomWidgetManifestParser
         {
             diagnostics.Add(new(
                 path,
-                "Action 'command.run' is not available in the Microsoft Store edition of DeskBox."));
+                "Action 'command.run' is not available in the Microsoft Store edition of FeatherDesk."));
             return null;
         }
 #endif

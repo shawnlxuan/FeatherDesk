@@ -176,8 +176,8 @@ public sealed class InstallerUninstallContractTests
         string installerArm64 = ReadRepositoryFile("installer/DeskBox.arm64.iss");
         string storeManifest = ReadRepositoryFile("src/DeskBox/Package.appxmanifest");
 
-        Assert.Contains("#define MyAppPublisher \"Tianyu Zhu\"", installerX64, StringComparison.Ordinal);
-        Assert.Contains("#define MyAppPublisher \"Tianyu Zhu\"", installerArm64, StringComparison.Ordinal);
+        Assert.Contains("#define MyAppPublisher \"shawnlxuan\"", installerX64, StringComparison.Ordinal);
+        Assert.Contains("#define MyAppPublisher \"shawnlxuan\"", installerArm64, StringComparison.Ordinal);
         Assert.DoesNotContain("#define MyAppPublisher \"朱天雨\"", installerX64, StringComparison.Ordinal);
         Assert.DoesNotContain("#define MyAppPublisher \"朱天雨\"", installerArm64, StringComparison.Ordinal);
         Assert.Contains("<PublisherDisplayName>朱天雨</PublisherDisplayName>", storeManifest, StringComparison.Ordinal);
@@ -210,7 +210,7 @@ public sealed class InstallerUninstallContractTests
         Assert.Contains("{cm:PerUserUpgradeScopeMismatch}", installation, StringComparison.Ordinal);
         Assert.DoesNotContain("DelTree(LegacyInstallPath", migration, StringComparison.Ordinal);
         Assert.DoesNotContain("DeskBoxAdminCleanupParam", migration, StringComparison.Ordinal);
-        Assert.Equal(2, CountOccurrences(installer, "AppUserModelID: \"DeskBox.DeskBox\""));
+        Assert.Equal(2, CountOccurrences(installer, "AppUserModelID: \"FeatherDesk.FeatherDesk\""));
         Assert.Contains("'DeskBox.Settings.exe'", installation, StringComparison.Ordinal);
         Assert.Contains("K32EnumProcesses@kernel32.dll", installation, StringComparison.Ordinal);
         Assert.Contains("QueryFullProcessImageNameW@kernel32.dll", installation, StringComparison.Ordinal);
@@ -378,7 +378,7 @@ public sealed class InstallerUninstallContractTests
         const string nativeSource =
             "Source: \"{#MyAppReleaseDir}\\deskbox_native.dll\"; DestDir: \"{app}\"; Flags: ignoreversion";
         const string nativeExclusions =
-            "Excludes: \"DeskBox.exe,DeskBox.Updater.*,DeskBox.ThumbnailProxy.exe,deskbox_native.dll,*.pdb,.mimosa\\*,*\\.mimosa\\*\"";
+            "Excludes: \"FeatherDesk.exe,DeskBox.Updater.*,DeskBox.ThumbnailProxy.exe,deskbox_native.dll,*.pdb,.mimosa\\*,*\\.mimosa\\*\"";
 
         Assert.Contains("-p:DeskBoxRustNative=true", retailPublish, StringComparison.Ordinal);
         Assert.Contains(nativeExclusions, x64, StringComparison.Ordinal);
@@ -653,7 +653,7 @@ public sealed class InstallerUninstallContractTests
         Assert.Contains("AddRunningProcessInstallCandidates", installation, StringComparison.Ordinal);
         Assert.Contains("AddRunningProcessCandidatesViaWin32", installation, StringComparison.Ordinal);
         Assert.Contains("WbemScripting.SWbemLocator", installation, StringComparison.Ordinal);
-        Assert.Contains("SELECT ExecutablePath FROM Win32_Process WHERE Name = ''DeskBox.exe''", installation, StringComparison.Ordinal);
+        Assert.Contains("SELECT ExecutablePath FROM Win32_Process WHERE Name = ''FeatherDesk.exe''", installation, StringComparison.Ordinal);
 
         Assert.Contains("'\\WINDOWSAPPS\\'", installation, StringComparison.Ordinal);
         Assert.Contains("'\\APPDATA\\LOCAL\\TEMP\\'", installation, StringComparison.Ordinal);
@@ -786,16 +786,16 @@ public sealed class InstallerUninstallContractTests
             string installer = Path.Combine(FindRepositoryRoot(), "installer");
             string payload = Directory.CreateDirectory(Path.Combine(root, "payload")).FullName;
             string target = Directory.CreateDirectory(Path.Combine(root, "target")).FullName;
-            string image = Path.Combine(target, "DeskBox.exe");
+            string image = Path.Combine(target, "FeatherDesk.exe");
             string marker = Path.Combine(target, "Assets", "other.txt");
             File.WriteAllText(image, "old");
-            File.WriteAllText(Path.Combine(payload, "DeskBox.exe"), "new");
+            File.WriteAllText(Path.Combine(payload, "FeatherDesk.exe"), "new");
             Directory.CreateDirectory(Path.Combine(payload, "Assets"));
             File.WriteAllText(Path.Combine(payload, "Assets", "other.txt"), "payload");
             string script = Path.Combine(root, "guard.iss");
             File.WriteAllText(script, $$"""
                 #define MyAppReleaseDir "{{payload}}"
-                #define MyAppExeName "DeskBox.exe"
+                #define MyAppExeName "FeatherDesk.exe"
                 #define DeskBoxInstallerPeMachineHex "$8664"
                 [Setup]
                 AppName=DeskBoxImageGuardProbe
@@ -810,8 +810,8 @@ public sealed class InstallerUninstallContractTests
                 [CustomMessages]
                 UpdateImageBusy=Cannot replace image
                 [Files]
-                Source: "{{payload}}\DeskBox.exe"; DestDir: "{app}"; Flags: ignoreversion; BeforeInstall: ReleaseDeskBoxImage; Check: CopyImage
-                Source: "{{payload}}\*"; DestDir: "{code:VerifiedDeskBoxDir}"; Excludes: "DeskBox.exe"; Flags: ignoreversion recursesubdirs createallsubdirs
+                Source: "{{payload}}\FeatherDesk.exe"; DestDir: "{app}"; Flags: ignoreversion; BeforeInstall: ReleaseDeskBoxImage; Check: CopyImage
+                Source: "{{payload}}\*"; DestDir: "{code:VerifiedDeskBoxDir}"; Excludes: "FeatherDesk.exe"; Flags: ignoreversion recursesubdirs createallsubdirs
                 #include "{{installer}}\DeskBox.Installation.iss"
                 #include "{{installer}}\DeskBox.ImageGuard.iss"
                 [Code]
@@ -862,14 +862,14 @@ public sealed class InstallerUninstallContractTests
         {
             string fakePublish = Path.Combine(tempRoot, "publish");
             Directory.CreateDirectory(Path.Combine(fakePublish, "Assets"));
-            File.WriteAllText(Path.Combine(fakePublish, "DeskBox.exe"), "MZ");
+            File.WriteAllText(Path.Combine(fakePublish, "FeatherDesk.exe"), "MZ");
             File.WriteAllText(Path.Combine(fakePublish, "DeskBox.Updater.exe"), "MZ");
             File.WriteAllText(Path.Combine(fakePublish, "DeskBox.ThumbnailProxy.exe"), "MZ");
             File.WriteAllText(Path.Combine(fakePublish, "deskbox_native.dll"), "MZ");
-            File.WriteAllText(Path.Combine(fakePublish, "DeskBox.InstallManifest.txt"), "DeskBox.exe");
+            File.WriteAllText(Path.Combine(fakePublish, "DeskBox.InstallManifest.txt"), "FeatherDesk.exe");
             File.Copy(
-                Path.Combine(repoRoot, "src", "DeskBox", "Assets", "deskbox.ico"),
-                Path.Combine(fakePublish, "Assets", "deskbox.ico"),
+                Path.Combine(repoRoot, "src", "DeskBox", "Assets", "featherdesk.ico"),
+                Path.Combine(fakePublish, "Assets", "featherdesk.ico"),
                 overwrite: true);
 
             string compiledInstallerDir = Path.Combine(tempRoot, "compiled");
@@ -987,7 +987,7 @@ public sealed class InstallerUninstallContractTests
             File.WriteAllText(
                 probeScriptPath,
                 $$"""
-                #define MyAppExeName "DeskBox.exe"
+                #define MyAppExeName "FeatherDesk.exe"
                 #define DeskBoxInstallerPeMachineHex "$8664"
 
                 [Setup]
@@ -1045,14 +1045,14 @@ public sealed class InstallerUninstallContractTests
                   Image: THandle;
                 begin
                   Log('PROBE:BRACE=' + NormalizeDirPath('C:\Portable\{LiteralBrace}\DeskBox\'));
-                  Log('PROBE:UNQUOTE_SPACE=' + UnquoteExecutablePath('C:\Program Files\DeskBox\DeskBox.exe'));
-                  Log('PROBE:UNQUOTE_QUOTED=' + UnquoteExecutablePath('"C:\Users\Test User\Desktop\DeskBox\DeskBox.exe"'));
+                  Log('PROBE:UNQUOTE_SPACE=' + UnquoteExecutablePath('C:\Program Files\DeskBox\FeatherDesk.exe'));
+                  Log('PROBE:UNQUOTE_QUOTED=' + UnquoteExecutablePath('"C:\Users\Test User\Desktop\DeskBox\FeatherDesk.exe"'));
                   LogBool('PERUSER_DESKTOP_POC', IsPerUserProfileInstallPath('{{currentUserProfile}}\Desktop\DeskBox-160-poc-vm-x64\DeskBox-160-poc-vm-x64'));
                   LogBool('PERUSER_OTHER_ACCOUNT', IsPerUserProfileInstallPath('{{usersRoot}}\AnotherDeskBoxUser\Desktop\DeskBox'));
                   LogBool('PERUSER_PUBLIC', IsPerUserProfileInstallPath('{{usersRoot}}\Public\DeskBox'));
                   LogBool('PERUSER_PF', IsPerUserProfileInstallPath(ExpandConstant('{commonpf}\DeskBox')));
                   LogBool('PERUSER_PORTABLE_DRIVE', IsPerUserProfileInstallPath('D:\PortableApps\DeskBox'));
-                  LogBool('EXCL_STORE', IsExcludedHeuristicInstallPath('C:\Program Files\WindowsApps\D1FC332A.DeskBoxWidgets_1.6.0.0_x64\DeskBox'));
+                  LogBool('EXCL_STORE', IsExcludedHeuristicInstallPath('C:\Program Files\WindowsApps\shawnlxuan.FeatherDesk_1.6.0.0_x64\DeskBox'));
                   LogBool('EXCL_ALIAS', IsExcludedHeuristicInstallPath(ExpandConstant('{localappdata}\Microsoft\WindowsApps')));
                   LogBool('EXCL_TEMP', IsExcludedHeuristicInstallPath(ExpandConstant('{%TEMP}\DeskBoxExtract')));
                   LogBool('EXCL_UPDATES', IsExcludedHeuristicInstallPath(ExpandConstant('{localappdata}\DeskBox\updates\1.6.0')));
@@ -1076,7 +1076,7 @@ public sealed class InstallerUninstallContractTests
                   CloseHandle(Image);
                   LogBool('IMAGE_RELEASED', DeleteFile('{{tempRoot}}\Idle.exe'));
                   try
-                    RegWriteStringValue(HKEY_CURRENT_USER, '{{storeProbeRegBase}}\Installed\AppModel\Repository\Packages\D1FC332A.DeskBoxWidgets_1.6.0.0_x64__abc', '', '');
+                    RegWriteStringValue(HKEY_CURRENT_USER, '{{storeProbeRegBase}}\Installed\AppModel\Repository\Packages\shawnlxuan.FeatherDesk_1.6.0.0_x64__abc', '', '');
                     RegWriteStringValue(HKEY_CURRENT_USER, '{{storeProbeRegBase}}\NotInstalled\AppModel\Repository\Packages\OtherVendor.OtherApp_1.0.0.0_x64__xyz', '', '');
                     RegWriteStringValue(HKEY_CURRENT_USER, '{{storeProbeRegBase}}\FreshProfile\Explorer', '', '');
                     Log('PROBE:STORE_INSTALLED=' + IntToStr(ProbeStoreDeskBoxRegistryKey(HKEY_CURRENT_USER, '{{storeProbeRegBase}}\Installed\AppModel\Repository\Packages', '{{storeProbeRegBase}}\Installed')));
@@ -1092,9 +1092,9 @@ public sealed class InstallerUninstallContractTests
                   ExistingInstallPath := '';
                   SetArrayLength(RunningUnregisteredProcessPaths, 0);
                   ForceDirectories('{{tempRoot}}\PortableUnregistered');
-                  SaveStringToFile('{{tempRoot}}\PortableUnregistered\DeskBox.exe', 'stub', False);
+                  SaveStringToFile('{{tempRoot}}\PortableUnregistered\FeatherDesk.exe', 'stub', False);
                   ForceDirectories('{{tempRoot}}\RegisteredWithUninstaller');
-                  SaveStringToFile('{{tempRoot}}\RegisteredWithUninstaller\DeskBox.exe', 'stub', False);
+                  SaveStringToFile('{{tempRoot}}\RegisteredWithUninstaller\FeatherDesk.exe', 'stub', False);
                   SaveStringToFile('{{tempRoot}}\RegisteredWithUninstaller\unins000.dat', 'stub', False);
                   LogBool('FOOTPRINT_PORTABLE', HasAnyInstallFootprintForPath('{{tempRoot}}\PortableUnregistered'));
                   LogBool('FOOTPRINT_UNINS', HasAnyInstallFootprintForPath('{{tempRoot}}\RegisteredWithUninstaller'));
@@ -1103,11 +1103,11 @@ public sealed class InstallerUninstallContractTests
                   LogBool('MIGRATE_TARGET_PF', IsPerUserMigrationTargetCompatible('C:\Program Files\DeskBox', '{{currentUserProfile}}\AppData\Local\Programs\DeskBox'));
                   LogBool('MIGRATE_TARGET_PROFILE', IsPerUserMigrationTargetCompatible('{{currentUserProfile}}\AppData\Local\Programs\DeskBox', '{{currentUserProfile}}\AppData\Local\Programs\DeskBox'));
                   ForceDirectories('{{tempRoot}}\PerUserMig');
-                  SaveStringToFile('{{tempRoot}}\PerUserMig\DeskBox.exe', 'stub', False);
+                  SaveStringToFile('{{tempRoot}}\PerUserMig\FeatherDesk.exe', 'stub', False);
                   SaveStringToFile('{{tempRoot}}\PerUserMig\unrelated-user-note.txt', 'keep', False);
                   SelfExePath := '';
                   LogBool('MIGRATE_EXEC_CLEANUP', MigrateOutOldPerUserInstallation('{{tempRoot}}\PerUserMig', SelfExePath));
-                  LogBool('MIGRATE_EXE_GONE', not FileExists('{{tempRoot}}\PerUserMig\DeskBox.exe'));
+                  LogBool('MIGRATE_EXE_GONE', not FileExists('{{tempRoot}}\PerUserMig\FeatherDesk.exe'));
                   LogBool('MIGRATE_NOTE_KEPT', FileExists('{{tempRoot}}\PerUserMig\unrelated-user-note.txt'));
                   // Excluded temp root is bypassed only when probing outside %TEMP%; testHasAnyInstallFootprint directly above,
                   // and test AddRunningUnregisteredProcessPath + AddHeuristicInstallCandidate separation:
@@ -1135,8 +1135,8 @@ public sealed class InstallerUninstallContractTests
 
             string log = File.ReadAllText(probeLogPath);
             Assert.Contains(@"PROBE:BRACE=C:\Portable\{LiteralBrace}\DeskBox", log, StringComparison.Ordinal);
-            Assert.Contains(@"PROBE:UNQUOTE_SPACE=C:\Program Files\DeskBox\DeskBox.exe", log, StringComparison.Ordinal);
-            Assert.Contains(@"PROBE:UNQUOTE_QUOTED=C:\Users\Test User\Desktop\DeskBox\DeskBox.exe", log, StringComparison.Ordinal);
+            Assert.Contains(@"PROBE:UNQUOTE_SPACE=C:\Program Files\DeskBox\FeatherDesk.exe", log, StringComparison.Ordinal);
+            Assert.Contains(@"PROBE:UNQUOTE_QUOTED=C:\Users\Test User\Desktop\DeskBox\FeatherDesk.exe", log, StringComparison.Ordinal);
             Assert.Contains("PROBE:PERUSER_DESKTOP_POC=1", log, StringComparison.Ordinal);
             Assert.Contains("PROBE:PERUSER_OTHER_ACCOUNT=1", log, StringComparison.Ordinal);
             Assert.Contains("PROBE:PERUSER_PUBLIC=0", log, StringComparison.Ordinal);

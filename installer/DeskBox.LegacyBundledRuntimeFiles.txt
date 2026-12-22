@@ -13,8 +13,8 @@ Assets/deskbox-tray-dark.ico
 Assets/deskbox-tray-dark.svg
 Assets/deskbox-tray-light.ico
 Assets/deskbox-tray-light.svg
-Assets/deskbox.ico
-Assets/deskbox.svg
+Assets/featherdesk.ico
+Assets/featherdesk.png
 Assets/SettingsNavIcons/about.svg
 Assets/SettingsNavIcons/appearance.svg
 Assets/SettingsNavIcons/capsule-mode.svg
@@ -26,7 +26,6 @@ Assets/SettingsNavIcons/maintenance.svg
 Assets/SettingsNavIcons/widget-groups.svg
 Assets/Support/support-alipay.png
 Assets/Support/support-wechat.png
-Assets/wechat-qrcode.jpg
 Assets/WidgetTitleIcons/default.svg
 Assets/WidgetTitleIcons/glance.svg
 Assets/WidgetTitleIcons/managed-storage.svg
@@ -82,9 +81,9 @@ de-DE/Microsoft.UI.Xaml.Phone.dll.mui
 deskbox_native.dll
 DeskBox.deps.json
 DeskBox.dll
-DeskBox.exe
+FeatherDesk.exe
 DeskBox.pdb
-DeskBox.pri
+FeatherDesk.pri
 DeskBox.runtimeconfig.json
 DeskBox.Settings.deps.json
 DeskBox.Settings.dll

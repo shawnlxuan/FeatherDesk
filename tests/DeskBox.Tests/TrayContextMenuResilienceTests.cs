@@ -18,11 +18,11 @@ public sealed class TrayContextMenuResilienceTests
     public void DeterministicIconGuid_IsCaseInsensitivePerExecutableAndDistinctAcrossPaths()
     {
         Guid installedLower = NativeTrayIconHost.ComputeDeterministicIconGuid(
-            @"c:\program files\deskbox\deskbox.exe");
+            @"c:\program files\deskbox\featherdesk.exe");
         Guid installedUpper = NativeTrayIconHost.ComputeDeterministicIconGuid(
-            @"C:\Program Files\DeskBox\DeskBox.exe");
+            @"C:\Program Files\DeskBox\FeatherDesk.exe");
         Guid debugRepo = NativeTrayIconHost.ComputeDeterministicIconGuid(
-            @"D:\project\wingezi\src\DeskBox\bin\Debug\net10.0-windows10.0.22621.0\DeskBox.exe");
+            @"D:\project\wingezi\src\DeskBox\bin\Debug\net10.0-windows10.0.22621.0\FeatherDesk.exe");
 
         Assert.NotEqual(Guid.Empty, installedLower);
         Assert.Equal(installedLower, installedUpper);
@@ -58,7 +58,7 @@ public sealed class TrayContextMenuResilienceTests
     [Fact]
     public async Task BuildTrayMenuEntriesCore_IncludesAllFixedActionsWidgetDescriptorsAndConditionalUpdate()
     {
-        string tempDir = Path.Combine(Path.GetTempPath(), $"deskbox-tray-test-{Guid.NewGuid():N}");
+        string tempDir = Path.Combine(Path.GetTempPath(), $"featherdesk-tray-test-{Guid.NewGuid():N}");
         Directory.CreateDirectory(tempDir);
         try
         {
@@ -128,7 +128,7 @@ public sealed class TrayContextMenuResilienceTests
     [Fact]
     public async Task BuildTrayMenuEntriesCore_IncludesGlobalSearchBelowOrganizeDesktopAndInvokesCallback()
     {
-        string tempDir = Path.Combine(Path.GetTempPath(), $"deskbox-tray-search-{Guid.NewGuid():N}");
+        string tempDir = Path.Combine(Path.GetTempPath(), $"featherdesk-tray-search-{Guid.NewGuid():N}");
         Directory.CreateDirectory(tempDir);
         try
         {

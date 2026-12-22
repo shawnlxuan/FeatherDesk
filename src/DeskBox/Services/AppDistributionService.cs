@@ -5,7 +5,7 @@ namespace DeskBox.Services;
 
 public sealed class AppDistributionService
 {
-    public const string StoreIdentityName = "D1FC332A.DeskBoxWidgets";
+    public const string StoreIdentityName = "shawnlxuan.FeatherDesk";
     public const string StorePackageFamilyPrefix = StoreIdentityName + "_";
 
     public static AppDistributionService Current { get; } = new();
@@ -38,8 +38,8 @@ public sealed class AppDistributionService
 
     /// <summary>
     /// True only when the current process runs inside the Microsoft Store MSIX identity
-    /// (<c>D1FC332A.DeskBoxWidgets_*</c>), never when running unpackaged or inside the
-    /// Direct Sparse shell-extension package (<c>TianyuZhu.DeskBox.Shell_*</c>).
+    /// (<c>shawnlxuan.FeatherDesk_*</c>), never when running unpackaged or inside the
+    /// Direct Sparse shell-extension package (<c>shawnlxuan.FeatherDesk.Shell_*</c>).
     /// </summary>
     public bool IsStorePackageIdentity =>
         IsPackaged &&

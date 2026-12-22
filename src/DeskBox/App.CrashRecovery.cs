@@ -13,7 +13,7 @@ public partial class App
             System.Diagnostics.Debugger.IsAttached)
             return;
 
-        string app = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+        string app = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         if (!string.Equals(Environment.ProcessPath, app, StringComparison.OrdinalIgnoreCase)) return;
         var distribution = AppDistributionService.Current;
         string observer = distribution.IsMicrosoftStore || distribution.IsStorePackageIdentity

@@ -1,40 +1,40 @@
 ﻿[Code]
 const
-  DeskBoxProcessName = 'DeskBox.exe';
-  DeskBoxDataSettingsPath = '{localappdata}\DeskBox\data\settings.json';
-  DeskBoxDataRootBootstrapPath = '{localappdata}\DeskBox\data-root.json';
-  DeskBoxDefaultManagedStorageRootPath = '{%USERPROFILE}\DeskBox';
-  DeskBoxAppDataRootPath = '{localappdata}\DeskBox';
-  DeskBoxRecoveryRootPath = '{localappdata}\DeskBox-Recovery';
+  DeskBoxProcessName = 'FeatherDesk.exe';
+  DeskBoxDataSettingsPath = '{localappdata}\FeatherDesk\data\settings.json';
+  DeskBoxDataRootBootstrapPath = '{localappdata}\FeatherDesk\data-root.json';
+  DeskBoxDefaultManagedStorageRootPath = '{%USERPROFILE}\FeatherDesk';
+  DeskBoxAppDataRootPath = '{localappdata}\FeatherDesk';
+  DeskBoxRecoveryRootPath = '{localappdata}\FeatherDesk-Recovery';
   // Identity Name of the Microsoft Store (MSIX) package declared in
-  // src\DeskBox\Package.appxmanifest. The Store edition keeps its data inside
-  // %USERPROFILE%\.deskbox (and legacy %USERPROFILE%\DeskBox\.appdata / MSIX LocalCache), separate from
+  // src\FeatherDesk\Package.appxmanifest. The Store edition keeps its data inside
+  // %USERPROFILE%\.deskbox (and legacy %USERPROFILE%\FeatherDesk\.appdata / MSIX LocalCache), separate from
   // the two data roots above, so this uninstaller never deletes Store data;
   // while the Store edition is present (or its state cannot be verified) those
   // roots are still kept as a conservative safety measure.
-  DeskBoxStorePackageIdentityName = 'D1FC332A.DeskBoxWidgets';
-  DeskBoxDirectShellSparsePackageIdentityName = 'TianyuZhu.DeskBox.Shell';
+  DeskBoxStorePackageIdentityName = 'shawnlxuan.FeatherDesk';
+  DeskBoxDirectShellSparsePackageIdentityName = 'shawnlxuan.FeatherDesk.Shell';
   DeskBoxUnregisterSparseMsixArgument = '--unregister-shell-sparse-msix';
   DeskBoxShellMenuStateFileName = 'shell-menu-state.json';
   DeskBoxPendingShellImportsDirName = 'pending-shell-imports';
   DeskBoxStorePackagesAncestorKey = 'Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion';
   DeskBoxStorePackagesRegistryKey = 'Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages';
-  DeskBoxTemporaryRootPath = '{%TEMP}\DeskBox';
+  DeskBoxTemporaryRootPath = '{%TEMP}\FeatherDesk';
   DeskBoxFeedbackTemporaryRootPath = '{%TEMP}\DeskBoxFeedback';
   DeskBoxSettingsHostTraceLogPath = '{%TEMP}\deskbox-settings-host.log';
   DeskBoxJumpListCustomDestinationsPath = '{userappdata}\Microsoft\Windows\Recent\CustomDestinations\3bd2d2b294e73d6e.customDestinations-ms';
-  DeskBoxProductRegistryKey = 'Software\DeskBox';
+  DeskBoxProductRegistryKey = 'Software\FeatherDesk';
   DeskBoxStartupRunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
   DeskBoxStartupApprovedRunKey = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run';
-  DeskBoxStartupTaskNamePrefix = 'DeskBox User Startup';
-  DeskBoxAppUserModelId = 'DeskBox.DeskBox';
+  FeatherDeskStartupTaskNamePrefix = 'FeatherDesk User Startup';
+  DeskBoxAppUserModelId = 'FeatherDesk.FeatherDesk';
   DeskBoxAppUserModelIdRegistryKey = 'Software\Classes\AppUserModelId';
   DeskBoxNotificationSettingsRegistryKey = 'Software\Microsoft\Windows\CurrentVersion\Notifications\Settings';
   DeskBoxClassesClsidRegistryKey = 'Software\Classes\CLSID';
-  DeskBoxProtocolRegistryKey = 'Software\Classes\deskbox';
+  DeskBoxProtocolRegistryKey = 'Software\Classes\featherdesk';
   DeskBoxPurgeUserDataParameter = '/PURGEUSERDATA';
-  DeskBoxManagedStorageShortcutFileName = 'DeskBox Files.lnk';
-  DeskBoxManagedStorageShortcutDescription = 'DeskBox managed storage';
+  DeskBoxManagedStorageShortcutFileName = 'FeatherDesk Files.lnk';
+  DeskBoxManagedStorageShortcutDescription = 'FeatherDesk managed storage';
   // Three states of the Microsoft Store edition probe: not registered for the
   // current user, registered for the current user, or unverifiable. Unknown
   // is handled exactly like installed (fail closed) so shared user content is
@@ -418,7 +418,7 @@ begin
     if Number = 1 then
       CandidateName := DeskBoxManagedStorageShortcutFileName
     else
-      CandidateName := 'DeskBox Files (' + IntToStr(Number) + ').lnk';
+      CandidateName := 'FeatherDesk Files (' + IntToStr(Number) + ').lnk';
 
     CandidatePath := AddBackslash(ExpandConstant('{userdesktop}')) + CandidateName;
     if ShortcutTargetsManagedStorage(CandidatePath, FolderPath) then
@@ -451,7 +451,7 @@ begin
     if Number = 1 then
       CandidateName := DeskBoxManagedStorageShortcutFileName
     else
-      CandidateName := 'DeskBox Files (' + IntToStr(Number) + ').lnk';
+      CandidateName := 'FeatherDesk Files (' + IntToStr(Number) + ').lnk';
 
     CandidatePath := AddBackslash(ExpandConstant('{userdesktop}')) + CandidateName;
     if (not FileExists(CandidatePath)) and (not DirExists(CandidatePath)) then
@@ -482,7 +482,7 @@ begin
     ShortcutObject.Save;
     Result := FileExists(ShortcutPath);
   except
-    Log('DeskBox uninstall could not create the managed storage shortcut: ' + ShortcutPath);
+    Log('FeatherDesk uninstall could not create the managed storage shortcut: ' + ShortcutPath);
   end;
 end;
 
@@ -524,7 +524,7 @@ begin
   // icons (a suppressed prompt would fall through to the default Yes).
   if UninstallSilent then
   begin
-    Log('DeskBox silent uninstall skipped the managed storage shortcut offer. Managed storage root: ' + FolderPath);
+    Log('FeatherDesk silent uninstall skipped the managed storage shortcut offer. Managed storage root: ' + FolderPath);
     Exit;
   end;
 
@@ -538,7 +538,7 @@ begin
        ConfiguredShortcutPath,
        ExistingShortcutPath) then
   begin
-    Log('DeskBox managed storage shortcut already exists: ' + ExistingShortcutPath);
+    Log('FeatherDesk managed storage shortcut already exists: ' + ExistingShortcutPath);
     Exit;
   end;
 
@@ -548,13 +548,13 @@ begin
        MB_YESNO or MB_DEFBUTTON1,
        IDYES) <> IDYES then
   begin
-    Log('DeskBox managed storage shortcut creation was declined.');
+    Log('FeatherDesk managed storage shortcut creation was declined.');
     Exit;
   end;
 
   NewShortcutPath := GetAvailableManagedStorageShortcutPath(ConfiguredShortcutPath);
   if CreateManagedStorageShortcut(NewShortcutPath, FolderPath) then
-    Log('DeskBox uninstall created managed storage shortcut: ' + NewShortcutPath)
+    Log('FeatherDesk uninstall created managed storage shortcut: ' + NewShortcutPath)
   else
     SuppressibleMsgBox(
       FmtMessage(ExpandConstant('{cm:ManagedStorageShortcutCreateFailed}'), [FolderPath]),
@@ -652,7 +652,7 @@ begin
   // never delete managed storage anyway.
   if UninstallSilent then
   begin
-    Log('DeskBox silent uninstall preserved non-empty managed storage folder: ' + FolderPath);
+    Log('FeatherDesk silent uninstall preserved non-empty managed storage folder: ' + FolderPath);
     Exit;
   end;
 
@@ -713,13 +713,13 @@ begin
          (CompareText(Copy(PackageName, 1, Length(PackagePrefix)), PackagePrefix) = 0) then
       begin
         Result := StoreDeskBoxStateInstalled;
-        Log('DeskBox uninstall detected the Microsoft Store edition for the current user: ' + PackageName);
+        Log('FeatherDesk uninstall detected the Microsoft Store edition for the current user: ' + PackageName);
         Exit;
       end;
     end;
 
     Result := StoreDeskBoxStateNotInstalled;
-    Log('DeskBox uninstall found no Microsoft Store edition for the current user.');
+    Log('FeatherDesk uninstall found no Microsoft Store edition for the current user.');
     Exit;
   end;
 
@@ -763,7 +763,7 @@ begin
       if not FoundChild then
       begin
         Result := StoreDeskBoxStateNotInstalled;
-        Log('DeskBox uninstall confirmed AppModel repository subkey "' + Segment + '" is absent for the current user; no Microsoft Store edition is installed.');
+        Log('FeatherDesk uninstall confirmed AppModel repository subkey "' + Segment + '" is absent for the current user; no Microsoft Store edition is installed.');
         Exit;
       end;
 
@@ -798,7 +798,7 @@ begin
      (not RegKeyExists(HKEY_LOCAL_MACHINE, 'SYSTEM\CurrentControlSet\Services\AppXSvc')) then
   begin
     Result := StoreDeskBoxStateNotInstalled;
-    Log('DeskBox uninstall found no AppX platform (WindowsApps directory and AppXSvc service are absent); the Microsoft Store edition cannot be installed.');
+    Log('FeatherDesk uninstall found no AppX platform (WindowsApps directory and AppXSvc service are absent); the Microsoft Store edition cannot be installed.');
     Exit;
   end;
 
@@ -807,7 +807,7 @@ begin
     DeskBoxStorePackagesRegistryKey,
     DeskBoxStorePackagesAncestorKey);
   if Result = StoreDeskBoxStateUnknown then
-    Log('DeskBox uninstall could not verify the Microsoft Store edition on an AppX-capable system; treating it as installed to protect user data.');
+    Log('FeatherDesk uninstall could not verify the Microsoft Store edition on an AppX-capable system; treating it as installed to protect user data.');
 end;
 
 function ChooseAppDataRemoval: Boolean;
@@ -825,7 +825,7 @@ begin
       StoreDeskBoxStateInstalled:
         begin
           PurgeDeskBoxAppData := False;
-          Log('DeskBox uninstall skipped the /PURGEUSERDATA purge because the Microsoft Store edition is still installed for this user.');
+          Log('FeatherDesk uninstall skipped the /PURGEUSERDATA purge because the Microsoft Store edition is still installed for this user.');
           // Interactive callers deserve the same explanation the Unknown
           // branch gets; silent runs suppress this automatically.
           if not UninstallSilent then
@@ -838,7 +838,7 @@ begin
       StoreDeskBoxStateUnknown:
         begin
           PurgeDeskBoxAppData := False;
-          Log('DeskBox uninstall skipped the /PURGEUSERDATA purge because the Microsoft Store edition state could not be verified.');
+          Log('FeatherDesk uninstall skipped the /PURGEUSERDATA purge because the Microsoft Store edition state could not be verified.');
           if not UninstallSilent then
             SuppressibleMsgBox(
               ExpandConstant('{cm:StoreEditionStateUnknown}'),
@@ -847,7 +847,7 @@ begin
               IDOK);
         end;
     else
-      Log('DeskBox uninstall will purge application data because /PURGEUSERDATA was specified.');
+      Log('FeatherDesk uninstall will purge application data because /PURGEUSERDATA was specified.');
     end;
     Result := True;
     Exit;
@@ -859,7 +859,7 @@ begin
   if UninstallSilent then
   begin
     PurgeDeskBoxAppData := False;
-    Log('DeskBox silent uninstall will preserve application data and recovery snapshots.');
+    Log('FeatherDesk silent uninstall will preserve application data and recovery snapshots.');
     Result := True;
     Exit;
   end;
@@ -885,7 +885,7 @@ begin
     IDYES:
       begin
         PurgeDeskBoxAppData := False;
-        Log('DeskBox uninstall will preserve application data and recovery snapshots.');
+        Log('FeatherDesk uninstall will preserve application data and recovery snapshots.');
         Result := True;
       end;
     IDNO:
@@ -894,7 +894,7 @@ begin
           StoreDeskBoxStateInstalled:
             begin
               PurgeDeskBoxAppData := False;
-              Log('DeskBox uninstall preserved application data because the Microsoft Store edition is still installed for this user.');
+              Log('FeatherDesk uninstall preserved application data because the Microsoft Store edition is still installed for this user.');
               SuppressibleMsgBox(
                 ExpandConstant('{cm:StoreEditionDataPreserved}'),
                 mbInformation,
@@ -904,7 +904,7 @@ begin
           StoreDeskBoxStateUnknown:
             begin
               PurgeDeskBoxAppData := False;
-              Log('DeskBox uninstall preserved application data because the Microsoft Store edition state could not be verified.');
+              Log('FeatherDesk uninstall preserved application data because the Microsoft Store edition state could not be verified.');
               SuppressibleMsgBox(
                 ExpandConstant('{cm:StoreEditionStateUnknown}'),
                 mbInformation,
@@ -914,32 +914,32 @@ begin
         else
           begin
             PurgeDeskBoxAppData := True;
-            Log('DeskBox uninstall will permanently remove application data and recovery snapshots.');
+            Log('FeatherDesk uninstall will permanently remove application data and recovery snapshots.');
           end;
         end;
         Result := True;
       end;
     else
-      Log('DeskBox uninstall was cancelled at the application data choice.');
+      Log('FeatherDesk uninstall was cancelled at the application data choice.');
   end;
 end;
 
 procedure StopDeskBoxProcess;
 begin
-  Log('正在停止 DeskBox 进程。');
+  Log('正在停止 FeatherDesk 进程。');
   if StopDeskBoxProcessesAtPath(ExpandConstant('{app}')) then
     // The uninstaller does not run Restart Manager, so give the killed
     // processes a beat to release their file handles before DelTree.
     Sleep(1500)
   else
-    Log('DeskBox uninstall could not stop only the current installation processes.');
+    Log('FeatherDesk uninstall could not stop only the current installation processes.');
 end;
 
 function IsOwnedStartupExecutableName(FileName: string): Boolean;
 begin
   Result :=
     (CompareText(FileName, DeskBoxProcessName) = 0) or
-    (CompareText(FileName, 'DeskBox.Settings.exe') = 0) or
+    (CompareText(FileName, 'FeatherDesk.Settings.exe') = 0) or
     (CompareText(FileName, 'DeskBox.Updater.exe') = 0);
 end;
 
@@ -963,21 +963,21 @@ var
   Value: string;
   StartupExecutablePath: string;
 begin
-  if RegQueryStringValue(RootKey, RunKey, 'DeskBox', Value) then
+  if RegQueryStringValue(RootKey, RunKey, 'FeatherDesk', Value) then
   begin
     StartupExecutablePath := ExtractExecutablePath(Value);
     if SameInstallPath(ExtractFileDir(StartupExecutablePath), ExpandConstant('{app}')) and
        IsOwnedStartupExecutableName(ExtractFileName(StartupExecutablePath)) and
-       RegDeleteValue(RootKey, RunKey, 'DeskBox') then
+       RegDeleteValue(RootKey, RunKey, 'FeatherDesk') then
     begin
-      RegDeleteValue(RootKey, ApprovedKey, 'DeskBox');
-      Log('DeskBox uninstall removed startup registry entry (' + ScopeLabel + ').');
+      RegDeleteValue(RootKey, ApprovedKey, 'FeatherDesk');
+      Log('FeatherDesk uninstall removed startup registry entry (' + ScopeLabel + ').');
     end
     else
-      Log('DeskBox uninstall preserved startup registry entry owned by another DeskBox installation (' + ScopeLabel + ').');
+      Log('FeatherDesk uninstall preserved startup registry entry owned by another FeatherDesk installation (' + ScopeLabel + ').');
   end
   else if AllowOrphanApprovedCleanup and PurgeDeskBoxAppData then
-    RegDeleteValue(RootKey, ApprovedKey, 'DeskBox');
+    RegDeleteValue(RootKey, ApprovedKey, 'FeatherDesk');
 end;
 
 procedure RemoveOwnedStartupShortcut(ShortcutPath: string; ScopeLabel: string);
@@ -985,9 +985,9 @@ begin
   if ShortcutTargetsCurrentInstall(ShortcutPath) then
   begin
     if DeleteFile(ShortcutPath) then
-      Log('DeskBox uninstall removed legacy startup shortcut (' + ScopeLabel + ').')
+      Log('FeatherDesk uninstall removed legacy startup shortcut (' + ScopeLabel + ').')
     else
-      Log('DeskBox uninstall failed to remove legacy startup shortcut (' + ScopeLabel + ').');
+      Log('FeatherDesk uninstall failed to remove legacy startup shortcut (' + ScopeLabel + ').');
   end;
 end;
 
@@ -1022,16 +1022,16 @@ begin
   end;
 
   // Also remove ownership-checked legacy startup folder shortcuts.
-  RemoveOwnedStartupShortcut(ExpandConstant('{userstartup}\DeskBox.lnk'), 'user');
+  RemoveOwnedStartupShortcut(ExpandConstant('{userstartup}\FeatherDesk.lnk'), 'user');
   if IsAdminInstallMode then
-    RemoveOwnedStartupShortcut(ExpandConstant('{commonstartup}\DeskBox.lnk'), 'common');
+    RemoveOwnedStartupShortcut(ExpandConstant('{commonstartup}\FeatherDesk.lnk'), 'common');
 end;
 
-function IsDeskBoxStartupTaskName(TaskName: string): Boolean;
+function IsFeatherDeskStartupTaskName(TaskName: string): Boolean;
 begin
   Result :=
-    (CompareText(TaskName, DeskBoxStartupTaskNamePrefix) = 0) or
-    (Pos(Uppercase(DeskBoxStartupTaskNamePrefix + '-'), Uppercase(TaskName)) = 1);
+    (CompareText(TaskName, FeatherDeskStartupTaskNamePrefix) = 0) or
+    (Pos(Uppercase(FeatherDeskStartupTaskNamePrefix + '-'), Uppercase(TaskName)) = 1);
 end;
 
 procedure RemoveStartupScheduledTasks;
@@ -1058,13 +1058,13 @@ begin
       try
         RegisteredTask := RegisteredTasks.Item(TaskIndex);
         TaskName := RegisteredTask.Name;
-        if IsDeskBoxStartupTaskName(TaskName) then
+        if IsFeatherDeskStartupTaskName(TaskName) then
         begin
           TaskDefinition := RegisteredTask.Definition;
           Actions := TaskDefinition.Actions;
 
           if Actions.Count < 1 then
-            Log('DeskBox uninstall preserved a startup task with no executable action: ' + TaskName)
+            Log('FeatherDesk uninstall preserved a startup task with no executable action: ' + TaskName)
           else
           begin
             Action := Actions.Item(1);
@@ -1073,18 +1073,18 @@ begin
                IsOwnedStartupExecutableName(ExtractFileName(ActionPath)) then
             begin
               RootFolder.DeleteTask(TaskName, 0);
-              Log('DeskBox uninstall removed startup scheduled task: ' + TaskName);
+              Log('FeatherDesk uninstall removed startup scheduled task: ' + TaskName);
             end
             else
-              Log('DeskBox uninstall preserved a startup task owned by another DeskBox installation: ' + TaskName);
+              Log('FeatherDesk uninstall preserved a startup task owned by another FeatherDesk installation: ' + TaskName);
           end;
         end;
       except
-        Log('DeskBox uninstall skipped a startup scheduled task that could not be inspected.');
+        Log('FeatherDesk uninstall skipped a startup scheduled task that could not be inspected.');
       end;
     end;
   except
-    Log('DeskBox startup scheduled tasks could not be fully inspected.');
+    Log('FeatherDesk startup scheduled tasks could not be fully inspected.');
   end;
 end;
 
@@ -1095,13 +1095,13 @@ var
   FindRec: TFindRec;
 begin
   TaskbarPinnedDir := ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar');
-  Path := AddBackslash(TaskbarPinnedDir) + 'DeskBox.lnk';
+  Path := AddBackslash(TaskbarPinnedDir) + 'FeatherDesk.lnk';
   if ShortcutTargetsCurrentInstall(Path) then
   begin
     if DeleteFile(Path) then
-      Log('DeskBox uninstall removed taskbar pinned shortcut.')
+      Log('FeatherDesk uninstall removed taskbar pinned shortcut.')
     else
-      Log('DeskBox uninstall failed to remove taskbar pinned shortcut.');
+      Log('FeatherDesk uninstall failed to remove taskbar pinned shortcut.');
   end;
 
   if DirExists(TaskbarPinnedDir) and FindFirst(AddBackslash(TaskbarPinnedDir) + '*.lnk', FindRec) then
@@ -1114,9 +1114,9 @@ begin
           if ShortcutTargetsCurrentInstall(Path) then
           begin
             if DeleteFile(Path) then
-              Log('DeskBox uninstall removed taskbar pinned shortcut: ' + FindRec.Name)
+              Log('FeatherDesk uninstall removed taskbar pinned shortcut: ' + FindRec.Name)
             else
-              Log('DeskBox uninstall failed to remove taskbar pinned shortcut: ' + FindRec.Name);
+              Log('FeatherDesk uninstall failed to remove taskbar pinned shortcut: ' + FindRec.Name);
           end;
         end;
       until not FindNext(FindRec);
@@ -1133,9 +1133,9 @@ begin
   if RegQueryStringValue(RootKey, DeskBoxAppCompatLayersKey, ExePath, Value) then
   begin
     if RegDeleteValue(RootKey, DeskBoxAppCompatLayersKey, ExePath) then
-      Log('DeskBox uninstall removed AppCompat value: ' + ExePath)
+      Log('FeatherDesk uninstall removed AppCompat value: ' + ExePath)
     else
-      Log('DeskBox uninstall failed to remove AppCompat value: ' + ExePath);
+      Log('FeatherDesk uninstall failed to remove AppCompat value: ' + ExePath);
   end;
 end;
 
@@ -1144,8 +1144,8 @@ var
   ExePath: string;
   SettingsExePath: string;
 begin
-  ExePath := ExpandConstant('{app}\DeskBox.exe');
-  SettingsExePath := ExpandConstant('{app}\DeskBox.Settings.exe');
+  ExePath := ExpandConstant('{app}\FeatherDesk.exe');
+  SettingsExePath := ExpandConstant('{app}\FeatherDesk.Settings.exe');
   RemoveAppCompatFlagForRootAndExe(HKEY_CURRENT_USER, ExePath);
   RemoveAppCompatFlagForRootAndExe(HKEY_CURRENT_USER, SettingsExePath);
   if IsAdminInstallMode then
@@ -1166,7 +1166,7 @@ begin
         ExtractFileName(RemoveBackslashUnlessRoot(Path)),
         ExpectedLeafName) <> 0) then
   begin
-    Log('DeskBox uninstall refused to delete an unexpected directory: ' + Path);
+    Log('FeatherDesk uninstall refused to delete an unexpected directory: ' + Path);
     Exit;
   end;
 
@@ -1175,9 +1175,9 @@ begin
   begin
     Result := DelTree(Path, True, True, True);
     if Result then
-      Log('DeskBox uninstall removed directory: ' + Path)
+      Log('FeatherDesk uninstall removed directory: ' + Path)
     else
-      Log('DeskBox uninstall could not completely remove directory: ' + Path);
+      Log('FeatherDesk uninstall could not completely remove directory: ' + Path);
   end;
 end;
 
@@ -1219,7 +1219,7 @@ begin
   if FileExists(AddBackslash(CustomRootPath) + DeskBoxShellMenuStateFileName) then
     DeleteFile(AddBackslash(CustomRootPath) + DeskBoxShellMenuStateFileName);
 
-  if FindFirst(AddBackslash(CustomRootPath) + 'DeskBox*.log', FindRec) then
+  if FindFirst(AddBackslash(CustomRootPath) + 'FeatherDesk*.log', FindRec) then
   begin
     try
       repeat
@@ -1254,7 +1254,7 @@ begin
   if not DeleteExpectedDirectory(
       TemporaryPath,
       ExpandConstant(DeskBoxTemporaryRootPath),
-      'DeskBox') then
+      'FeatherDesk') then
     AppendFailedCleanupPath(FailedPaths, TemporaryPath);
 
   FeedbackTemporaryPath := ExpandConstant(DeskBoxFeedbackTemporaryRootPath);
@@ -1275,18 +1275,18 @@ begin
     if not DeleteExpectedDirectory(
         AppDataPath,
         ExpandConstant(DeskBoxAppDataRootPath),
-        'DeskBox') then
+        'FeatherDesk') then
       AppendFailedCleanupPath(FailedPaths, AppDataPath);
     if not DeleteExpectedDirectory(
         RecoveryPath,
         ExpandConstant(DeskBoxRecoveryRootPath),
-        'DeskBox-Recovery') then
+        'FeatherDesk-Recovery') then
       AppendFailedCleanupPath(FailedPaths, RecoveryPath);
     if HasCustomAppData then
       RemoveCustomAppDataRootIfOwned(CustomAppDataPath, FailedPaths);
 
-    // Remove the JumpList custom-destinations file only when no other DeskBox
-    // installation still owns the shared DeskBox.DeskBox AUMID registration.
+    // Remove the JumpList custom-destinations file only when no other FeatherDesk
+    // installation still owns the shared FeatherDesk.FeatherDesk AUMID registration.
     if not RegKeyExists(
          HKEY_CURRENT_USER,
          DeskBoxAppUserModelIdRegistryKey + '\' + DeskBoxAppUserModelId) then
@@ -1302,7 +1302,7 @@ begin
     // unconditionally (the admin branch never did — asymmetric).
     if RegKeyExists(HKEY_CURRENT_USER, DeskBoxProductRegistryKey) and
        not RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, DeskBoxProductRegistryKey) then
-      Log('DeskBox uninstall could not remove the DeskBox product registry key.');
+      Log('FeatherDesk uninstall could not remove the FeatherDesk product registry key.');
   end;
 
   if FailedPaths <> '' then
@@ -1403,7 +1403,7 @@ begin
 
   if IconPath = '' then
     IconPath := ExpandConstant(
-      '{localappdata}\Microsoft\WindowsAppSDK\DeskBox.DeskBox.png');
+      '{localappdata}\Microsoft\WindowsAppSDK\FeatherDesk.FeatherDesk.png');
 
   PathAppUserModelId := ExpandConstant('{app}\' + DeskBoxProcessName);
   StringChangeEx(PathAppUserModelId, '\', '.', True);
@@ -1411,7 +1411,7 @@ begin
     HKEY_CURRENT_USER,
     DeskBoxAppUserModelIdRegistryKey + '\' + PathAppUserModelId);
 
-  PathAppUserModelId := ExpandConstant('{app}\DeskBox.Settings.exe');
+  PathAppUserModelId := ExpandConstant('{app}\FeatherDesk.Settings.exe');
   StringChangeEx(PathAppUserModelId, '\', '.', True);
   RegDeleteKeyIncludingSubkeys(
     HKEY_CURRENT_USER,
@@ -1434,12 +1434,12 @@ begin
          ExpandConstant('{localappdata}\Microsoft\WindowsAppSDK')) then
       DeleteFile(IconPath);
 
-    Log('DeskBox uninstall removed the notification registration owned by this installation.');
+    Log('FeatherDesk uninstall removed the notification registration owned by this installation.');
   end
   else if RemovedOwnedActivator then
-    Log('DeskBox uninstall removed stale notification activator CLSID(s) for this installation and preserved active registration owned by another DeskBox executable.')
+    Log('FeatherDesk uninstall removed stale notification activator CLSID(s) for this installation and preserved active registration owned by another FeatherDesk executable.')
   else if ActivatorId <> '' then
-    Log('DeskBox uninstall preserved a notification registration owned by another DeskBox executable.');
+    Log('FeatherDesk uninstall preserved a notification registration owned by another FeatherDesk executable.');
 end;
 
 procedure RemoveDeskBoxProtocolRegistration;
@@ -1457,12 +1457,12 @@ begin
      (CompareText(ExtractFileName(ExecutablePath), DeskBoxProcessName) = 0) then
   begin
     if RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, DeskBoxProtocolRegistryKey) then
-      Log('DeskBox uninstall removed per-user deskbox:// protocol registration.')
+      Log('FeatherDesk uninstall removed per-user featherdesk:// protocol registration.')
     else
-      Log('DeskBox uninstall failed to remove per-user deskbox:// protocol registration.');
+      Log('FeatherDesk uninstall failed to remove per-user featherdesk:// protocol registration.');
   end
   else
-    Log('DeskBox uninstall preserved per-user deskbox:// protocol registration owned by another DeskBox executable.');
+    Log('FeatherDesk uninstall preserved per-user featherdesk:// protocol registration owned by another FeatherDesk executable.');
 end;
 
 function CurrentProfileHasDeskBoxData: Boolean;
@@ -1482,13 +1482,13 @@ begin
   begin
     // A machine-wide uninstaller can run under a different administrator
     // account from the person who started it. Never interpret that elevated
-    // account's LocalAppData as the data of every DeskBox user.
+    // account's LocalAppData as the data of every FeatherDesk user.
     PurgeDeskBoxAppData := False;
     // The usual split-token elevation keeps the initiating user's profile, so
-    // existing DeskBox profile directories (or settings.json) prove this
-    // account used DeskBox and can choose whether to keep or purge its data.
+    // existing FeatherDesk profile directories (or settings.json) prove this
+    // account used FeatherDesk and can choose whether to keep or purge its data.
     // Only offer the managed-storage shortcut when settings.json exists so an
-    // elevated admin account without DeskBox settings never guesses another
+    // elevated admin account without FeatherDesk settings never guesses another
     // user's default storage path.
     if CurrentProfileHasDeskBoxData then
     begin
@@ -1499,7 +1499,7 @@ begin
       begin
         Result := ConfirmManagedStoragePreserved;
         if not Result then
-          Log('DeskBox uninstall aborted: the user cancelled at the non-empty managed storage confirmation.')
+          Log('FeatherDesk uninstall aborted: the user cancelled at the non-empty managed storage confirmation.')
         else
           OfferManagedStorageShortcut;
       end
@@ -1511,8 +1511,8 @@ begin
     end
     else
     begin
-      Log('DeskBox all-users uninstall will preserve every user profile''s application data.');
-      Log('DeskBox all-users uninstall skipped the managed storage shortcut offer because the current account has no DeskBox profile data.');
+      Log('FeatherDesk all-users uninstall will preserve every user profile''s application data.');
+      Log('FeatherDesk all-users uninstall skipped the managed storage shortcut offer because the current account has no FeatherDesk profile data.');
       Result := True;
     end;
   end
@@ -1520,7 +1520,7 @@ begin
   begin
     Result := ConfirmManagedStoragePreserved;
     if not Result then
-      Log('DeskBox uninstall aborted: the user cancelled at the non-empty managed storage confirmation.')
+      Log('FeatherDesk uninstall aborted: the user cancelled at the non-empty managed storage confirmation.')
     else
       OfferManagedStorageShortcut;
     if Result then
@@ -1549,9 +1549,9 @@ begin
 
   ResultCode := 0;
   if Exec(ExePath, Params, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-    Log('DeskBox uninstall unregistered Direct shell Sparse MSIX (' + DeskBoxDirectShellSparsePackageIdentityName + '), exitCode=' + IntToStr(ResultCode) + '.')
+    Log('FeatherDesk uninstall unregistered Direct shell Sparse MSIX (' + DeskBoxDirectShellSparsePackageIdentityName + '), exitCode=' + IntToStr(ResultCode) + '.')
   else
-    Log('DeskBox uninstall skipped Direct shell Sparse MSIX cleanup, errorCode=' + IntToStr(ResultCode) + '.');
+    Log('FeatherDesk uninstall skipped Direct shell Sparse MSIX cleanup, errorCode=' + IntToStr(ResultCode) + '.');
 end;
 
 procedure CleanupDirectShellContextMenuState;
@@ -1599,8 +1599,8 @@ begin
     // owner-checked against {app}, so running them in both install modes
     // removes the initiating user's dead Run entry, taskbar pin, AppCompat
     // layer, and COM notification activator without touching another
-    // DeskBox installation. RemoveDeskBoxDataDirectories only purges
-    // LocalAppData/DeskBox-Recovery when PurgeDeskBoxAppData was explicitly
+    // FeatherDesk installation. RemoveDeskBoxDataDirectories only purges
+    // LocalAppData/FeatherDesk-Recovery when PurgeDeskBoxAppData was explicitly
     // approved in InitializeUninstall.
     RemoveStartupRegistryEntry;
     RemoveTaskbarPinnedShortcut;
@@ -1610,8 +1610,8 @@ begin
     CleanupDirectShellContextMenuState;
     RemoveDeskBoxDataDirectories;
     if PurgeDeskBoxAppData then
-      Log('DeskBox uninstall removed local app data and recovery snapshots.')
+      Log('FeatherDesk uninstall removed local app data and recovery snapshots.')
     else
-      Log('DeskBox uninstall kept local app data and recovery snapshots.');
+      Log('FeatherDesk uninstall kept local app data and recovery snapshots.');
   end;
 end;

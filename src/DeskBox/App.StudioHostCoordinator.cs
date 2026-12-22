@@ -7,7 +7,7 @@ namespace DeskBox;
 
 /// <summary>
 /// Main-process coordinator for the out-of-process Custom Widget Studio companion host
-/// (<c>DeskBox.exe --studio &lt;mainPid&gt;</c>), plus bounded retry scheduling for
+/// (<c>FeatherDesk.exe --studio &lt;mainPid&gt;</c>), plus bounded retry scheduling for
 /// heavy-operation deep memory cleanup.
 /// </summary>
 public partial class App
@@ -282,7 +282,7 @@ public partial class App
         try
         {
             string exePath = Environment.ProcessPath ??
-                Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+                Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
             var startInfo = new ProcessStartInfo(exePath)
             {
                 UseShellExecute = false,

@@ -22,7 +22,7 @@ public sealed class WindowsCrashEventRuntimeMessageTests
         $"<EventData><Data>{message}</Data></EventData></Event></Events>";
 
     private const string EnglishMessage =
-        "Application: DeskBox.exe\n" +
+        "Application: FeatherDesk.exe\n" +
         "Framework Version: v9.0.0\n" +
         "Description: The process was terminated due to an unhandled exception.\n" +
         "Exception Info: System.NullReferenceException\n" +
@@ -30,7 +30,7 @@ public sealed class WindowsCrashEventRuntimeMessageTests
         "   at DeskBox.App.ShutdownCoreAsync()\n";
 
     private const string LocalizedMessage =
-        "应用程序: DeskBox.exe\n" +
+        "应用程序: FeatherDesk.exe\n" +
         "Framework 版本: v9.0.0\n" +
         "说明: 由于未经处理的异常，进程终止。\n" +
         "异常信息: System.AccessViolationException\n" +
@@ -40,8 +40,8 @@ public sealed class WindowsCrashEventRuntimeMessageTests
     private static string Identity(string value) => value;
 
     [Theory]
-    [InlineData(EnglishMessage, "DeskBox.exe", "System.NullReferenceException")]
-    [InlineData(LocalizedMessage, "DeskBox.exe", "System.AccessViolationException")]
+    [InlineData(EnglishMessage, "FeatherDesk.exe", "System.NullReferenceException")]
+    [InlineData(LocalizedMessage, "FeatherDesk.exe", "System.AccessViolationException")]
     public void ManagedUnhandledException_IsCollected_WithImageAndExceptionTypeOnly(
         string message,
         string expectedApplication,
@@ -104,7 +104,7 @@ public sealed class WindowsCrashEventRuntimeMessageTests
             value => value.ToUpperInvariant());
 
         WindowsCrashEventEntry entry = Assert.Single(events);
-        Assert.Equal("DESKBOX.EXE", entry.Properties[WindowsCrashEventFilterPolicy.RuntimeMessageApplicationKey]);
+        Assert.Equal("FEATHERDESK.EXE", entry.Properties[WindowsCrashEventFilterPolicy.RuntimeMessageApplicationKey]);
         Assert.Equal("SYSTEM.NULLREFERENCEEXCEPTION", entry.Properties[WindowsCrashEventFilterPolicy.RuntimeMessageExceptionTypeKey]);
     }
 
@@ -115,13 +115,13 @@ public sealed class WindowsCrashEventRuntimeMessageTests
             "<Events><Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>" +
             "<System><Provider Name='Application Error'/><EventID>1000</EventID><Version>0</Version>" +
             "<TimeCreated SystemTime='2026-11-30T11:49:00.5847171Z'/></System>" +
-            "<EventData><Data Name='AppName'>DeskBox.exe</Data><Data Name='ExceptionCode'>0xc0000409</Data></EventData>" +
+            "<EventData><Data Name='AppName'>FeatherDesk.exe</Data><Data Name='ExceptionCode'>0xc0000409</Data></EventData>" +
             "</Event></Events>";
 
         WindowsCrashEventEntry entry = Assert.Single(WindowsCrashEventCollector.ParseEvents(xml, Identity));
 
         Assert.Equal("Application Error", entry.Provider);
-        Assert.Equal("DeskBox.exe", entry.Properties["AppName"]);
+        Assert.Equal("FeatherDesk.exe", entry.Properties["AppName"]);
         Assert.Equal("0xc0000409", entry.Properties["ExceptionCode"]);
         Assert.Equal(2, entry.Properties.Count);
     }
@@ -133,14 +133,14 @@ public sealed class WindowsCrashEventRuntimeMessageTests
             EnglishMessage,
             out string application,
             out string exceptionType));
-        Assert.Equal("DeskBox.exe", application);
+        Assert.Equal("FeatherDesk.exe", application);
         Assert.Equal("System.NullReferenceException", exceptionType);
 
         Assert.True(WindowsCrashEventFilterPolicy.TryReadRuntimeMessageMetadata(
             LocalizedMessage,
             out application,
             out exceptionType));
-        Assert.Equal("DeskBox.exe", application);
+        Assert.Equal("FeatherDesk.exe", application);
         Assert.Equal("System.AccessViolationException", exceptionType);
 
         // No application line: the exception type alone is still worth keeping.

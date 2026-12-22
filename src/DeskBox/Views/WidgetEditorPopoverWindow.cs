@@ -131,7 +131,7 @@ internal sealed partial class WidgetEditorPopoverWindow : Window
         string? cornerPreference = null,
         double? formCornerRadius = null)
     {
-        Title = string.IsNullOrWhiteSpace(title) ? "DeskBox Popover" : title;
+        Title = string.IsNullOrWhiteSpace(title) ? "FeatherDesk Popover" : title;
         _ownerWindowHandle = ownerWindowHandle;
         _cornerPreferenceOverride = cornerPreference;
         _formCornerRadius = formCornerRadius;

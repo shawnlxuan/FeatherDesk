@@ -241,7 +241,7 @@ internal sealed class WidgetDetachPlacementPreviewWindow : IDisposable
         _dispatcherQueue = DispatcherQueue.GetForCurrentThread();
         _window = new Window
         {
-            Title = "DeskBox Detach Preview",
+            Title = "FeatherDesk Detach Preview",
             Content = root
         };
 

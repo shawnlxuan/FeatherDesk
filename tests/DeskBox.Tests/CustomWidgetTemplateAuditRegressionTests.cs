@@ -133,7 +133,7 @@ public sealed class CustomWidgetTemplateAuditRegressionTests
 
             Assert.True(File.Exists(dbxPath));
 
-            string? extractedUri = DeskBoxProtocolActivationService.TryExtractProtocolUri(["DeskBox.exe", dbxPath]);
+            string? extractedUri = DeskBoxProtocolActivationService.TryExtractProtocolUri(["FeatherDesk.exe", dbxPath]);
             Assert.NotNull(extractedUri);
             Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(extractedUri, out DeskBoxProtocolIntent? intent, out string? error), error);
             Assert.Equal(Path.GetFullPath(dbxPath), intent!.LocalPackageFilePath);
@@ -241,7 +241,7 @@ public sealed class CustomWidgetTemplateAuditRegressionTests
 
             string? builtUri = DeskBoxProtocolActivationService.BuildImportWidgetFileUri(pkgPath);
             Assert.NotNull(builtUri);
-            Assert.StartsWith("deskbox://import-widget-file?", builtUri, StringComparison.Ordinal);
+            Assert.StartsWith("featherdesk://import-widget-file?", builtUri, StringComparison.Ordinal);
             Assert.DoesNotContain(' ', builtUri!);
 
             string? extractedFromUri = DeskBoxProtocolActivationService.TryExtractProtocolUri([], builtUri);

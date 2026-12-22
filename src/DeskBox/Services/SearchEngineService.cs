@@ -1591,7 +1591,7 @@ public sealed class SearchEngineService : IDisposable
             Interlocked.Exchange(
                 ref _deskBoxContentLastRefreshMs,
                 Environment.TickCount64);
-            App.Log($"[Search] DeskBox content snapshot refresh failed: {ex.Message}");
+            App.Log($"[Search] FeatherDesk content snapshot refresh failed: {ex.Message}");
         }
         finally
         {

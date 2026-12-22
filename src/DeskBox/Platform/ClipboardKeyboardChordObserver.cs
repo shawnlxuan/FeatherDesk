@@ -296,7 +296,7 @@ internal sealed class ClipboardKeyboardChordObserver : IDisposable
             thread = new Thread(() => HookThreadMain(ready, gen))
             {
                 IsBackground = true,
-                Name = "DeskBox.ClipboardChordObserver"
+                Name = "FeatherDesk.ClipboardChordObserver"
             };
             _thread = thread;
         }

@@ -1328,13 +1328,13 @@ internal sealed class NetworkCapabilityProvider : ICustomWidgetCapabilityProvide
                 List<CustomWidgetRecord> sampleItems = isZh
                     ?
                     [
-                        MakeArticle("sample-rss-1", "Windows 桌面小组件渲染性能进一步优化", "本地原生引擎与异步加载管道显著降低内存占用。", "10:25", "Tech", "DeskBox"),
+                        MakeArticle("sample-rss-1", "Windows 桌面小组件渲染性能进一步优化", "本地原生引擎与异步加载管道显著降低内存占用。", "10:25", "Tech", "FeatherDesk"),
                         MakeArticle("sample-rss-2", "开源社区本周焦点：本地 AI 工具链更新", "支持更清晰的令牌统计与多日增量趋势分析。", "09:10", "AI", "Community"),
                         MakeArticle("sample-rss-3", "设计系统浅色与深色主题自适应指南", "保持高对比度字体排版与毛玻璃层次一致。", "08:40", "Design", "Studio")
                     ]
                     :
                     [
-                        MakeArticle("sample-rss-1", "Desktop Widget Rendering Pipeline Highlights", "Native layout host and async sources keep cold start responsive.", "10:25", "Tech", "DeskBox"),
+                        MakeArticle("sample-rss-1", "Desktop Widget Rendering Pipeline Highlights", "Native layout host and async sources keep cold start responsive.", "10:25", "Tech", "FeatherDesk"),
                         MakeArticle("sample-rss-2", "Open Source Weekly: Local AI CLI Tooling", "Updated token telemetry with per-day incremental trend buckets.", "09:10", "AI", "Community"),
                         MakeArticle("sample-rss-3", "Adaptive Light and Dark Surface Contrast Tips", "Consistent typography hierarchy across desktop card sizes.", "08:40", "Design", "Studio")
                     ];

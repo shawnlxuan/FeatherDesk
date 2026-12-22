@@ -8,7 +8,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="DeskBox Onboarding">
+    Title="FeatherDesk Onboarding">
 
     <Grid
         x:Name="RootGrid"
@@ -131,7 +131,7 @@
                 <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
             </Style>
             <!-- Brand glow gradients for the illustration canvas. Decorative,
-                 theme-fixed brand art (same blue family as Assets/deskbox.svg);
+                 theme-fixed brand art (same blue family as Assets/featherdesk.png);
                  intentionally identical in Light/Dark — do not theme-split
                  without re-checking the logo gradient. -->
             <RadialGradientBrush x:Key="SceneGlowAzureBrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
@@ -189,13 +189,6 @@
                     <!-- persistent soft glow; glides behind each step's hero -->
                     <Ellipse x:Name="SceneHalo" Canvas.Left="40" Canvas.Top="90" Width="280" Height="280" Opacity="0.55" Fill="{StaticResource SceneGlowSkyBrush}" />
 
-                    <!-- ── Step 1 hero: DeskBox mark. The logo is sliced into its
-                         three slabs (back/mid/front — deskbox-mark-slab-*.svg,
-                         paths and gradients verbatim from Assets/deskbox.svg)
-                         so the assembly loop can fan, permute, and restack
-                         them; zero translation = the exact logo. Group-level
-                         loop motion lives on SceneMarkGroup so the hero
-                         transition keeps animating only the outer SceneMark. -->
                     <Grid
                         x:Name="SceneMark"
                         Canvas.Left="116"
@@ -203,9 +196,7 @@
                         Width="128"
                         Height="128">
                         <Grid x:Name="SceneMarkGroup">
-                            <Image x:Name="SceneMarkSlab0" Source="ms-appx:///Assets/deskbox-mark-slab-0.svg"/>
-                            <Image x:Name="SceneMarkSlab1" Source="ms-appx:///Assets/deskbox-mark-slab-1.svg"/>
-                            <Image x:Name="SceneMarkSlab2" Source="ms-appx:///Assets/deskbox-mark-slab-2.svg"/>
+                            <Image Source="ms-appx:///Assets/featherdesk.png" Stretch="Uniform"/>
                         </Grid>
                     </Grid>
 
@@ -574,7 +565,7 @@
                                             Background="{ThemeResource AccentFillColorDefaultBrush}"
                                             CornerRadius="16"
                                             Opacity="0"/>
-                                        <Image Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" Source="ms-appx:///Assets/deskbox.svg"/>
+                                        <Image Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" Source="ms-appx:///Assets/featherdesk.png"/>
                                     </Grid>
                                     <FontIcon FontSize="11" VerticalAlignment="Center" Glyph="&#xE701;" Opacity="0.6" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                     <FontIcon FontSize="11" VerticalAlignment="Center" Glyph="&#xE767;" Opacity="0.6" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>

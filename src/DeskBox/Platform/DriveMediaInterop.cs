@@ -80,7 +80,7 @@ internal static partial class DriveMediaInterop
         string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         return string.IsNullOrWhiteSpace(userProfile)
             ? string.Empty
-            : Path.TrimEndingDirectorySeparator(Path.Combine(userProfile, "DeskBox"));
+            : Path.TrimEndingDirectorySeparator(Path.Combine(userProfile, "FeatherDesk"));
     });
     private static readonly Lazy<string> s_tempPathNormalized = new(static () =>
     {

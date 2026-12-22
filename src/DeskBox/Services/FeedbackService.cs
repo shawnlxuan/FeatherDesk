@@ -77,8 +77,8 @@ public sealed record DeskBoxFeedbackMineResult(bool Ok, IReadOnlyList<DeskBoxFee
 }
 
 /// <summary>
-/// Anonymous in-app feedback client for the deskbox.fun feedback API.
-/// Submit → https://api.deskbox.fun/stats/api/feedback, then optionally attach the
+/// Anonymous in-app feedback client for the optional feedback API.
+/// Submit → an explicitly configured endpoint, then optionally attach the
 /// privacy-filtered diagnostics bundle; "my feedback" lists prior submissions
 /// plus multi-turn replies keyed by the persisted anonymous client id.
 /// The submit cooldown is tracked locally as a UTC unix-seconds timestamp that
@@ -88,7 +88,7 @@ public sealed record DeskBoxFeedbackMineResult(bool Ok, IReadOnlyList<DeskBoxFee
 /// </summary>
 public sealed partial class FeedbackService
 {
-    public const string DefaultApiBaseUrl = "https://api.deskbox.fun/stats/api/";
+    public const string DefaultApiBaseUrl = "";
     private const int MinContentLength = 10;
     private const int MinReplyLength = 2;
     private const int MaxContentLength = 2000;
@@ -163,7 +163,7 @@ public sealed partial class FeedbackService
         {
             _httpClient.DefaultRequestHeaders.TryAddWithoutValidation(
                 "User-Agent",
-                $"DeskBox/{_appVersion} (https://deskbox.fun)");
+                $"FeatherDesk/{_appVersion} (https://github.com/shawnlxuan/FeatherDesk)");
         }
     }
 
@@ -467,6 +467,7 @@ public sealed partial class FeedbackService
 
     private string BuildUri(string relative)
     {
+        if (string.IsNullOrWhiteSpace(_apiBaseUrl)) throw new InvalidOperationException("No feedback server configured.");
         return _apiBaseUrl.EndsWith('/') ? _apiBaseUrl + relative : _apiBaseUrl + "/" + relative;
     }
 

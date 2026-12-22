@@ -31,7 +31,7 @@ $evidenceRoot = Join-Path `
     $repoRoot `
     ".artifacts\aot-todo-notification-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-todo-notification-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.TodoNotificationSmoke.v1"
 $phases = @("ShowAndInspect", "Cleanup", "Postflight")
@@ -102,7 +102,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -347,7 +347,7 @@ function Invoke-TodoNotificationPhase {
     }
     Assert-RequiredSteps -Phase $Phase -Result $result
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     $failureLines = @(
         Get-Content -LiteralPath $runtimeLogPath |
             Where-Object {
@@ -451,7 +451,7 @@ $settings | ConvertTo-Json -Depth 16 |
 
 $productionBefore = Get-DirectoryStateFingerprint -Path $productionDataRoot
 $previewExecutablePath = [System.IO.Path]::GetFullPath(
-    (Join-Path ([string]$auditSummary.publishDirectory) "DeskBox.exe"))
+    (Join-Path ([string]$auditSummary.publishDirectory) "FeatherDesk.exe"))
 $runSucceeded = $false
 $previewRootCleaned = $false
 $phaseRuns = [System.Collections.Generic.List[object]]::new()
@@ -512,7 +512,7 @@ try {
         -Destination (Join-Path $archiveRoot "aot-todo-notification-smoke") `
         -Recurse
     Copy-Item -LiteralPath $settingsPath -Destination $archiveRoot
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     if (Test-Path -LiteralPath $runtimeLogPath -PathType Leaf) {
         Copy-Item -LiteralPath $runtimeLogPath -Destination $archiveRoot
     }

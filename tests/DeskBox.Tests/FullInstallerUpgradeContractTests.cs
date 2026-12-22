@@ -24,11 +24,11 @@ public sealed partial class FullInstallerUpgradeContractTests : IDisposable
 
         File.WriteAllLines(
             currentManifest,
-            ["DeskBox.exe", "DeskBox.InstallManifest.txt", "KEEP.dll"]);
+            ["FeatherDesk.exe", "DeskBox.InstallManifest.txt", "KEEP.dll"]);
         File.WriteAllLines(
             previousManifest,
             [
-                "DeskBox.exe",
+                "FeatherDesk.exe",
                 "DeskBox.InstallManifest.txt",
                 "keep.dll",
                 "stale.dll",
@@ -65,7 +65,7 @@ public sealed partial class FullInstallerUpgradeContractTests : IDisposable
         File.WriteAllLines(
             currentManifest,
             [
-                "DeskBox.exe",
+                "FeatherDesk.exe",
                 "DeskBox.InstallManifest.txt",
                 "Microsoft.UI.Input.dll"
             ]);
@@ -94,7 +94,7 @@ public sealed partial class FullInstallerUpgradeContractTests : IDisposable
         string currentManifest = Path.Combine(_tempRoot, "invalid-current-manifest.txt");
         string staleRuntimeFile = WriteFile(Path.Combine(installRoot, "coreclr.dll"));
 
-        File.WriteAllLines(currentManifest, ["DeskBox.exe"]);
+        File.WriteAllLines(currentManifest, ["FeatherDesk.exe"]);
 
         CleanupResult result = await RunCleanupAsync(
             installRoot,
@@ -175,7 +175,7 @@ public sealed partial class FullInstallerUpgradeContractTests : IDisposable
     private string CreateInstallRoot(string name)
     {
         string installRoot = Directory.CreateDirectory(Path.Combine(_tempRoot, name)).FullName;
-        WriteFile(Path.Combine(installRoot, "DeskBox.exe"));
+        WriteFile(Path.Combine(installRoot, "FeatherDesk.exe"));
         return installRoot;
     }
 
@@ -312,12 +312,12 @@ public sealed partial class FullInstallerUpgradeContractTests : IDisposable
         string migrationScript = TestPaths.FromRepository("installer/DeskBox.Migration.iss");
         string probeIssPath = Path.Combine(probeRoot, "CleanupProbe.iss");
         string payload = Directory.CreateDirectory(Path.Combine(probeRoot, "payload")).FullName;
-        File.WriteAllText(Path.Combine(payload, "DeskBox.exe"), "MZ");
+        File.WriteAllText(Path.Combine(payload, "FeatherDesk.exe"), "MZ");
 
         File.WriteAllText(
             probeIssPath,
             $$"""
-            #define MyAppExeName "DeskBox.exe"
+            #define MyAppExeName "FeatherDesk.exe"
             #define DeskBoxInstallerPeMachineHex "$8664"
             #define DeskBoxBundledRuntime 1
             #define MyAppReleaseDir "{{payload}}"
@@ -422,7 +422,7 @@ public sealed partial class FullInstallerUpgradeContractTests : IDisposable
                 RestoreMigratedStartupFromState(Target, StateKey, RunKey, True);
                 Result := 'verified repair did not restore the startup command';
                 if not RegQueryStringValue(HKEY_CURRENT_USER, RunKey, 'DeskBox', Value) or
-                   (Value <> '"' + AddBackslash(Target) + 'DeskBox.exe" --startup') then Exit;
+                   (Value <> '"' + AddBackslash(Target) + 'FeatherDesk.exe" --startup') then Exit;
                 Result := 'verified repair left a stale migration intent';
                 if RegValueExists(HKEY_CURRENT_USER, StateKey, 'PendingStartupRepairDir') then Exit;
                 Result := 'OK';

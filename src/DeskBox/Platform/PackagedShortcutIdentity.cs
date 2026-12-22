@@ -10,7 +10,7 @@ internal static partial class PackagedShortcutIdentity
     private static readonly Guid AppsFolder = new("4234D49B-0245-4DF3-B780-3893943456E1");
     private static readonly BoundedStaOperationRunner s_reader = new(
         maxConcurrency: 2, maxQueued: 16, queueTimeout: TimeSpan.FromSeconds(1),
-        threadName: "DeskBox Packaged Shortcut");
+        threadName: "FeatherDesk Packaged Shortcut");
 
     /// <summary>For background callers. The caller must still verify the installed app via AppInfo.</summary>
     internal static async Task<string?> TryGetAppUserModelIdAsync(string shortcutPath) =>

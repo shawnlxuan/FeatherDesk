@@ -1251,7 +1251,7 @@ public sealed partial class WidgetManager
                     IsDeskBoxForegroundWindow(sweepForeground))
                 {
                     App.LogVerbose(
-                        "[ZOrder] Idle band tear deferred; DeskBox owns foreground " +
+                        "[ZOrder] Idle band tear deferred; FeatherDesk owns foreground " +
                         $"reason={reason} count={bandHandles.Count} " +
                         $"foreground=0x{sweepForeground.ToInt64():X}");
                     return true;
@@ -1925,7 +1925,7 @@ public sealed partial class WidgetManager
                     _hasDeskBoxForegroundSinceRaise = IsForegroundDeskBoxWindow();
                     _suppressTrayLayerRestoreUntilUtc =
                         DateTime.UtcNow + TimeSpan.FromMilliseconds(260);
-                    App.Log("[QuickReveal] Kept open after external drag-drop into DeskBox");
+                    App.Log("[QuickReveal] Kept open after external drag-drop into FeatherDesk");
                     return;
 
                 default:

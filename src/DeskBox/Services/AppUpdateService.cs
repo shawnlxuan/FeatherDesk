@@ -13,9 +13,9 @@ namespace DeskBox.Services;
 
 public sealed partial class AppUpdateService : IAppUpdateService
 {
-    public const string DefaultManifestUrl = "https://deskbox.fun/update/stable.json";
-    public const string DefaultGitHubLatestReleaseApiUrl = "https://api.github.com/repos/Tianyu199509/DeskBox/releases/latest";
-    public const string DefaultManualDownloadUrl = "https://deskbox.fun/download/";
+    public const string DefaultManifestUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json";
+    public const string DefaultGitHubLatestReleaseApiUrl = "https://api.github.com/repos/shawnlxuan/FeatherDesk/releases/latest";
+    public const string DefaultManualDownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases";
     private const string BlockedVersionsFileName = "blocked-versions.txt";
 
     private static HashSet<string> s_sharedBlockedVersions = new(StringComparer.OrdinalIgnoreCase);
@@ -50,7 +50,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         {
             Timeout = TimeSpan.FromSeconds(20)
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox", GetCurrentAppVersion()));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk", GetCurrentAppVersion()));
         return client;
     }
 
@@ -65,7 +65,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         {
             Timeout = TimeSpan.FromSeconds(10)
         };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd($"DeskBox/{GetCurrentAppVersion()}");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"FeatherDesk/{GetCurrentAppVersion()}");
         return client;
     }
 
@@ -97,7 +97,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
             {
                 try
                 {
-                    _httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox", GetCurrentAppVersion()));
+                    _httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk", GetCurrentAppVersion()));
                 }
                 catch (InvalidOperationException)
                 {
@@ -511,7 +511,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         {
             return AppUpdateDownloadResult.Failed(
                 AppUpdateDownloadFailureKind.InvalidManifest,
-                "The installer architecture does not match this DeskBox process.");
+                "The installer architecture does not match this FeatherDesk process.");
         }
 
         string targetDirectory = Path.Combine(_updateRootPath, SanitizePathSegment(manifest.Version));
@@ -687,7 +687,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         {
             App.Log($"[Update] Rejected installer outside or reparse-redirected within the managed update root: {installerPath}");
             return AppUpdateInstallResult.Failed(
-                "The installer path is not inside DeskBox's managed update directory.");
+                "The installer path is not inside FeatherDesk's managed update directory.");
         }
 
         var download = Volatile.Read(ref _download);
@@ -723,14 +723,14 @@ public sealed partial class AppUpdateService : IAppUpdateService
         string? appPath = AppExecutablePath.ResolveMainExecutablePath();
         if (string.IsNullOrWhiteSpace(appPath) || !File.Exists(appPath))
         {
-            appPath = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+            appPath = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         }
 
         if (!TryGetInstallDirectory(appPath, out string installDirectory))
         {
             App.Log("[Update] StartInstallerHelper failed: could not resolve current installation directory.");
             return AppUpdateInstallResult.Failed(
-                "DeskBox could not determine the current installation directory. Please use the manual installer instead.");
+                "FeatherDesk could not determine the current installation directory. Please use the manual installer instead.");
         }
 
         try
@@ -861,7 +861,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
             string fullAppPath = Path.GetFullPath(appPath);
             if (!string.Equals(
                     Path.GetFileName(fullAppPath),
-                    "DeskBox.exe",
+                    "FeatherDesk.exe",
                     StringComparison.OrdinalIgnoreCase))
             {
                 return false;
@@ -1186,7 +1186,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
             Version = version.Trim(),
             ReleaseNotesUrl = isStore
                 ? string.Empty
-                : $"https://github.com/Tianyu199509/DeskBox/releases/tag/v{version.Trim()}",
+                : $"https://github.com/shawnlxuan/FeatherDesk/releases/tag/v{version.Trim()}",
         };
     }
 
@@ -1203,11 +1203,6 @@ public sealed partial class AppUpdateService : IAppUpdateService
             return false;
         }
 
-        if (IsHostOrSubdomain(uri, "deskbox.fun"))
-        {
-            return true;
-        }
-
         // GitHub hosts third-party repositories, so trusting the whole domain
         // would let a tampered manifest point at any attacker repository with
         // a matching hash. Only this project's own release downloads count;
@@ -1216,7 +1211,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         // which therefore must never be trusted as a manifest origin itself.
         return string.Equals(uri.Host, "github.com", StringComparison.OrdinalIgnoreCase) &&
             uri.AbsolutePath.StartsWith(
-                "/Tianyu199509/DeskBox/releases/download/",
+                "/shawnlxuan/FeatherDesk/releases/download/",
                 StringComparison.OrdinalIgnoreCase);
     }
 
@@ -1464,7 +1459,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         string fileName = Path.GetFileName(downloadUri.LocalPath);
         return string.IsNullOrWhiteSpace(fileName) ||
             !fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
-            ? $"DeskBox_Setup_{SanitizePathSegment(version)}_{CurrentInstallerArchitectureSuffix}.exe"
+            ? $"FeatherDesk_Setup_{SanitizePathSegment(version)}_{CurrentInstallerArchitectureSuffix}.exe"
             : SanitizeFileName(fileName);
     }
 
@@ -1507,7 +1502,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
     {
         return !string.IsNullOrWhiteSpace(architectureSuffix) &&
             !string.IsNullOrWhiteSpace(assetName) &&
-            assetName.StartsWith("DeskBox_Setup_", StringComparison.OrdinalIgnoreCase) &&
+            assetName.StartsWith("FeatherDesk_Setup_", StringComparison.OrdinalIgnoreCase) &&
             assetName.EndsWith($"_{architectureSuffix}.exe", StringComparison.OrdinalIgnoreCase);
     }
 
@@ -1522,7 +1517,7 @@ public sealed partial class AppUpdateService : IAppUpdateService
         }
 
         string fileName = Path.GetFileName(uri.LocalPath);
-        if (!fileName.StartsWith("DeskBox_Setup_", StringComparison.OrdinalIgnoreCase))
+        if (!fileName.StartsWith("FeatherDesk_Setup_", StringComparison.OrdinalIgnoreCase))
         {
             // Keep compatibility with a server endpoint that returns a
             // redirect or content-disposition filename instead of exposing

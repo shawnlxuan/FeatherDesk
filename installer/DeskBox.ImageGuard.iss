@@ -23,7 +23,7 @@ begin
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Service := Locator.ConnectServer('.', 'root\cimv2');
-    Processes := Service.ExecQuery('SELECT ProcessId, ExecutablePath, CommandLine FROM Win32_Process WHERE Name = ''DeskBox.exe''');
+    Processes := Service.ExecQuery('SELECT ProcessId, ExecutablePath, CommandLine FROM Win32_Process WHERE Name = ''FeatherDesk.exe''');
     for Index := 0 to Processes.Count - 1 do
     begin
       Item := Processes.ItemIndex(Index);
@@ -41,10 +41,10 @@ begin
         else if Pos('--settings', Args) > 0 then
           Role := 'settings';
       end;
-      Log('DeskBox image still running: PID=' + IntToStr(Item.ProcessId) + ' Role=' + Role);
+      Log('FeatherDesk image still running: PID=' + IntToStr(Item.ProcessId) + ' Role=' + Role);
     end;
   except
-    Log('DeskBox image owner lookup unavailable.');
+    Log('FeatherDesk image owner lookup unavailable.');
   end;
 end;
 
@@ -98,7 +98,7 @@ begin
     Exit;
   ReleaseDeskBoxImage;
   if CompareText(GetSHA256OfFile(AddBackslash(Result) + DeskBoxLegacyExeName),
-      '{#GetSHA256OfFile(MyAppReleaseDir + "\DeskBox.exe")}') <> 0 then
+      '{#GetSHA256OfFile(MyAppReleaseDir + "\FeatherDesk.exe")}') <> 0 then
     RaiseException(ExpandConstant('{cm:UpdateImageBusy}'));
   InstalledImageVerified := True;
 end;

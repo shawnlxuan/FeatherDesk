@@ -212,8 +212,8 @@ internal static class NativeFileOpenDialog
         {
             IsBackground = true,
             Name = dialogKind == DedicatedStaDialogKind.File
-                ? "DeskBox FilePicker STA"
-                : "DeskBox FolderPicker STA",
+                ? "FeatherDesk FilePicker STA"
+                : "FeatherDesk FolderPicker STA",
         };
 
         try
@@ -751,7 +751,7 @@ internal static class NativeFileOpenDialog
         IntPtr hwnd = Win32Helper.CreateWindowEx(
             exStyle,
             "STATIC",
-            "DeskBox FolderPicker Host",
+            "FeatherDesk FolderPicker Host",
             Win32Helper.WS_POPUP,
             x,
             y,

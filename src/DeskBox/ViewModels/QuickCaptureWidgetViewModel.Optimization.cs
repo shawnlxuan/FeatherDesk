@@ -249,7 +249,7 @@ public sealed partial class QuickCaptureWidgetViewModel
     }
 
     internal static string GetQuickCapturePasteTempDirectory() =>
-        Path.Combine(Path.GetTempPath(), "DeskBox", "QuickCapturePaste");
+        Path.Combine(Path.GetTempPath(), "FeatherDesk", "QuickCapturePaste");
 
     internal static void TryCleanupTempPasteFiles(IEnumerable<string> paths) =>
         DeskBox.Platform.QuickCaptureStorageFileOps.TryCleanupTempPasteFiles(

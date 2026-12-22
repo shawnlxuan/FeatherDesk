@@ -129,7 +129,7 @@ public sealed class FileServiceOpenItemTests
     {
         foreach (string path in new[]
                  {
-                     @"D:\DeskBox\其他\DeskBox_Setup_1.4.9_x64.exe",
+                     @"D:\DeskBox\其他\FeatherDesk_Setup_1.4.9_x64.exe",
                      @"C:\Installers\Package.MSI",
                      @"C:\Scripts\build.bat",
                      @"C:\Scripts\run.cmd",

@@ -67,13 +67,13 @@ use crate::model::{
     serialize_shell_ipc_command,
 };
 
-// Direct Sparse MSIX (`TianyuZhu.DeskBox.Shell`) CLSIDs
-pub const CLSID_DIRECT_ITEM_MENU: GUID = GUID::from_u128(0x8a7e4c10_5b92_4d3e_9a11_2f6c8b40e101);
-pub const CLSID_DIRECT_BG_MENU: GUID = GUID::from_u128(0x8a7e4c11_5b92_4d3e_9a11_2f6c8b40e102);
+// Direct Sparse MSIX (`shawnlxuan.FeatherDesk.Shell`) CLSIDs
+pub const CLSID_DIRECT_ITEM_MENU: GUID = GUID::from_u128(0x3465c710_5b92_4d3e_9a11_2f6c8b40e101);
+pub const CLSID_DIRECT_BG_MENU: GUID = GUID::from_u128(0x3465c711_5b92_4d3e_9a11_2f6c8b40e102);
 
-// Microsoft Store MSIX (`D1FC332A.DeskBoxWidgets`) CLSIDs
-pub const CLSID_STORE_ITEM_MENU: GUID = GUID::from_u128(0x8a7e4c20_5b92_4d3e_9a11_2f6c8b40e201);
-pub const CLSID_STORE_BG_MENU: GUID = GUID::from_u128(0x8a7e4c21_5b92_4d3e_9a11_2f6c8b40e202);
+// Microsoft Store MSIX (`shawnlxuan.FeatherDesk`) CLSIDs
+pub const CLSID_STORE_ITEM_MENU: GUID = GUID::from_u128(0x3465c720_5b92_4d3e_9a11_2f6c8b40e201);
+pub const CLSID_STORE_BG_MENU: GUID = GUID::from_u128(0x3465c721_5b92_4d3e_9a11_2f6c8b40e202);
 
 static MODULE_HANDLE: AtomicIsize = AtomicIsize::new(0);
 static GLOBAL_OBJECT_COUNT: AtomicUsize = AtomicUsize::new(0);
@@ -846,13 +846,13 @@ fn load_channel_menu_state(channel: DistributionChannel) -> ShellMenuState {
         // Store durable root (%USERPROFILE%\.deskbox) cannot suffer from MSIX LocalAppData VFS
         // fall-through to a co-installed Direct edition's state file.
         if let Some(profile) = get_known_folder_path(&FOLDERID_Profile) {
-            candidates.push(profile.join(".deskbox").join("shell-menu-state.json"));
+            candidates.push(profile.join(".featherdesk").join("shell-menu-state.json"));
         }
         if let Some(local_app_data) = get_local_app_data_path(DistributionChannel::Store) {
-            candidates.push(local_app_data.join("DeskBox").join("shell-menu-state.json"));
+            candidates.push(local_app_data.join("FeatherDesk").join("shell-menu-state.json"));
         }
     } else if let Some(local_app_data) = get_local_app_data_path(DistributionChannel::Direct) {
-        candidates.push(local_app_data.join("DeskBox").join("shell-menu-state.json"));
+        candidates.push(local_app_data.join("FeatherDesk").join("shell-menu-state.json"));
     }
 
     load_menu_state_from_candidates(channel, lang_id, &candidates)
@@ -905,7 +905,7 @@ fn resolve_deskbox_exe_path(state: &ShellMenuState) -> Option<PathBuf> {
         }
     }
     if let Some(dir) = current_dll_directory() {
-        let sibling = dir.join("DeskBox.exe");
+        let sibling = dir.join("FeatherDesk.exe");
         if sibling.is_file() {
             return Some(sibling);
         }
@@ -917,9 +917,9 @@ fn resolve_icon_resource_spec(state: &ShellMenuState) -> String {
     if let Some(exe) = resolve_deskbox_exe_path(state) {
         format!("{},-0", exe.display())
     } else if let Some(dir) = current_dll_directory() {
-        format!("{},-0", dir.join("DeskBox.exe").display())
+        format!("{},-0", dir.join("FeatherDesk.exe").display())
     } else {
-        "DeskBox.exe,-0".to_string()
+        "FeatherDesk.exe,-0".to_string()
     }
 }
 
@@ -956,7 +956,7 @@ fn is_opposite_channel_primary_running(
         instance_scope
     };
     let session_id = current_session_id();
-    let mapping_name = format!("DeskBox_PrimaryOwner_{scope}_S{session_id}");
+    let mapping_name = format!("FeatherDesk_PrimaryOwner_{scope}_S{session_id}");
     let wide_name = to_wide_null(&mapping_name);
 
     let Ok(mapping) = (unsafe { OpenFileMappingW(FILE_MAP_READ.0, false, PCWSTR(wide_name.as_ptr())) })
@@ -1178,7 +1178,7 @@ fn resolve_pipe_name(state: &ShellMenuState) -> String {
         return name.to_string();
     }
     let session_id = current_session_id();
-    format!("DeskBox_Shell_Ipc_{}_S{}", state.instance_scope, session_id)
+    format!("FeatherDesk_Shell_Ipc_{}_S{}", state.instance_scope, session_id)
 }
 
 fn remaining_deadline_ms(deadline: Instant) -> Option<u32> {
@@ -1319,7 +1319,7 @@ fn try_send_over_named_pipe(state: &ShellMenuState, json_payload: &str) -> bool 
     }
 
     // Intentionally never call FlushFileBuffers(pipe): on Win32 Named Pipes, FlushFileBuffers
-    // blocks synchronously in kernel mode if DeskBox.exe is hung even on FILE_FLAG_OVERLAPPED
+    // blocks synchronously in kernel mode if FeatherDesk.exe is hung even on FILE_FLAG_OVERLAPPED
     // handles. Reading the server's "ok\n" ack under our bounded overlapped deadline proves
     // user-mode receipt without risking an unkillable hang in Explorer/dllhost.exe.
     let mut ack_ok = false;
@@ -1373,13 +1373,13 @@ fn resolve_pending_imports_dir(channel: DistributionChannel, state: &ShellMenuSt
     }
     match channel {
         DistributionChannel::Store => get_known_folder_path(&FOLDERID_Profile)
-            .map(|p| p.join(".deskbox").join("pending-shell-imports"))
+            .map(|p| p.join(".featherdesk").join("pending-shell-imports"))
             .or_else(|| {
                 get_local_app_data_path(DistributionChannel::Store)
-                    .map(|p| p.join("DeskBox").join("pending-shell-imports"))
+                    .map(|p| p.join("FeatherDesk").join("pending-shell-imports"))
             }),
         DistributionChannel::Direct => get_local_app_data_path(DistributionChannel::Direct)
-            .map(|p| p.join("DeskBox").join("pending-shell-imports")),
+            .map(|p| p.join("FeatherDesk").join("pending-shell-imports")),
     }
 }
 
@@ -1415,7 +1415,7 @@ fn wake_or_launch_deskbox(channel: DistributionChannel, state: &ShellMenuState) 
     let event_name = state
         .activation_event_name
         .clone()
-        .unwrap_or_else(|| format!("DeskBox_Activate_Event_{}", state.instance_scope));
+        .unwrap_or_else(|| format!("FeatherDesk_Activate_Event_{}", state.instance_scope));
     let wide_event = to_wide_null(&event_name);
     if let Ok(evt) = unsafe {
         OpenEventW(
@@ -1440,7 +1440,7 @@ fn wake_or_launch_deskbox(channel: DistributionChannel, state: &ShellMenuState) 
     }
 
     if channel == DistributionChannel::Store {
-        let uri_wide = to_wide_null("deskbox://shell-queue");
+        let uri_wide = to_wide_null("featherdesk://shell-queue");
         let verb_wide = to_wide_null("open");
         let _ = unsafe {
             ShellExecuteW(
@@ -2098,7 +2098,7 @@ mod tests {
     fn overlapped_named_pipe_client_succeeds_with_ack_and_times_out_when_server_hangs() {
         let pid = unsafe { GetCurrentProcessId() };
         // 1. Happy path: server reads JSON line and writes "ok\n".
-        let pipe_name_ok = format!("DeskBox_Shell_Ipc_TestOk_{pid}");
+        let pipe_name_ok = format!("FeatherDesk_Shell_Ipc_TestOk_{pid}");
         let full_pipe_ok = to_wide_null(&format!(r"\\.\pipe\{pipe_name_ok}"));
         let server_ok = unsafe {
             CreateNamedPipeW(
@@ -2138,7 +2138,7 @@ mod tests {
 
         // 2. Hung server path: pre-posted pipe instance accepts in kernel mode, but server never
         // reads or replies. Client must cancel overlapped I/O and return false in ~1s.
-        let pipe_name_hung = format!("DeskBox_Shell_Ipc_TestHung_{pid}");
+        let pipe_name_hung = format!("FeatherDesk_Shell_Ipc_TestHung_{pid}");
         let full_pipe_hung = to_wide_null(&format!(r"\\.\pipe\{pipe_name_hung}"));
         let server_hung = unsafe {
             CreateNamedPipeW(

@@ -253,7 +253,7 @@ public sealed class Feedback1240RegressionTests : IDisposable
         Assert.Equal(breadcrumbs[^1], InteractionBreadcrumbRecorder.GetLatest());
 
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         await File.WriteAllTextAsync(logPath, "[Test] sample\n");
 
         var snapshot = new DeskBoxDiagnosticSnapshot(

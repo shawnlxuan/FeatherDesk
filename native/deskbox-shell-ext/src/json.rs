@@ -368,7 +368,7 @@ mod tests {
         );
 
         // Mix 2-byte ('é', 'ü'), 3-byte ('中', '…'), 4-byte ('📁', '🚀'), and ASCII
-        let utf8_body = "é中📁ü…🚀收納格_DeskBox_".repeat(1024); // > 28 KB mixed UTF-8
+        let utf8_body = "é中📁ü…🚀收納格_FeatherDesk_".repeat(1024); // > 28 KB mixed UTF-8
         let utf8_json = format!("{{\"title\":\"{utf8_body}\"}}");
         let parsed_utf8 = parse_json(&utf8_json).expect("valid multi-KB UTF-8 json");
         assert_eq!(

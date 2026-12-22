@@ -37,7 +37,7 @@ public static class WindowsLocationHelper
         {
             Timeout = TimeSpan.FromSeconds(6)
         };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("DeskBox/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherDesk/1.0");
         return client;
     }
     private static Task<LocationFix?>? s_inFlightLocationTask;

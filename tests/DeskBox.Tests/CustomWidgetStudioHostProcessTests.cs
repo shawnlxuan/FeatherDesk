@@ -15,15 +15,15 @@ public sealed class CustomWidgetStudioHostProcessTests
     [Fact]
     public void StudioHostLaunch_ParsesMainProcessIdAndRejectsUnrelatedFlags()
     {
-        Assert.True(App.StudioHostLaunch.IsStudioHostLaunch(["DeskBox.exe", "--studio", "37604"]));
-        Assert.True(App.StudioHostLaunch.IsStudioHostLaunch(["DeskBox.exe", "--STUDIO", "37604"]));
-        Assert.Equal(37604, App.StudioHostLaunch.TryGetMainProcessId(["DeskBox.exe", "--studio", "37604"]));
+        Assert.True(App.StudioHostLaunch.IsStudioHostLaunch(["FeatherDesk.exe", "--studio", "37604"]));
+        Assert.True(App.StudioHostLaunch.IsStudioHostLaunch(["FeatherDesk.exe", "--STUDIO", "37604"]));
+        Assert.Equal(37604, App.StudioHostLaunch.TryGetMainProcessId(["FeatherDesk.exe", "--studio", "37604"]));
 
-        Assert.False(App.StudioHostLaunch.IsStudioHostLaunch(["DeskBox.exe", "--open-studio"]));
-        Assert.False(App.StudioHostLaunch.IsStudioHostLaunch(["DeskBox.exe", "--settings", "37604"]));
-        Assert.Equal(0, App.StudioHostLaunch.TryGetMainProcessId(["DeskBox.exe", "--studio"]));
-        Assert.Equal(0, App.StudioHostLaunch.TryGetMainProcessId(["DeskBox.exe", "--studio", "invalid"]));
-        Assert.Equal(0, App.StudioHostLaunch.TryGetMainProcessId(["DeskBox.exe", "--studio", "-5"]));
+        Assert.False(App.StudioHostLaunch.IsStudioHostLaunch(["FeatherDesk.exe", "--open-studio"]));
+        Assert.False(App.StudioHostLaunch.IsStudioHostLaunch(["FeatherDesk.exe", "--settings", "37604"]));
+        Assert.Equal(0, App.StudioHostLaunch.TryGetMainProcessId(["FeatherDesk.exe", "--studio"]));
+        Assert.Equal(0, App.StudioHostLaunch.TryGetMainProcessId(["FeatherDesk.exe", "--studio", "invalid"]));
+        Assert.Equal(0, App.StudioHostLaunch.TryGetMainProcessId(["FeatherDesk.exe", "--studio", "-5"]));
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public sealed class CustomWidgetStudioHostProcessTests
             localAppDataPath: Path.GetTempPath(),
             userProfilePath: Path.GetTempPath());
 
-        Assert.StartsWith("DeskBox_Studio_Ipc_", paths.StudioIpcPipeName, StringComparison.Ordinal);
+        Assert.StartsWith("FeatherDesk_Studio_Ipc_", paths.StudioIpcPipeName, StringComparison.Ordinal);
         Assert.NotEqual(paths.SettingsIpcPipeName, paths.StudioIpcPipeName);
         Assert.NotEqual(paths.AgentBridgePipeName, paths.StudioIpcPipeName);
         Assert.Equal(Path.Combine(Path.GetFullPath(tempRoot), "DeskBox.Studio.log"), paths.StudioHostLogFilePath);

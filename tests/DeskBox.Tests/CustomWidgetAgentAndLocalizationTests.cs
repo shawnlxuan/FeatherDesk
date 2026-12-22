@@ -530,9 +530,9 @@ public sealed class CustomWidgetAgentAndLocalizationTests
         Assert.Contains("Copied daily hydration summary!", proseCompiled.BaseEntries.Values);
 
         var cliCompiled = CustomWidgetI18nEngine.Compile(
-            BuildSimpleManifest("Agent", "Copy CLI", "DeskBox.exe widget push --id demo"),
+            BuildSimpleManifest("Agent", "Copy CLI", "FeatherDesk.exe widget push --id demo"),
             fallbackCulture: "en-US");
-        Assert.DoesNotContain("DeskBox.exe widget push --id demo", cliCompiled.BaseEntries.Values);
+        Assert.DoesNotContain("FeatherDesk.exe widget push --id demo", cliCompiled.BaseEntries.Values);
 
         // Exact placeholder set equality & Japanese Kana residue detection
         Assert.False(CustomWidgetI18nEngine.HasMatchingPlaceholders("Save settings", "Einstellungen {0} speichern"));

@@ -9,8 +9,8 @@ using DeskBox.Platform;
 namespace DeskBox.Services;
 
 /// <summary>
-/// Zero-dependency, NativeAOT-clean MCP stdio server (<c>DeskBox.exe --mcp</c>) and
-/// developer/agent CLI (<c>DeskBox.exe widget &lt;subcommand&gt;</c>).
+/// Zero-dependency, NativeAOT-clean MCP stdio server (<c>FeatherDesk.exe --mcp</c>) and
+/// developer/agent CLI (<c>FeatherDesk.exe widget &lt;subcommand&gt;</c>).
 /// Runs before XAML initialization so startup takes &lt;15ms and ~12MB RAM.
 /// </summary>
 public static partial class DeskBoxAgentCliEntry
@@ -539,7 +539,7 @@ public static partial class DeskBoxAgentCliEntry
         // 1. deskbox_get_widget_spec
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_get_widget_spec");
-        writer.WriteString("description", "Get DeskBox's native WinUI 3 Custom Widget developer specification (SKILL.md), Tier-0 capability directory, and optional JSON Schema. Defaults to detail='compact' (~2 KB) for token-efficient progressive disclosure with deskbox_get_capability_spec; pass detail='full' for the complete SKILL.md.");
+        writer.WriteString("description", "Get FeatherDesk's native WinUI 3 Custom Widget developer specification (SKILL.md), Tier-0 capability directory, and optional JSON Schema. Defaults to detail='compact' (~2 KB) for token-efficient progressive disclosure with deskbox_get_capability_spec; pass detail='full' for the complete SKILL.md.");
         writer.WritePropertyName("inputSchema");
         writer.WriteStartObject();
         writer.WriteString("type", "object");
@@ -603,7 +603,7 @@ public static partial class DeskBoxAgentCliEntry
         IReadOnlyList<CustomWidgetCapabilitySpec> allCapabilities = CustomWidgetCapabilityRegistry.All;
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_get_capability_spec");
-        writer.WriteString("description", $"Query DeskBox's Single-Source-of-Truth Capability Registry ({allCapabilities.Count} atomic capsules across weather, calendar/lunar, systemMetrics, deviceState/system.control, file.transform/DropZone, secret vault + authenticated httpJson headers, aiMonitor, countdown, pomodoro, charts, script, etc.). Pass 'capabilityId' or 'query' to get exact tokens, properties, auto-linked dependencies, and Golden JSON snippets, or omit both to list all capabilities.");
+        writer.WriteString("description", $"Query FeatherDesk's Single-Source-of-Truth Capability Registry ({allCapabilities.Count} atomic capsules across weather, calendar/lunar, systemMetrics, deviceState/system.control, file.transform/DropZone, secret vault + authenticated httpJson headers, aiMonitor, countdown, pomodoro, charts, script, etc.). Pass 'capabilityId' or 'query' to get exact tokens, properties, auto-linked dependencies, and Golden JSON snippets, or omit both to list all capabilities.");
         writer.WritePropertyName("inputSchema");
         writer.WriteStartObject();
         writer.WriteString("type", "object");
@@ -661,7 +661,7 @@ public static partial class DeskBoxAgentCliEntry
         // 2. deskbox_list_widgets
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_list_widgets");
-        writer.WriteString("description", "List all Custom Widgets in DeskBox (widgetId, name, icon, workspace directory, manifest.json path), or pass 'widgetId' to inspect one widget's full manifest.json and live runtime state (including sourceStatus/sourceError, displayMode, collectionCounts, and sampleItems). Read performance for script/timer/rebuild costs and process-wide CPU/memory deltas (repeat after 5-120s).");
+        writer.WriteString("description", "List all Custom Widgets in FeatherDesk (widgetId, name, icon, workspace directory, manifest.json path), or pass 'widgetId' to inspect one widget's full manifest.json and live runtime state (including sourceStatus/sourceError, displayMode, collectionCounts, and sampleItems). Read performance for script/timer/rebuild costs and process-wide CPU/memory deltas (repeat after 5-120s).");
         writer.WritePropertyName("inputSchema");
         writer.WriteStartObject();
         writer.WriteString("type", "object");
@@ -679,7 +679,7 @@ public static partial class DeskBoxAgentCliEntry
         // 3. deskbox_validate_manifest
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_validate_manifest");
-        writer.WriteString("description", "Validate a DeskBox Custom Widget manifest.json string, checking JSON syntax, supported WinUI components/actions, and undeclared state/settings/collections references.");
+        writer.WriteString("description", "Validate a FeatherDesk Custom Widget manifest.json string, checking JSON syntax, supported WinUI components/actions, and undeclared state/settings/collections references.");
         writer.WritePropertyName("inputSchema");
         writer.WriteStartObject();
         writer.WriteString("type", "object");
@@ -721,7 +721,7 @@ public static partial class DeskBoxAgentCliEntry
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_upsert_widget");
         writer.WriteString("description",
-            "Validate and STAGE a DeskBox Custom Widget. By default this stages a manifest or incremental edits and returns stageId. Use baseStageId to continue an uncommitted draft; use get_studio_context(stageId, includeManifest:false) for scoped preview evidence. " +
+            "Validate and STAGE a FeatherDesk Custom Widget. By default this stages a manifest or incremental edits and returns stageId. Use baseStageId to continue an uncommitted draft; use get_studio_context(stageId, includeManifest:false) for scoped preview evidence. " +
             "Ask the user to confirm, then call again with commit=true and the same stageId (manifestJson is optional on commit; when omitted, the staged bundle is committed directly). " +
             "Pass an explicit widgetId when updating an existing widget.");
         writer.WritePropertyName("inputSchema");
@@ -739,7 +739,7 @@ public static partial class DeskBoxAgentCliEntry
         writer.WriteEndObject();
         writer.WriteStartObject("request");
         writer.WriteString("type", "string");
-        writer.WriteString("description", "Original user request on stage only. For appearance-only edits supply baseStageId or widgetId. DeskBox keeps data and behavior from that revision.");
+        writer.WriteString("description", "Original user request on stage only. For appearance-only edits supply baseStageId or widgetId. FeatherDesk keeps data and behavior from that revision.");
         writer.WriteNumber("maxLength",6000);
         writer.WriteEndObject();
         writer.WriteStartObject("upsertElements");
@@ -832,7 +832,7 @@ public static partial class DeskBoxAgentCliEntry
         // 5. deskbox_capture_widget_preview
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_capture_widget_preview");
-        writer.WriteString("description", "Capture a real native WinUI 3 PNG screenshot of a live DeskBox Custom Widget or a pending staged bundle so you can visually inspect layout, typography, spacing, Light/Dark theme contrast, and measured overflow. Defaults to 'expanded' mode.");
+        writer.WriteString("description", "Capture a real native WinUI 3 PNG screenshot of a live FeatherDesk Custom Widget or a pending staged bundle so you can visually inspect layout, typography, spacing, Light/Dark theme contrast, and measured overflow. Defaults to 'expanded' mode.");
         writer.WritePropertyName("inputSchema");
         writer.WriteStartObject();
         writer.WriteString("type", "object");
@@ -884,7 +884,7 @@ public static partial class DeskBoxAgentCliEntry
         // 6. deskbox_push_widget_data
         writer.WriteStartObject();
         writer.WriteString("name", "deskbox_push_widget_data");
-        writer.WriteString("description", "Push live reactive state key-values or collection records to a DeskBox Custom Widget (e.g. 'agent-hud' Ambient Agent HUD) in real time.");
+        writer.WriteString("description", "Push live reactive state key-values or collection records to a FeatherDesk Custom Widget (e.g. 'agent-hud' Ambient Agent HUD) in real time.");
         writer.WritePropertyName("inputSchema");
         writer.WriteStartObject();
         writer.WriteString("type", "object");
@@ -978,7 +978,7 @@ public static partial class DeskBoxAgentCliEntry
                 if (argsEl.ValueKind == JsonValueKind.Object)
                     foreach (var arg in argsEl.EnumerateObject()) arg.WriteTo(w);
             }, pipeNameOverride, false, cancellationToken, directBridgeSender);
-            return reply is null ? BuildMcpTextToolResult(idEl, "DeskBox desktop host is not running.", isError: true)
+            return reply is null ? BuildMcpTextToolResult(idEl, "FeatherDesk desktop host is not running.", isError: true)
                 : BuildMcpBridgeResult(idEl, reply);
         }
 
@@ -1060,7 +1060,7 @@ public static partial class DeskBoxAgentCliEntry
                 if (hostVersion is not null && (hostVersion != mcpVersion || hostContract != DeskBoxAgentBridgeServer.McpContractVersion))
                     sb.AppendLine("Version mismatch or legacy host: validate against the running host; reconnect matching builds before using newer operations.");
                 sb.AppendLine($"Widgets Workspace Root: {CustomWidgetDataStore.GetWidgetsRootDirectory()}");
-                sb.AppendLine($"Active DeskBox UI Locale: {LocalizationService.ResolvePersistedOrAmbientCultureName()}");
+                sb.AppendLine($"Active FeatherDesk UI Locale: {LocalizationService.ResolvePersistedOrAmbientCultureName()}");
                 sb.AppendLine();
                 if (!isCompact) sb.AppendLine(CustomWidgetCapabilityRegistry.BuildTier0DirectoryPromptBlock());
                 sb.AppendLine();
@@ -1420,7 +1420,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (bridgeResp is null)
                 {
-                    return BuildMcpTextToolResult(idEl, "DeskBox desktop host is not running and could not be reached.", isError: true);
+                    return BuildMcpTextToolResult(idEl, "FeatherDesk desktop host is not running and could not be reached.", isError: true);
                 }
 
                 return BuildMcpBridgeResult(idEl, bridgeResp);
@@ -1487,7 +1487,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (bridgeResp is null)
                 {
-                    return BuildMcpTextToolResult(idEl, "DeskBox desktop host is not running.", isError: true);
+                    return BuildMcpTextToolResult(idEl, "FeatherDesk desktop host is not running.", isError: true);
                 }
 
                 using JsonDocument respDoc = JsonDocument.Parse(bridgeResp);
@@ -1601,7 +1601,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (bridgeResp is null)
                 {
-                    return BuildMcpTextToolResult(idEl, "DeskBox desktop host is not running.", isError: true);
+                    return BuildMcpTextToolResult(idEl, "FeatherDesk desktop host is not running.", isError: true);
                 }
 
                 return BuildMcpBridgeResult(idEl, bridgeResp);
@@ -1657,7 +1657,7 @@ public static partial class DeskBoxAgentCliEntry
                 // Fallback when Windows AppExecutionAlias is disabled: activate via registered protocol.
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "deskbox://startup",
+                    FileName = "featherdesk://startup",
                     UseShellExecute = true
                 });
                 launched = true;
@@ -1987,7 +1987,7 @@ public static partial class DeskBoxAgentCliEntry
                     return 0;
                 }
 
-                Console.WriteLine(DeskBoxAgentBridgeServer.BuildErrorJson("DeskBox desktop host is offline."));
+                Console.WriteLine(DeskBoxAgentBridgeServer.BuildErrorJson("FeatherDesk desktop host is offline."));
                 return 1;
             }
 
@@ -2047,7 +2047,7 @@ public static partial class DeskBoxAgentCliEntry
                 string? id = GetFlagValue(args, "--id");
                 if (string.IsNullOrWhiteSpace(id))
                 {
-                    Console.Error.WriteLine("Usage: DeskBox.exe widget get --id <widgetId>");
+                    Console.Error.WriteLine("Usage: FeatherDesk.exe widget get --id <widgetId>");
                     return 2;
                 }
 
@@ -2067,7 +2067,7 @@ public static partial class DeskBoxAgentCliEntry
                         return 0;
                     }
 
-                    Console.Error.WriteLine("DeskBox is not currently running and widget was not found on disk.");
+                    Console.Error.WriteLine("FeatherDesk is not currently running and widget was not found on disk.");
                     return 1;
                 }
                 Console.WriteLine(resp);
@@ -2133,7 +2133,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (string.IsNullOrWhiteSpace(rawJson))
                 {
-                    Console.Error.WriteLine("Usage: DeskBox.exe widget validate --file <manifest.json>");
+                    Console.Error.WriteLine("Usage: FeatherDesk.exe widget validate --file <manifest.json>");
                     return 2;
                 }
 
@@ -2195,7 +2195,7 @@ public static partial class DeskBoxAgentCliEntry
                 bool hasFile = !string.IsNullOrWhiteSpace(file);
                 if (!explicitCommit && (!hasFile || !File.Exists(file!)))
                 {
-                    Console.Error.WriteLine($"Usage: DeskBox.exe widget {sub} [--id <widgetId>] --file <manifest.json> [--commit --stage-id <stageId> [--confirm-data-loss]]");
+                    Console.Error.WriteLine($"Usage: FeatherDesk.exe widget {sub} [--id <widgetId>] --file <manifest.json> [--commit --stage-id <stageId> [--confirm-data-loss]]");
                     return 2;
                 }
                 if (hasFile && !File.Exists(file!))
@@ -2268,7 +2268,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (resp is null)
                 {
-                    Console.Error.WriteLine("DeskBox desktop host could not be reached.");
+                    Console.Error.WriteLine("FeatherDesk desktop host could not be reached.");
                     return 1;
                 }
 
@@ -2287,7 +2287,7 @@ public static partial class DeskBoxAgentCliEntry
                 string? mode = GetFlagValue(args, "--mode");
                 if ((string.IsNullOrWhiteSpace(id) && string.IsNullOrWhiteSpace(stageId)) || string.IsNullOrWhiteSpace(outPath))
                 {
-                    Console.Error.WriteLine("Usage: DeskBox.exe widget preview (--id <widgetId> | --stage-id <stageId>) --out <preview.png> [--theme dark|light] [--mode expanded|capsule|live]");
+                    Console.Error.WriteLine("Usage: FeatherDesk.exe widget preview (--id <widgetId> | --stage-id <stageId>) --out <preview.png> [--theme dark|light] [--mode expanded|capsule|live]");
                     return 2;
                 }
 
@@ -2315,7 +2315,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (resp is null || !IsBridgeOk(resp))
                 {
-                    Console.Error.WriteLine(resp ?? "DeskBox desktop host could not be reached.");
+                    Console.Error.WriteLine(resp ?? "FeatherDesk desktop host could not be reached.");
                     return 1;
                 }
 
@@ -2448,7 +2448,7 @@ public static partial class DeskBoxAgentCliEntry
 
                 if (resp is null)
                 {
-                    Console.Error.WriteLine("DeskBox desktop host could not be reached.");
+                    Console.Error.WriteLine("FeatherDesk desktop host could not be reached.");
                     return 1;
                 }
 
@@ -2460,22 +2460,22 @@ public static partial class DeskBoxAgentCliEntry
                 Console.WriteLine("""
 DeskBox Custom Widget Agent CLI
 Usage:
-  DeskBox.exe --mcp                                        Start MCP stdio server
-  DeskBox.exe widget spec                                  Print SKILL.md developer guide
-  DeskBox.exe widget capability-spec [--id <cap> | --query <q> | --full] [--lang <culture>]
+  FeatherDesk.exe --mcp                                        Start MCP stdio server
+  FeatherDesk.exe widget spec                                  Print SKILL.md developer guide
+  FeatherDesk.exe widget capability-spec [--id <cap> | --query <q> | --full] [--lang <culture>]
                                                           Query Single-Source Capability Registry or full API reference
-  DeskBox.exe widget studio-context [--no-manifest]        Inspect active Widget Workshop session & pending stages
-  DeskBox.exe widget schema                                Print manifest.schema.json
-  DeskBox.exe widget list                                  List Custom Widgets
-  DeskBox.exe widget get --id <id>                         Inspect widget manifest & state
-  DeskBox.exe widget validate-market --file <index.json> [--draft]   Verify local index and packages
-  DeskBox.exe widget validate-catalog --file <catalog.json> [--draft]   Check a local inline catalog
-  DeskBox.exe widget validate --file <manifest.json>       Validate manifest with runtime hints
-  DeskBox.exe widget create --file <manifest.json>         Validate and STAGE a widget (desktop unchanged, prints stageId)
-  DeskBox.exe widget update --id <id> --file <manifest>    Validate and STAGE an update (desktop unchanged, prints stageId)
-  DeskBox.exe widget apply --commit --stage-id <stageId>   Commit a previously staged change after user confirmation
-  DeskBox.exe widget preview --id <id> --out <file.png>    Capture native WinUI PNG screenshot
-  DeskBox.exe widget push --id agent-hud --set statusText="Running" --set progress=60 --prepend events:tag=BUILD;text="Tests green"
+  FeatherDesk.exe widget studio-context [--no-manifest]        Inspect active Widget Workshop session & pending stages
+  FeatherDesk.exe widget schema                                Print manifest.schema.json
+  FeatherDesk.exe widget list                                  List Custom Widgets
+  FeatherDesk.exe widget get --id <id>                         Inspect widget manifest & state
+  FeatherDesk.exe widget validate-market --file <index.json> [--draft]   Verify local index and packages
+  FeatherDesk.exe widget validate-catalog --file <catalog.json> [--draft]   Check a local inline catalog
+  FeatherDesk.exe widget validate --file <manifest.json>       Validate manifest with runtime hints
+  FeatherDesk.exe widget create --file <manifest.json>         Validate and STAGE a widget (desktop unchanged, prints stageId)
+  FeatherDesk.exe widget update --id <id> --file <manifest>    Validate and STAGE an update (desktop unchanged, prints stageId)
+  FeatherDesk.exe widget apply --commit --stage-id <stageId>   Commit a previously staged change after user confirmation
+  FeatherDesk.exe widget preview --id <id> --out <file.png>    Capture native WinUI PNG screenshot
+  FeatherDesk.exe widget push --id agent-hud --set statusText="Running" --set progress=60 --prepend events:tag=BUILD;text="Tests green"
 """);
                 return 0;
         }

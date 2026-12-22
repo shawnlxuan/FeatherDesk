@@ -37,7 +37,7 @@ public sealed record ThumbnailProxyDiagnostic(string InstallScope, bool Recovery
         {
             foreach (var root in new[] { Registry.LocalMachine, Registry.CurrentUser })
             {
-                using var key = root.OpenSubKey(@"Software\DeskBox\DirectInstall");
+                using var key = root.OpenSubKey(@"Software\FeatherDesk\DirectInstall");
                 if (key?.GetValue("InstallLocation") is string location &&
                     string.Equals(Path.TrimEndingDirectorySeparator(location), Path.TrimEndingDirectorySeparator(directory),
                         StringComparison.OrdinalIgnoreCase))

@@ -103,7 +103,7 @@ internal sealed class WebDavBackupTransport : ICloudBackupTransport
     private static HttpClient ConfigureClient(HttpClient client)
     {
         client.Timeout = TransferTimeout;
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("DeskBox/1.6");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherDesk/1.6");
         return client;
     }
 

@@ -1,8 +1,8 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [Parameter()]
-    [ValidateSet('DeskBox.exe', 'DeskBox.Updater.exe')]
-    [string[]]$ExecutableName = @('DeskBox.exe'),
+    [ValidateSet('FeatherDesk.exe', 'DeskBox.Updater.exe')]
+    [string[]]$ExecutableName = @('FeatherDesk.exe'),
     [switch]$LegacyCurrentUser
 )
 

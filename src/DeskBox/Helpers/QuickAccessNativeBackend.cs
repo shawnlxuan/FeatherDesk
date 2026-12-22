@@ -91,7 +91,7 @@ internal sealed unsafe partial class ShortcutNativeModule
         {
             return QuickAccessCallFailure(
                 QuickAccessNativeCallFailure.MissingExport,
-                $"The DeskBox native export '{QuickAccessExport}' is missing.");
+                $"The FeatherDesk native export '{QuickAccessExport}' is missing.");
         }
 
         var quickAccessExport =

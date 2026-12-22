@@ -1061,7 +1061,7 @@ public sealed partial class WidgetManager
         if (catalogEntry is { IsRemoteOnly: true, RequiresClientUpgrade: true })
         {
             throw new InvalidOperationException(
-                $"Template '{templateId}' requires DeskBox {catalogEntry.UpgradeRequirementLabel}.");
+                $"Template '{templateId}' requires FeatherDesk {catalogEntry.UpgradeRequirementLabel}.");
         }
         CustomWidgetPresetInfo? preset = CustomWidgetTemplates.MatchPresetOrNull(templateId);
         string baseTitle = importedManifest?.ResolveLocalizedName(_localizationService.CurrentCultureName) ??

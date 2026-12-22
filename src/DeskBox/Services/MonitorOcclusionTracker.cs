@@ -203,7 +203,7 @@ public sealed unsafe class MonitorOcclusionTracker : IDisposable
             var thread = new Thread(() => HookThreadMain(generation))
             {
                 IsBackground = true,
-                Name = "DeskBox.MonitorOcclusionHook",
+                Name = "FeatherDesk.MonitorOcclusionHook",
                 Priority = ThreadPriority.Normal
             };
             _hookThread = thread;

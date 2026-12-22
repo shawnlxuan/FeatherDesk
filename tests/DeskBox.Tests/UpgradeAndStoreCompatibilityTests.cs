@@ -694,9 +694,9 @@ public sealed class UpgradeAndStoreCompatibilityTests : IDisposable
         Assert.Equal(2, reloadedAfterSave.Items.Count);
 
         // Store background wakeup protocol URI parses cleanly and activates startup mode.
-        Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri("deskbox://startup", out DeskBoxProtocolIntent? wakeIntent, out _));
+        Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri("featherdesk://startup", out DeskBoxProtocolIntent? wakeIntent, out _));
         Assert.Equal(DeskBoxProtocolAction.BackgroundStartup, wakeIntent!.Action);
-        Assert.True(StartupLaunchPolicy.IsStartupLaunch(["deskbox://startup"]));
+        Assert.True(StartupLaunchPolicy.IsStartupLaunch(["featherdesk://startup"]));
 
         // Legacy v15 image-clipboard opt-out is preserved on upgrade to v16+.
         string v15Dir = Directory.CreateDirectory(Path.Combine(_tempRoot, "LegacyV15ClipPrivacy")).FullName;

@@ -30,7 +30,7 @@ internal static class MusicSourceAppIconResolver
             "dllhost.exe",
             "RuntimeBroker.exe",
             "ApplicationFrameHost.exe",
-            "DeskBox.exe"
+            "FeatherDesk.exe"
         ],
         StringComparer.OrdinalIgnoreCase);
 

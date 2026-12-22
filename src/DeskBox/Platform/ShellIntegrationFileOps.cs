@@ -19,7 +19,7 @@ internal static class ShellIntegrationFileOps
     {
         // Use an unregistered extension and close the file before the proxy
         // opens it. Shell handlers need not share delete access.
-        string path = Path.Combine(Path.GetTempPath(), $"DeskBox.{Guid.NewGuid():N}");
+        string path = Path.Combine(Path.GetTempPath(), $"FeatherDesk.{Guid.NewGuid():N}");
         File.Open(path, FileMode.CreateNew, FileAccess.Write, FileShare.None).Dispose();
         try
         {

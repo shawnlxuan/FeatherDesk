@@ -16,7 +16,7 @@ public static class DeskBoxDragData
     public const string InternalFileDragTokenProperty =
         "DeskBoxInternalDragToken";
     public const string InternalFileDragToken =
-        "DeskBox.WidgetItemDrag.v2";
+        "FeatherDesk.WidgetItemDrag.v2";
     public const string DragSessionIdProperty =
         "DeskBoxDragSessionId";
     public const string StackReorderKeyProperty =
@@ -847,7 +847,7 @@ public static class DeskBoxDragData
         }
         catch (Exception ex)
         {
-            App.Log($"[DragDrop] Failed to read DeskBox internal text: {ex.Message}");
+            App.Log($"[DragDrop] Failed to read FeatherDesk internal text: {ex.Message}");
         }
 
         return null;

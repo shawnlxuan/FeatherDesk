@@ -151,7 +151,7 @@ public sealed partial class WidgetManager
 {
     private readonly TodoSettingsCoordinator? _todoSettings;
     private readonly IQuickCaptureSettings? _quickCaptureSettings;
-    private const string ManagedShortcutDescriptionPrefix = "DeskBox mapped widget shortcut:";
+    private const string ManagedShortcutDescriptionPrefix = "FeatherDesk mapped widget shortcut:";
 
     /// <summary>
     /// Retry cadence for a layer refresh deferred behind an animating tray
@@ -1184,7 +1184,7 @@ public sealed partial class WidgetManager
             maxConcurrency: 1,
             maxQueued: 8,
             queueTimeout: TimeSpan.FromSeconds(5),
-            threadName: "DeskBox Mapped Shortcut");
+            threadName: "FeatherDesk Mapped Shortcut");
 
     public Task CreateFolderWidgetAsync(string folderPath) =>
         CreateFolderWidgetCoreAsync(folderPath, skipConflictCheck: false);

@@ -2,7 +2,7 @@
 //!
 //! Another process can only forge a `WM_HOTKEY` by naming a live id, so the ids must not
 //! be the predictable 1/2/3. They are folded out of the 32-byte session token the helper
-//! shares with DeskBox: the token never leaves the two processes, the mapping is fixed for
+//! shares with FeatherDesk: the token never leaves the two processes, the mapping is fixed for
 //! the life of the session (so `SyncHotkeys` re-registers with the same ids), and the host
 //! never needs the values because `WM_HOTKEY` arrives only here and the event travels back
 //! over the authenticated pipe as a slot number.

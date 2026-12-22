@@ -4,16 +4,16 @@ namespace DeskBox.Helpers;
 
 public static class AppBranding
 {
-    private const string LogoIconFileName = "deskbox.ico";
-    private const string LogoSvgUriString = "ms-appx:///Assets/deskbox.svg";
-    private const string TrayIconLightFileName = "deskbox-tray-light.ico";
-    private const string TrayIconDarkFileName = "deskbox-tray-dark.ico";
+    private const string LogoIconFileName = "featherdesk.ico";
+    private const string LogoImageUriString = "ms-appx:///Assets/featherdesk.png";
+    private const string TrayIconLightFileName = "featherdesk-tray-light.ico";
+    private const string TrayIconDarkFileName = "featherdesk-tray-dark.ico";
 
     public static string LogoIconPath => Path.Combine(AppContext.BaseDirectory, "Assets", LogoIconFileName);
     public static string TrayIconLightPath => Path.Combine(AppContext.BaseDirectory, "Assets", TrayIconLightFileName);
     public static string TrayIconDarkPath => Path.Combine(AppContext.BaseDirectory, "Assets", TrayIconDarkFileName);
 
-    public static Uri LogoSvgUri { get; } = new(LogoSvgUriString);
+    public static Uri LogoImageUri { get; } = new(LogoImageUriString);
 
     public static string? ResolveTrayIconPath(string? style, bool isDarkTheme)
     {

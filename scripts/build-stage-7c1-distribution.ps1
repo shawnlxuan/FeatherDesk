@@ -187,7 +187,7 @@ $directFiles | Set-Content -LiteralPath (Join-Path $OutputDirectory "direct-publ
     -Encoding utf8
 
 $directRequiredFiles = @(
-    "DeskBox.exe",
+    "FeatherDesk.exe",
     "DeskBox.Updater.exe",
     "DeskBox.ThumbnailProxy.exe",
     "DeskBox.UIAccess.exe",
@@ -200,7 +200,7 @@ $directRequiredFiles = @(
     "Microsoft.ui.xaml.dll",
     "Microsoft.WindowsAppRuntime.dll",
     "Microsoft.WindowsAppRuntime.Insights.Resource.dll",
-    "DeskBox.pri",
+    "FeatherDesk.pri",
     "DeskBox.InstallManifest.txt",
     "Strings/ar-SA.json",
     "Strings/bn-BD.json",
@@ -221,9 +221,9 @@ $missingDirectFiles = @($directRequiredFiles | Where-Object { $directFiles -notc
 $directForbiddenPatterns = @(
     '\.pdb$',
     '\.winmd$',
-    '(^|/)DeskBox\.dll$',
-    '(^|/)DeskBox\.deps\.json$',
-    '(^|/)DeskBox\.runtimeconfig\.json$',
+    '(^|/)(?:DeskBox|FeatherDesk)\.dll$',
+    '(^|/)(?:DeskBox|FeatherDesk)\.deps\.json$',
+    '(^|/)(?:DeskBox|FeatherDesk)\.runtimeconfig\.json$',
     '(^|/)DeskBox\.Settings\.(?:exe|pri|dll)$',
     '(^|/)DeskBox\.Settings\.deps\.json$',
     '(^|/)DeskBox\.Settings\.runtimeconfig\.json$',
@@ -255,7 +255,7 @@ if ($forbiddenDirectFiles.Count -gt 0) {
     throw "The Direct AOT publish contains forbidden files: $($forbiddenDirectFiles -join ', ')."
 }
 
-$deskBoxMachine = Get-PeMachine -Path (Join-Path $directPublishDirectory "DeskBox.exe")
+$deskBoxMachine = Get-PeMachine -Path (Join-Path $directPublishDirectory "FeatherDesk.exe")
 $updaterMachine = Get-PeMachine -Path (Join-Path $directPublishDirectory "DeskBox.Updater.exe")
 $thumbnailProxyMachine = Get-PeMachine -Path (
     Join-Path $directPublishDirectory "DeskBox.ThumbnailProxy.exe")
@@ -357,7 +357,7 @@ $installerVersionMatch = [regex]::Match(
 if (-not $installerBaseNameMatch.Success -or -not $installerVersionMatch.Success) {
     throw "The Inno script does not expose MyAppOutputBaseName and MyAppVersion definitions."
 }
-# Keep the DeskBox_Setup_<version>_<arch>.exe shape: every released updater
+# Keep the FeatherDesk_Setup_<version>_<arch>.exe shape: every released updater
 # (1.4.3 and later) only accepts assets and manifest URLs ending in
 # "_x64.exe"/"_arm64.exe", and the distribution workflow publishes this exact
 # name to GitHub Releases and stable.json. Flavor suffixes break that contract.

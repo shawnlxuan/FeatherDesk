@@ -4,15 +4,15 @@ Verifies local signed DeskBox release assets before publishing to GitHub Release
 
 .DESCRIPTION
 Automates final verification of:
-1. Dual-architecture Direct installers (`DeskBox_Setup_<ver>_x64.exe` and `DeskBox_Setup_<ver>_arm64.exe`):
-   - Authenticode `Status == Valid`, signer contains `CN=Tianyu Zhu`, issuer contains `Certum Code Signing`,
+1. Dual-architecture Direct installers (`FeatherDesk_Setup_<ver>_x64.exe` and `FeatherDesk_Setup_<ver>_arm64.exe`):
+   - Authenticode `Status == Valid`, signer contains `CN=shawnlxuan`, issuer contains `Certum Code Signing`,
      and non-null RFC 3161 `TimeStamperCertificate`;
-   - PE architecture (`0x8664` / `0xAA64`), PE `VersionInfo` (`<ver>` / `<ver>.0`), and `CompanyName == "Tianyu Zhu"`;
+   - PE architecture (`0x8664` / `0xAA64`), PE `VersionInfo` (`<ver>` / `<ver>.0`), and `CompanyName == "shawnlxuan"`;
    - Byte-exact post-signing SHA-256 match against each `.exe.sha256` sidecar.
 2. Combined Store upload package (`DeskBox_<ver>.0_x64_arm64.msixupload` or `DeskBox_<ver>_x64_arm64.msixupload`):
    - Contains `x64` + `arm64` `.appxsym` symbol archives and `.msixbundle`;
    - `AppxBundleManifest.xml` and both inner `x64`/`arm64` `AppxManifest.xml` files match `<ver>.0`,
-     Store Identity (`D1FC332A.DeskBoxWidgets`), and Store `<PublisherDisplayName>朱天雨</PublisherDisplayName>`.
+     Store Identity (`shawnlxuan.FeatherDesk`), and Store `<PublisherDisplayName>shawnlxuan</PublisherDisplayName>`.
 3. Repository version alignment via `Test-DeskBoxDirectReleaseConsistency.ps1`.
 #>
 [CmdletBinding()]
@@ -27,15 +27,15 @@ param(
 
     [string]$MsixUploadPath = "",
 
-    [string]$ExpectedSignerSubjectContains = "CN=Tianyu Zhu",
+    [string]$ExpectedSignerSubjectContains = "CN=shawnlxuan",
 
     [string]$ExpectedIssuerContains = "Certum Code Signing",
 
-    [string]$ExpectedInstallerPublisher = "Tianyu Zhu",
+    [string]$ExpectedInstallerPublisher = "shawnlxuan",
 
-    [string]$ExpectedStoreIdentityName = "D1FC332A.DeskBoxWidgets",
+    [string]$ExpectedStoreIdentityName = "shawnlxuan.FeatherDesk",
 
-    [string]$ExpectedStoreIdentityPublisher = "CN=3B75AA4A-2433-4F71-9CC1-B644B26F474A",
+    [string]$ExpectedStoreIdentityPublisher = "CN=shawnlxuan",
 
     # Unicode escape keeps Windows PowerShell 5.1 independent of the host ANSI code page.
     [string]$ExpectedStorePublisherDisplayName = ([regex]::Unescape('\u6731\u5929\u96E8')),
@@ -230,8 +230,8 @@ function Find-FileUnderDirectory {
     return ""
 }
 
-$expectedX64Name = "DeskBox_Setup_${Version}_x64.exe"
-$expectedArm64Name = "DeskBox_Setup_${Version}_arm64.exe"
+$expectedX64Name = "FeatherDesk_Setup_${Version}_x64.exe"
+$expectedArm64Name = "FeatherDesk_Setup_${Version}_arm64.exe"
 $expectedUploadNames = @(
     "DeskBox_${fourPartVersion}_x64_arm64.msixupload",
     "DeskBox_${Version}_x64_arm64.msixupload"

@@ -9,7 +9,7 @@ using DeskBox.Platform;
 namespace DeskBox.Services;
 
 /// <summary>
-/// Outbound command primitives sent from <c>DeskBox.exe</c> to <c>DeskBox.UIAccess.exe</c>.
+/// Outbound command primitives sent from <c>FeatherDesk.exe</c> to <c>DeskBox.UIAccess.exe</c>.
 /// Anti-EoP Law 1: Arbitrary virtual-key or text injection commands do NOT exist.
 /// </summary>
 internal enum UIAccessCommandKind : byte
@@ -58,7 +58,7 @@ internal enum UIAccessReservedHotkeyMode : byte
 /// Coordinates the optional <c>DeskBox.UIAccess.exe</c> helper process in Direct
 /// machine-wide (<c>Program Files</c>) signed installations so global hotkeys,
 /// foreground handoff, and <c>Alt+V</c> quick-paste work across elevated windows
-/// while keeping <c>DeskBox.exe</c> at <c>asInvoker + uiAccess="false"</c>.
+/// while keeping <c>FeatherDesk.exe</c> at <c>asInvoker + uiAccess="false"</c>.
 /// </summary>
 internal sealed class UIAccessRelayService : IDisposable
 {
@@ -329,7 +329,7 @@ internal sealed class UIAccessRelayService : IDisposable
                 sessionId = 0;
             }
 
-            string pipeLeafName = $"DeskBox_UIAccess_Ipc_{_instanceScope}_S{sessionId}";
+            string pipeLeafName = $"FeatherDesk_UIAccess_Ipc_{_instanceScope}_S{sessionId}";
             NamedPipeServerStream? pipe = UIAccessPlatformInterop.TryCreateExclusiveUIAccessPipe(
                 pipeLeafName,
                 bufferSize: 16 * 1024,

@@ -243,7 +243,7 @@ public partial class App
 
     private static string GetAppCompatReport()
     {
-        string exePath = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+        string exePath = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         string? currentUser = GetPerUserAppCompatLayerValue(exePath);
         string? localMachine = GetAppCompatLayerValue(Registry.LocalMachine, exePath);
         string aliasReport = string.Empty;

@@ -61,7 +61,7 @@ internal sealed partial class StackPopoverHostWindow : Window
 
     public StackPopoverHostWindow(IntPtr ownerWindowHandle)
     {
-        Title = "DeskBox Stack Popover";
+        Title = "FeatherDesk Stack Popover";
         _ownerWindowHandle = ownerWindowHandle;
 
         _inputSubclassProc = CallbackDepth.WrapSubclassProc(InputSubclassProc);

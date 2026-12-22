@@ -11,14 +11,14 @@
   IgnorableNamespaces="uap uap10 desktop4 desktop5 desktop6 com rescap">
 
   <Identity
-    Name="TianyuZhu.DeskBox.Shell"
-    Publisher="CN=Tianyu Zhu, O=Tianyu Zhu, L=Wuhan, S=Hubei, C=CN"
+    Name="shawnlxuan.FeatherDesk.Shell"
+    Publisher="CN=shawnlxuan"
     Version="__VERSION__"
     ProcessorArchitecture="__ARCH__" />
 
   <Properties>
-    <DisplayName>DeskBox Shell Integration</DisplayName>
-    <PublisherDisplayName>Tianyu Zhu</PublisherDisplayName>
+    <DisplayName>FeatherDesk Shell Integration</DisplayName>
+    <PublisherDisplayName>shawnlxuan</PublisherDisplayName>
     <Logo>Assets\ShellLogo.png</Logo>
     <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
     <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
@@ -40,8 +40,8 @@
       uap10:TrustLevel="mediumIL"
       uap10:RuntimeBehavior="win32App">
       <uap:VisualElements
-        DisplayName="DeskBox Shell Integration"
-        Description="DeskBox File Explorer Context Menu Integration"
+        DisplayName="FeatherDesk Shell Integration"
+        Description="FeatherDesk File Explorer Context Menu Integration"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\ShellSquare150x150Logo.png"
         Square44x44Logo="Assets\ShellSquare44x44Logo.png"
@@ -49,30 +49,30 @@
       <Extensions>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:SurrogateServer DisplayName="DeskBox Shell Context Menu">
+            <com:SurrogateServer DisplayName="FeatherDesk Shell Context Menu">
               <com:Class
-                Id="8A7E4C10-5B92-4D3E-9A11-2F6C8B40E101"
+                Id="3465C710-5B92-4D3E-9A11-2F6C8B40E101"
                 Path="deskbox_shell_ext.dll"
                 ThreadingModel="Both"
-                DisplayName="DeskBox Item Menu" />
+                DisplayName="FeatherDesk Item Menu" />
               <com:Class
-                Id="8A7E4C11-5B92-4D3E-9A11-2F6C8B40E102"
+                Id="3465C711-5B92-4D3E-9A11-2F6C8B40E102"
                 Path="deskbox_shell_ext.dll"
                 ThreadingModel="Both"
-                DisplayName="DeskBox Background Menu" />
+                DisplayName="FeatherDesk Background Menu" />
             </com:SurrogateServer>
           </com:ComServer>
         </com:Extension>
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
           <desktop4:FileExplorerContextMenus>
             <desktop4:ItemType Type="*">
-              <desktop4:Verb Id="DeskBoxSendFiles" Clsid="8A7E4C10-5B92-4D3E-9A11-2F6C8B40E101" />
+              <desktop4:Verb Id="DeskBoxSendFiles" Clsid="3465C710-5B92-4D3E-9A11-2F6C8B40E101" />
             </desktop4:ItemType>
             <desktop5:ItemType Type="Directory">
-              <desktop5:Verb Id="DeskBoxSendDir" Clsid="8A7E4C10-5B92-4D3E-9A11-2F6C8B40E101" />
+              <desktop5:Verb Id="DeskBoxSendDir" Clsid="3465C710-5B92-4D3E-9A11-2F6C8B40E101" />
             </desktop5:ItemType>
             <desktop5:ItemType Type="Directory\Background">
-              <desktop5:Verb Id="DeskBoxBackground" Clsid="8A7E4C11-5B92-4D3E-9A11-2F6C8B40E102" />
+              <desktop5:Verb Id="DeskBoxBackground" Clsid="3465C711-5B92-4D3E-9A11-2F6C8B40E102" />
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>

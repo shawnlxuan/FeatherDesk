@@ -81,7 +81,7 @@ internal sealed class BoundedStaOperationRunner
         int maxConcurrency,
         int maxQueued,
         TimeSpan queueTimeout,
-        string threadName = "DeskBox File Open",
+        string threadName = "FeatherDesk File Open",
         int coInitializationFlags = DefaultCoInitializationFlags,
         TimeSpan? idleKeepAlive = null)
     {

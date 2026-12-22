@@ -12,7 +12,7 @@ internal static class UpdateVersion
         string installerPath, string directory, string? offered, out Version target)
     {
         target = ReadFile(installerPath);
-        Version current = ReadFile(Path.Combine(directory, "DeskBox.exe"));
+        Version current = ReadFile(Path.Combine(directory, "FeatherDesk.exe"));
         // A helper launched by an older app may lack the optional target.
         // The verified installer must still advance the on-disk version.
         return current != Unknown && target > current &&
@@ -20,7 +20,7 @@ internal static class UpdateVersion
     }
 
     internal static bool MatchesInstallation(string directory, string? registered, Version target) =>
-        Matches(registered, target) && ReadFile(Path.Combine(directory, "DeskBox.exe")) == target;
+        Matches(registered, target) && ReadFile(Path.Combine(directory, "FeatherDesk.exe")) == target;
 
     private static bool Matches(string? value, Version expected) =>
         Version.TryParse(value, out Version? version) &&

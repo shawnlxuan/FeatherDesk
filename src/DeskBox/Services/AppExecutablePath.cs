@@ -1,13 +1,13 @@
 namespace DeskBox.Services;
 
 /// <summary>
-/// Resolves DeskBox's canonical main host executable (<c>DeskBox.exe</c>) even when
+/// Resolves DeskBox's canonical main host executable (<c>FeatherDesk.exe</c>) even when
 /// code runs inside a companion executable such as <c>DeskBox.Settings.exe</c> or
 /// <c>DeskBox.Updater.exe</c>.
 /// </summary>
 public static class AppExecutablePath
 {
-    public const string MainExecutableFileName = "DeskBox.exe";
+    public const string MainExecutableFileName = "FeatherDesk.exe";
     public const string SettingsCompanionFileName = "DeskBox.Settings.exe";
     public const string UpdaterCompanionFileName = "DeskBox.Updater.exe";
 

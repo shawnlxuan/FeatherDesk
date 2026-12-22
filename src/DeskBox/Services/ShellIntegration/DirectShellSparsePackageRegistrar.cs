@@ -45,8 +45,8 @@ public sealed record SparsePackageReconcileResult(
 
 /// <summary>
 /// Idempotently registers or updates the Direct-channel external-location Sparse MSIX
-/// (<c>TianyuZhu.DeskBox.Shell</c>) from inside the interactive user session without
-/// giving <c>DeskBox.exe</c> itself package identity.
+/// (<c>shawnlxuan.FeatherDesk.Shell</c>) from inside the interactive user session without
+/// giving <c>FeatherDesk.exe</c> itself package identity.
 /// </summary>
 public sealed class DirectShellSparsePackageRegistrar
 {

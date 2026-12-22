@@ -178,7 +178,7 @@ mod windows_proxy {
 
     // Classic Win32 menus can only be themed through uxtheme's undocumented
     // ordinal exports; Microsoft ships no supported API for this and uses the
-    // same private entry points for File Explorer's own dark menus. DeskBox
+    // same private entry points for File Explorer's own dark menus. FeatherDesk
     // targets Windows 10 22621 and later, where these ordinals are stable.
     const UXTHEME_PREFERRED_APP_MODE_ORDINAL: usize = 135;
     const UXTHEME_ALLOW_DARK_MODE_FOR_WINDOW_ORDINAL: usize = 133;
@@ -1186,7 +1186,7 @@ mod windows_proxy {
                     SIIGBF_THUMBNAILONLY | SIIGBF_BIGGERSIZEOK | SIIGBF_SCALEUP
                 }
                 // ICONONLY asks the Shell item itself to resolve PIDL/AppUserModelID
-                // shortcuts. ADDOVERLAYS is deliberately omitted so DeskBox's
+                // shortcuts. ADDOVERLAYS is deliberately omitted so FeatherDesk's
                 // "hide shortcut arrows" setting remains effective. Do not request
                 // SCALEUP here: Shell can otherwise place a 32/48 px glyph inside
                 // a 256 px transparent canvas, which renders as a tiny shortcut
@@ -2008,7 +2008,7 @@ mod windows_proxy {
         write_stdout(announce)?;
         // TrackPopupMenuEx requires its owner to be the foreground window so an
         // outside click reliably dismisses the menu. The proxy owns this hidden
-        // HWND in-process; DeskBox grants it the foreground right explicitly.
+        // HWND in-process; FeatherDesk grants it the foreground right explicitly.
         let foreground_ok = unsafe { SetForegroundWindow(owner) }.as_bool();
         MENU_CANCELLED_BY_OUTSIDE_CLICK.store(false, Ordering::Relaxed);
         MENU_FOREGROUND_OK.store(foreground_ok, Ordering::Relaxed);
@@ -2020,7 +2020,7 @@ mod windows_proxy {
             }
         }
         let _active_owner_reset = ActiveMenuOwnerReset;
-        // The hook covers what activation cannot: clicks on DeskBox's own
+        // The hook covers what activation cannot: clicks on FeatherDesk's own
         // topmost, non-activating widget windows.
         let _mouse_hook = install_menu_mouse_hook();
         MENU_HOOK_INSTALLED.store(_mouse_hook.is_some(), Ordering::Relaxed);
@@ -2048,7 +2048,7 @@ mod windows_proxy {
         }
         if selected >= CONTEXT_MENU_CUSTOM_COMMAND_FIRST {
             // Host-owned command (rename today). Hand foreground activation
-            // permission back to DeskBox before returning so inline rename can
+            // permission back to FeatherDesk before returning so inline rename can
             // claim Win32 foreground on desktop-pinned / popover surfaces.
             unsafe {
                 let _ = AllowSetForegroundWindow(ASFW_ANY);
@@ -2536,13 +2536,13 @@ mod windows_proxy {
 
     /// Long-lived context-menu server: one STA apartment and owner window are
     /// reused across right-clicks so third-party handler DLLs load once. The
-    /// process exits by itself when DeskBox closes its stdin pipe, retires
+    /// process exits by itself when FeatherDesk closes its stdin pipe, retires
     /// after CONTEXT_MENU_SERVER_MAX_MENUS menus, or after repeated failures
     /// that suggest a poisoned apartment.
     fn run_context_menu_server(initial_dark: bool) -> Result<i32, String> {
         apply_per_monitor_dpi_awareness();
         // The process-wide theme should be in place before the first window or
-        // menu exists; later rounds re-apply it when DeskBox's theme changes.
+        // menu exists; later rounds re-apply it when FeatherDesk's theme changes.
         set_process_menu_theme(initial_dark);
         let _ole_guard = initialize_ole()?;
         let owner = create_context_menu_window()?;
@@ -2555,7 +2555,7 @@ mod windows_proxy {
 
         let (command_sender, command_receiver) = mpsc::channel::<String>();
         // The reader thread owns stdin so the STA thread below stays free to
-        // dispatch messages between commands; EOF (DeskBox exited) surfaces as
+        // dispatch messages between commands; EOF (FeatherDesk exited) surfaces as
         // a disconnected channel. Cancellation is handled here rather than in
         // the loop because the main thread is blocked inside TrackPopupMenuEx
         // while the menu is open, and only a posted key ends its modal loop.
@@ -2729,7 +2729,7 @@ mod windows_proxy {
     /// failure cap is reached, except on host-owned custom commands (such as
     /// rename): destroying the foreground proxy owner HWND immediately after
     /// `AllowSetForegroundWindow(ASFW_ANY)` causes Windows to hand foreground to
-    /// an arbitrary third-party window and revokes DeskBox's foreground grant
+    /// an arbitrary third-party window and revokes FeatherDesk's foreground grant
     /// before the inline rename editor can activate.
     fn should_retire_context_menu_server(
         result_code: i32,
@@ -2845,7 +2845,7 @@ mod windows_proxy {
     }
 
     /// Ends an open Shell menu from the stdin reader thread. TrackPopupMenuEx
-    /// only ends its modal loop when its owner receives input, and DeskBox's
+    /// only ends its modal loop when its owner receives input, and FeatherDesk's
     /// widget windows are non-activating, so an outside click on them never
     /// produces the WM_ACTIVATE(WA_INACTIVE) that would otherwise dismiss the
     /// menu. Posting Escape to the owner is that input.
@@ -2902,7 +2902,7 @@ mod windows_proxy {
 
     fn apply_per_monitor_dpi_awareness() {
         // SAFETY: Called before any window exists in this process. The value
-        // matches DeskBox's PerMonitorV2 host so screen coordinates and
+        // matches FeatherDesk's PerMonitorV2 host so screen coordinates and
         // owner-drawn menu content use the same physical pixels. A failure
         // keeps the system default and only degrades scaled displays.
         unsafe {
@@ -2976,7 +2976,7 @@ mod windows_proxy {
         // SAFETY: Class data stays alive for the call. A zero-sized, invisible
         // top-level HWND is sufficient as an in-process context-menu owner.
         // WS_EX_TOPMOST puts the owned menu popup into the TOPMOST band so it
-        // renders above DeskBox's deliberately topmost widget surfaces (the
+        // renders above FeatherDesk's deliberately topmost widget surfaces (the
         // stack popover host is permanently topmost).
         let window = unsafe {
             CreateWindowExW(
@@ -3022,7 +3022,7 @@ mod windows_proxy {
         top_most: bool,
     ) -> Result<WindowGuard, String> {
         let class_name: Vec<u16> = "STATIC\0".encode_utf16().collect();
-        let window_name: Vec<u16> = "DeskBox Picker Host\0".encode_utf16().collect();
+        let window_name: Vec<u16> = "FeatherDesk Picker Host\0".encode_utf16().collect();
         let module = unsafe { GetModuleHandleW(None) }
             .map_err(|error| format!("Module handle lookup failed: {error}"))?;
         let mut ex_style = WS_EX_TOOLWINDOW | WS_EX_LAYERED | WS_EX_TRANSPARENT;
@@ -3599,7 +3599,7 @@ mod windows_proxy {
         // Several legacy Shell handlers return an opaque DDB with every alpha
         // byte cleared. Preserve that compatibility only when color data is
         // actually present; an all-zero bitmap is a blank result and must not
-        // be promoted to an opaque black image or cached by DeskBox.
+        // be promoted to an opaque black image or cached by FeatherDesk.
         if pixels.chunks_exact(4).all(|pixel| pixel[3] == 0) {
             if !pixels
                 .chunks_exact(4)
@@ -4733,9 +4733,9 @@ mod windows_proxy {
         #[test]
         fn encode_ansi_directory_path_preserves_ascii_and_rejects_unmappable_emoji_under_non_utf8_acp()
          {
-            let ascii_wide = encode_wide_path(Path::new(r"C:\Users\Public\DeskBox"));
+            let ascii_wide = encode_wide_path(Path::new(r"C:\Users\Public\FeatherDesk"));
             let ascii_ansi = encode_ansi_directory_path(&ascii_wide);
-            assert_eq!(ascii_ansi, b"C:\\Users\\Public\\DeskBox\0".to_vec());
+            assert_eq!(ascii_ansi, b"C:\\Users\\Public\\FeatherDesk\0".to_vec());
 
             let emoji_wide = encode_wide_path(Path::new(
                 r"C:\Users\Public\🚀NonExistentEmojiDir_DeskBoxTest",

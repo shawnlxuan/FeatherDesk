@@ -26,15 +26,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private const string TrayIconStyleWhite = "White";
     private const string CornerSmall = SettingsService.WidgetCornerPreferenceSmall;
     private const string CornerLarge = SettingsService.WidgetCornerPreferenceLarge;
-    private const string RepositoryUrl = "https://github.com/Tianyu199509/DeskBox";
-    private const string OfficialWebsiteUrl = "https://deskbox.fun";
-    private const string MicrosoftStoreProductId = "9PBZSNB4D69H";
-    internal static (string App, string Web) SupportBadgeStoreLinks { get; } = CreateStoreLinks("deskbox_support_badge");
-    internal static (string App, string Web) UpdatePolicyStoreLinks { get; } = CreateStoreLinks("deskbox_update_policy");
-
-    private static (string App, string Web) CreateStoreLinks(string campaignId) =>
-        ($"ms-windows-store://pdp/?ProductId={MicrosoftStoreProductId}&cid={campaignId}",
-         $"https://apps.microsoft.com/detail/{MicrosoftStoreProductId}?cid={campaignId}");
+    private const string RepositoryUrl = "https://github.com/shawnlxuan/FeatherDesk";
+    private const string OfficialWebsiteUrl = "https://github.com/shawnlxuan/FeatherDesk";
+    internal static (string App, string Web) UpdatePolicyStoreLinks => (RepositoryUrl + "/releases", RepositoryUrl + "/releases");
+    internal static (string App, string Web) SupportBadgeStoreLinks => (RepositoryUrl, RepositoryUrl);
 
     private readonly SettingsService _settingsService;
     private readonly ThemeService _themeService;

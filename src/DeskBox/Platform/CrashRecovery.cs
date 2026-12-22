@@ -251,7 +251,7 @@ internal static partial class CrashRecovery
                 return true;
 
             // No executable path, restart arguments or log path from the command line.
-            string app = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+            string app = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
             using var self = Process.GetCurrentProcess();
             using var parent = Process.GetProcessById(pid);
             _ = parent.SafeHandle;
@@ -299,7 +299,7 @@ internal static partial class CrashRecovery
     }
 
     internal static string ReportPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DeskBox", LogFileName);
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FeatherDesk", LogFileName);
 
     private static void WriteReport(MemoryMappedViewAccessor view, int pid, int exit, string action, string file)
     {

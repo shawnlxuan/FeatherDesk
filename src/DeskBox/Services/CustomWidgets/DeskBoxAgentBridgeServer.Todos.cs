@@ -27,7 +27,7 @@ public sealed partial class DeskBoxAgentBridgeServer
         if (targets.Length > 1)
         {
             if (command.Op != "todo.list") return BuildErrorJson("todo.choose_widget: list first and specify widgetId.");
-            if (!await approve(new("todo.list", false, false, false, "DeskBox", command.Op)))
+            if (!await approve(new("todo.list", false, false, false, "FeatherDesk", command.Op)))
                 return BuildErrorJson("todo.denied");
             return BuildSuccessJson(w =>
             {

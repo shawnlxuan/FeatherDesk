@@ -161,7 +161,7 @@ internal sealed partial class DesktopToastHudWindow : Window
 
     public DesktopToastHudWindow()
     {
-        Title = "DeskBox Drag HUD";
+        Title = "FeatherDesk Drag HUD";
         WindowHandle = WindowNative.GetWindowHandle(this);
         Microsoft.UI.WindowId windowId = Win32Interop.GetWindowIdFromWindow(WindowHandle);
         _appWindow = AppWindow.GetFromWindowId(windowId);
@@ -708,7 +708,7 @@ internal sealed partial class DesktopToastHudWindow : Window
                 kind,
                 processing,
                 message,
-                "DeskBox.DragHud");
+                "FeatherDesk.DragHud");
         }
         catch
         {

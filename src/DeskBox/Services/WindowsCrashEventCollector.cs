@@ -29,7 +29,7 @@ internal static class WindowsCrashEventFilterPolicy
 {
     private static readonly string[] MonitoredImageNames =
     [
-        "DeskBox.exe",
+        "FeatherDesk.exe",
         "explorer.exe"
     ];
 
@@ -68,7 +68,7 @@ internal static class WindowsCrashEventFilterPolicy
     /// <summary>
     /// Reads the two metadata values of a .NET Runtime 1026 message. That
     /// event carries one unnamed <c>Data</c> holding the whole runtime
-    /// message, with localized labels ("Application: DeskBox.exe" /
+    /// message, with localized labels ("Application: FeatherDesk.exe" /
     /// "Exception Info: System.NullReferenceException" on an English system,
     /// translated elsewhere). The image name and the exception type name are
     /// the metadata the package wants; the description and the stack frames
@@ -115,7 +115,7 @@ internal static class WindowsCrashEventFilterPolicy
         return application.Length > 0 || exceptionType.Length > 0;
     }
 
-    // "DeskBox.exe" and nothing else: no path, no arguments, no quotes.
+    // "FeatherDesk.exe" and nothing else: no path, no arguments, no quotes.
     private static bool LooksLikeImageName(string value)
     {
         if (value.Length is <= 4 or > 255 ||

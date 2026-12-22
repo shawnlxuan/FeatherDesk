@@ -157,7 +157,7 @@ public static class DragDropPermissionService
 {
     private const string AppCompatLayersKey = @"Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers";
     private const string UacPolicyKey = @"Software\Microsoft\Windows\CurrentVersion\Policies\System";
-    private const string AppName = "DeskBox";
+    private const string AppName = "FeatherDesk";
     private const uint ProcessQueryLimitedInformation = 0x1000;
 
     private static readonly string[] IncompatibleAppCompatTokens =
@@ -321,7 +321,7 @@ public static class DragDropPermissionService
             issue,
             summary,
             detail,
-            FormatProcessToken("DeskBox", currentToken, localizationService),
+            FormatProcessToken("FeatherDesk", currentToken, localizationService),
             FormatProcessToken("Explorer", explorerToken, localizationService),
             FormatUacPolicy(uacPolicy, localizationService),
             FormatAppCompatStatus(appCompatEntries, localizationService),
@@ -872,7 +872,7 @@ public static class DragDropPermissionService
         if (AppDistributionService.Current.IsMicrosoftStore &&
             AppDistributionService.Current.TryGetPackagedAppUserModelId() is { Length: > 0 } aumid)
         {
-            // Prefer the MSIX AppExecutionAlias (deskbox.exe) via Explorer COM
+            // Prefer the MSIX AppExecutionAlias (featherdesk.exe) via Explorer COM
             // when Explorer is unelevated: launching the alias preserves package
             // identity AND passes command-line arguments cleanly, whereas
             // shell:AppsFolder\<AUMID> activation drops CLI arguments.
@@ -986,7 +986,7 @@ public static class DragDropPermissionService
     private static string GetCurrentExePath()
     {
         return AppExecutablePath.ResolveMainExecutablePath()
-            ?? Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+            ?? Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
     }
 
     private static bool IsStartupValueSuspicious(string? startupValue, string currentExePath)
@@ -1036,19 +1036,19 @@ public static class DragDropPermissionService
         // the HKCU Run value used to be absorbed here, but any same-user
         // process can rewrite it, which would make an elevated instance
         // delete arbitrary HKLM AppCompat layers; and the historical
-        // any-directory "DeskBox.exe" filename fallback matched third-party
+        // any-directory "FeatherDesk.exe" filename fallback matched third-party
         // exes with the same name. Custom install directories keep their
         // stale layers (Repair reports them as unrelated); clearing those is
         // the user's call, not a guessable side effect.
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             currentExePath,
-            Path.Combine(AppContext.BaseDirectory, "DeskBox.exe"),
+            Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe"),
             Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Programs",
-                "DeskBox",
-                "DeskBox.exe")
+                "FeatherDesk",
+                "FeatherDesk.exe")
         };
 
         if (AppDistributionService.Current.IsPackaged)
@@ -1098,11 +1098,11 @@ public static class DragDropPermissionService
             string packageFamilyName = separatorIndex > 0 ? aumid[..separatorIndex].Trim() : string.Empty;
             if (!string.IsNullOrWhiteSpace(packageFamilyName))
             {
-                candidates.Add(Path.Combine(windowsAppsRoot, packageFamilyName, "deskbox.exe"));
+                candidates.Add(Path.Combine(windowsAppsRoot, packageFamilyName, "featherdesk.exe"));
             }
         }
 
-        candidates.Add(Path.Combine(windowsAppsRoot, "deskbox.exe"));
+        candidates.Add(Path.Combine(windowsAppsRoot, "featherdesk.exe"));
         return candidates;
     }
 
@@ -1631,10 +1631,10 @@ public static class DragDropPermissionService
     }
 
     // Icon of the DeskBox application itself, for shortcuts whose target is
-    // DeskBox.exe. Shortcuts to user files must pass null instead so the
+    // FeatherDesk.exe. Shortcuts to user files must pass null instead so the
     // system renders the target's own icon (see Shell Links docs).
     internal static readonly string DeskBoxIconPath =
-        Path.Combine(AppContext.BaseDirectory, "Assets", "deskbox.ico");
+        Path.Combine(AppContext.BaseDirectory, "Assets", "featherdesk.ico");
 
     internal static void CreateOrUpdateShortcut(
         string shortcutPath,
@@ -1703,13 +1703,13 @@ public static class DragDropPermissionService
             IntPtr currentProcess = DragDropPermissionNativeMethods.GetCurrentProcess();
             return CreateProcessTokenSnapshot(
                 Environment.ProcessId,
-                "DeskBox",
+                "FeatherDesk",
                 principal.IsInRole(WindowsBuiltInRole.Administrator),
                 currentProcess);
         }
         catch (Exception ex)
         {
-            return ProcessTokenSnapshot.Unknown(Environment.ProcessId, "DeskBox", ex.Message);
+            return ProcessTokenSnapshot.Unknown(Environment.ProcessId, "FeatherDesk", ex.Message);
         }
     }
 

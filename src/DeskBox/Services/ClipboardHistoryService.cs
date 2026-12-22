@@ -340,7 +340,7 @@ public sealed partial class ClipboardHistoryService : IDisposable
             : DateTime.Now;
         string exportPath = Path.Combine(
             _store.ExportDirectory,
-            FormattableString.Invariant($"DeskBox_Clip_{timestamp:yyyyMMdd_HHmmss}_{item.Id[..Math.Min(6, item.Id.Length)]}.png"));
+            FormattableString.Invariant($"FeatherDesk_Clip_{timestamp:yyyyMMdd_HHmmss}_{item.Id[..Math.Min(6, item.Id.Length)]}.png"));
 
         if (!File.Exists(exportPath))
         {

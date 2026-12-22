@@ -70,7 +70,7 @@ internal sealed class DisplayIdentifyOverlayWindow
         };
         _window = new Window
         {
-            Title = "DeskBox Display Identify",
+            Title = "FeatherDesk Display Identify",
             Content = root
         };
 

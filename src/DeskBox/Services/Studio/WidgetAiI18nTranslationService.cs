@@ -321,7 +321,7 @@ internal sealed class WidgetAiI18nTranslationService
     {
         const int MaxLocaleKeysPerBatch = 25;
         const string systemPrompt =
-            "You are a native desktop UI localization specialist for DeskBox widgets. " +
+            "You are a native desktop UI localization specialist for FeatherDesk widgets. " +
             "Translate the provided source UI dictionary into the requested target language. " +
             "Return ONLY a single flat valid JSON object mapping each exact input key to its translated string. " +
             "Never wrap in commentary, never rename or omit keys, and preserve all positional placeholders such as {0}, {1} verbatim.";

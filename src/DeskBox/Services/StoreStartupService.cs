@@ -4,7 +4,7 @@ namespace DeskBox.Services;
 
 public sealed class StoreStartupService : IStartupService
 {
-    private const string StartupTaskId = "DeskBoxStartupTask";
+    private const string StartupTaskId = "FeatherDeskStartupTask";
 
     public StartupRegistrationState GetState()
     {
@@ -189,11 +189,11 @@ public sealed class StoreStartupService : IStartupService
             StartupTaskState.Disabled =>
                 new StartupOperationResult(
                     StartupRegistrationState.NotRegistered,
-                    "Windows did not enable the DeskBox startup task."),
+                    "Windows did not enable the FeatherDesk startup task."),
             StartupTaskState.DisabledByPolicy =>
                 new StartupOperationResult(
                     StartupRegistrationState.BlockedOrFailed,
-                    "Windows policy has disabled the DeskBox startup task."),
+                    "Windows policy has disabled the FeatherDesk startup task."),
             _ => new StartupOperationResult(
                 StartupRegistrationState.BlockedOrFailed,
                 $"Unexpected StartupTask state: {requestedState}")
@@ -204,7 +204,7 @@ public sealed class StoreStartupService : IStartupService
         if (state == StartupTaskState.DisabledByUser)
         {
             const string message =
-                "Windows Startup apps has disabled the DeskBox startup task.";
+                "Windows Startup apps has disabled the FeatherDesk startup task.";
             global::DeskBox.App.Log($"[StoreStartupService] {message}");
             return new StartupOperationResult(StartupRegistrationState.DisabledByUser);
         }

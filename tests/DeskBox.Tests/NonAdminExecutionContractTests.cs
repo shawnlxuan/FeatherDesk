@@ -93,7 +93,7 @@ public sealed class NonAdminExecutionContractTests
             @"C:\Program Files\DeskBox\DeskBox.UIAccess.exe",
             fakeRoots));
         Assert.True(UIAccessPlatformInterop.IsProtectedSystemDirectoryPath(
-            @"c:\program files (x86)\DeskBox\DeskBox.exe",
+            @"c:\program files (x86)\DeskBox\FeatherDesk.exe",
             fakeRoots));
         Assert.True(UIAccessPlatformInterop.IsProtectedSystemDirectoryPath(
             @"C:\Windows\System32\DeskBox\DeskBox.UIAccess.exe",

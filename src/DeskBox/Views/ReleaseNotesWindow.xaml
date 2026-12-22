@@ -29,7 +29,7 @@
                 <Image
                     Width="18"
                     Height="18"
-                    Source="ms-appx:///Assets/deskbox.svg" />
+                    Source="ms-appx:///Assets/featherdesk.png" />
                 <TextBlock
                     x:Name="WindowTitleText"
                     FontSize="13"

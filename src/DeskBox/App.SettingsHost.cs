@@ -8,8 +8,8 @@ using DeskBox.Models;
 using DeskBox.Services;
 
 /// <summary>
-/// The real settings host (batch 3c-3b): a second DeskBox.exe instance
-/// launched as <c>DeskBox.exe --settings &lt;mainPid&gt;</c> shows the actual
+/// The real settings host (batch 3c-3b): a second FeatherDesk.exe instance
+/// launched as <c>FeatherDesk.exe --settings &lt;mainPid&gt;</c> shows the actual
 /// settings window in its own process, so closing the window exits the
 /// process and releases everything the old hide-and-reuse window kept
 /// resident. Everything host-side runs over the settings IPC pipe: settings
@@ -864,7 +864,7 @@ public partial class App
         })
         {
             IsBackground = true,
-            Name = "DeskBox.SettingsHostExitBackstop",
+            Name = "FeatherDesk.SettingsHostExitBackstop",
         };
         hardKill.Start();
 
@@ -997,7 +997,7 @@ public partial class App
         if (!string.IsNullOrWhiteSpace(queriedMainExecutablePath))
         {
             string exeName = System.IO.Path.GetFileName(queriedMainExecutablePath.Trim());
-            if (!exeName.StartsWith("DeskBox", StringComparison.OrdinalIgnoreCase) &&
+            if (!exeName.StartsWith("FeatherDesk", StringComparison.OrdinalIgnoreCase) &&
                 !exeName.Equals("dotnet.exe", StringComparison.OrdinalIgnoreCase))
             {
                 rejectionReason = $"recycled-pid-image({exeName})";

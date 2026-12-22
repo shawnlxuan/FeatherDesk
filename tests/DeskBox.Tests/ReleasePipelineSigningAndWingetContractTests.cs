@@ -43,7 +43,7 @@ public sealed class ReleasePipelineSigningAndWingetContractTests : IDisposable
 
         string[] coreFiles =
         [
-            "DeskBox.exe",
+            "FeatherDesk.exe",
             "DeskBox.Updater.exe",
             "DeskBox.ThumbnailProxy.exe",
             "deskbox_native.dll",
@@ -127,7 +127,7 @@ public sealed class ReleasePipelineSigningAndWingetContractTests : IDisposable
                      "UpgradeBehavior: install",
                      "- deskbox",
                      "- dbxwidget",
-                     "Publisher: Tianyu Zhu",
+                     "Publisher: shawnlxuan",
                      "License: GPL-3.0-or-Commercial"
                  })
         {
@@ -136,7 +136,7 @@ public sealed class ReleasePipelineSigningAndWingetContractTests : IDisposable
 
         foreach (string token in new[]
                  {
-                     "CN=Tianyu Zhu",
+                     "CN=shawnlxuan",
                      "Certum Code Signing",
                      "TimeStamperCertificate",
                      "AppxBundleManifest.xml"
@@ -151,8 +151,8 @@ public sealed class ReleasePipelineSigningAndWingetContractTests : IDisposable
         Assert.Contains($"winget validate --manifest {catalogPath}", codeSigningDoc, StringComparison.Ordinal);
         Assert.Contains($"wingetcreate submit {catalogPath}", codeSigningDoc, StringComparison.Ordinal);
 
-        string x64Unsigned = Path.Combine(_testRoot, "DeskBox_Setup_1.6.3_x64.exe");
-        string arm64Unsigned = Path.Combine(_testRoot, "DeskBox_Setup_1.6.3_arm64.exe");
+        string x64Unsigned = Path.Combine(_testRoot, "FeatherDesk_Setup_1.6.3_x64.exe");
+        string arm64Unsigned = Path.Combine(_testRoot, "FeatherDesk_Setup_1.6.3_arm64.exe");
         Directory.CreateDirectory(_testRoot);
         File.WriteAllBytes(x64Unsigned, [0x4D, 0x5A, 0x00, 0x00]);
         File.WriteAllBytes(arm64Unsigned, [0x4D, 0x5A, 0x00, 0x00]);

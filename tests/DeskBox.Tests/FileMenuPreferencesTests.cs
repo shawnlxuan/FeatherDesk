@@ -99,8 +99,8 @@ public sealed class FileMenuPreferencesTests
         var parsed = ShellContextMenuProxy.ParseExtensions([
             "1\t0\t0\tA\tpreviousversions\t",
             "2\t0\t0\tB\t\t0102",
-            "3\t0\t0\tC\t{8a7e4c10-5b92-4d3e-9a11-2f6c8b40e101}\t0102",
-            "4\t0\t0\tD\t{8A7E4C20-5B92-4D3E-9A11-2F6C8B40E201}\t0102",
+            "3\t0\t0\tC\t{3465c710-5b92-4d3e-9a11-2f6c8b40e101}\t0102",
+            "4\t0\t0\tD\t{3465C720-5B92-4D3E-9A11-2F6C8B40E201}\t0102",
             "5\t0\t0\tE\twindows.share\t",
             "6\t0\t0\tF\tlegacy\t0102",
             "7\t0\t0\tG\t{318aceb2-a8b4-4790-aa38-1cc85b96facc}\t",

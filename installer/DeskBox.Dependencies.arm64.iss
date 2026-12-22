@@ -4,7 +4,7 @@ function PrepareDeskBoxDependencies(var NeedsRestart: Boolean): String;
 begin
   Result := '';
   NeedsRestart := False;
-  Log('DeskBox bundled-runtime installer: external runtime dependency setup skipped.');
+  Log('FeatherDesk bundled-runtime installer: external runtime dependency setup skipped.');
 end;
 #else
 const
@@ -94,11 +94,11 @@ begin
       ResultCode,
       @DetectDotNet10RuntimeFromOutput) then
     begin
-      Log('DeskBox dependency check could not run: ' + DotNetPath);
+      Log('FeatherDesk dependency check could not run: ' + DotNetPath);
       Exit;
     end;
   except
-    Log('DeskBox dependency check failed: ' + GetExceptionMessage);
+    Log('FeatherDesk dependency check failed: ' + GetExceptionMessage);
     Exit;
   end;
 
@@ -139,8 +139,8 @@ begin
 #endif
   ShouldInstallWindowsAppRuntime := not IsWindowsAppRuntime27Installed;
 
-  Log('DeskBox dependency check: dotnet10Missing=' + IntToStr(Integer(ShouldInstallDotNetRuntime)));
-  Log('DeskBox dependency check: windowsAppRuntimeMissing=' + IntToStr(Integer(ShouldInstallWindowsAppRuntime)));
+  Log('FeatherDesk dependency check: dotnet10Missing=' + IntToStr(Integer(ShouldInstallDotNetRuntime)));
+  Log('FeatherDesk dependency check: windowsAppRuntimeMissing=' + IntToStr(Integer(ShouldInstallWindowsAppRuntime)));
 end;
 
 procedure WaitForDeskBoxDependencies;

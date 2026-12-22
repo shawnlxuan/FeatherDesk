@@ -9,7 +9,7 @@ namespace DeskBox.Services;
 /// </summary>
 public static class JumpListService
 {
-    internal const string AppUserModelId = "DeskBox.DeskBox";
+    internal const string AppUserModelId = "FeatherDesk.FeatherDesk";
 
     internal const string ArgNewWidget = "--new-widget";
     internal const string ArgNewFolderMapping = "--new-folder-mapping";
@@ -349,11 +349,11 @@ public static class JumpListService
         string userPrograms = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
         string userShortcut = string.IsNullOrWhiteSpace(userPrograms)
             ? string.Empty
-            : Path.Combine(userPrograms, "DeskBox.lnk");
+            : Path.Combine(userPrograms, "FeatherDesk.lnk");
         string commonPrograms = Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms);
         string commonShortcut = string.IsNullOrWhiteSpace(commonPrograms)
             ? string.Empty
-            : Path.Combine(commonPrograms, "DeskBox.lnk");
+            : Path.Combine(commonPrograms, "FeatherDesk.lnk");
 
         bool userStamped = !string.IsNullOrWhiteSpace(userShortcut) &&
             TryStampShortcutToastActivatorClsid(userShortcut, AppUserModelId, activatorClsid, currentExePath);
@@ -411,13 +411,13 @@ public static class JumpListService
         string userPrograms = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
         if (!string.IsNullOrWhiteSpace(userPrograms))
         {
-            yield return Path.Combine(userPrograms, "DeskBox.lnk");
+            yield return Path.Combine(userPrograms, "FeatherDesk.lnk");
         }
 
         string commonPrograms = Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms);
         if (!string.IsNullOrWhiteSpace(commonPrograms))
         {
-            yield return Path.Combine(commonPrograms, "DeskBox.lnk");
+            yield return Path.Combine(commonPrograms, "FeatherDesk.lnk");
         }
     }
 

@@ -1,7 +1,7 @@
-//! Stable native ABI boundary for DeskBox.
+//! Stable native ABI boundary for FeatherDesk.
 //!
 //! The module implements the versioned shortcut, music-volume, Explorer-hosted
-//! launch, and Quick Access boundaries used by DeskBox Native AOT builds.
+//! launch, and Quick Access boundaries used by FeatherDesk Native AOT builds.
 //! Callers must check the capability mask before invoking an operation export.
 
 use std::mem::size_of;
@@ -63,7 +63,7 @@ pub const DESKBOX_NATIVE_HRESULT_INSUFFICIENT_BUFFER: i32 = 0x8007_007A_u32 as i
 pub const DESKBOX_NATIVE_HRESULT_NOT_ATTEMPTED: i32 = 0x8000_000A_u32 as i32;
 
 /// This DLL is loaded in-process; an unguarded panic would terminate the host
-/// DeskBox.exe. Degrade to INTERNAL_ERROR and leave the (possibly mid-write)
+/// FeatherDesk.exe. Degrade to INTERNAL_ERROR and leave the (possibly mid-write)
 /// result envelope untouched — the C# caller treats non-OK status as failure.
 fn ffi_status_guard(body: impl FnOnce() -> u32) -> u32 {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(body)) {
@@ -1528,7 +1528,7 @@ unsafe fn deskbox_explorer_shell_launch_v1_inner(
 
 /// Queries, pins, or unpins a File Explorer Quick Access folder.
 ///
-/// The call is synchronous and uses the caller's thread. DeskBox routes public
+/// The call is synchronous and uses the caller's thread. FeatherDesk routes public
 /// asynchronous operations through a dedicated STA thread before entering this
 /// boundary.
 ///
@@ -1769,7 +1769,7 @@ mod tests {
                 target_path,
                 working_directory,
                 icon_path,
-                description: "DeskBox 描述 Δ".to_string(),
+                description: "FeatherDesk 描述 Δ".to_string(),
                 arguments: arguments.to_string(),
                 icon_index: -7,
                 include_optional_fields,
@@ -2480,7 +2480,7 @@ mod tests {
 
     #[test]
     fn explorer_shell_launch_rejects_incompatible_result_without_touching_it() {
-        let path: Vec<u16> = "https://deskbox.fun".encode_utf16().collect();
+        let path: Vec<u16> = "https://github.com/shawnlxuan/FeatherDesk".encode_utf16().collect();
         let verb: Vec<u16> = "open".encode_utf16().collect();
         let request = valid_explorer_shell_launch_request(&path, &[], &verb);
         let mut result = empty_explorer_shell_launch_result();
@@ -2499,7 +2499,7 @@ mod tests {
 
     #[test]
     fn quick_access_rejects_invalid_operation_before_com_is_attempted() {
-        let folder: Vec<u16> = r"C:\DeskBox".encode_utf16().collect();
+        let folder: Vec<u16> = r"C:\FeatherDesk".encode_utf16().collect();
         let request = valid_quick_access_request(u32::MAX, &folder, &[], &[]);
         let mut result = empty_quick_access_result();
 
@@ -2515,7 +2515,7 @@ mod tests {
 
     #[test]
     fn quick_access_query_rejects_parent_item_inputs_before_com_is_attempted() {
-        let folder: Vec<u16> = r"C:\DeskBox".encode_utf16().collect();
+        let folder: Vec<u16> = r"C:\FeatherDesk".encode_utf16().collect();
         let parent: Vec<u16> = r"C:\".encode_utf16().collect();
         let request = valid_quick_access_request(
             DESKBOX_QUICK_ACCESS_OPERATION_QUERY_PIN_STATE,
@@ -2552,7 +2552,7 @@ mod tests {
 
     #[test]
     fn quick_access_rejects_incompatible_result_without_touching_it() {
-        let folder: Vec<u16> = r"C:\DeskBox".encode_utf16().collect();
+        let folder: Vec<u16> = r"C:\FeatherDesk".encode_utf16().collect();
         let request = valid_quick_access_request(
             DESKBOX_QUICK_ACCESS_OPERATION_QUERY_PIN_STATE,
             &folder,
@@ -2575,7 +2575,7 @@ mod tests {
 
     #[test]
     fn recycle_bin_rejects_invalid_operation_before_com_is_attempted() {
-        let parent: Vec<u16> = r"C:\DeskBox".encode_utf16().collect();
+        let parent: Vec<u16> = r"C:\FeatherDesk".encode_utf16().collect();
         let name: Vec<u16> = "owned-item".encode_utf16().collect();
         let request = valid_recycle_bin_request(u32::MAX, &parent, &name);
         let mut result = empty_recycle_bin_result();
@@ -2592,7 +2592,7 @@ mod tests {
 
     #[test]
     fn recycle_bin_rejects_empty_or_embedded_nul_identity_before_com() {
-        let parent: Vec<u16> = r"C:\DeskBox".encode_utf16().collect();
+        let parent: Vec<u16> = r"C:\FeatherDesk".encode_utf16().collect();
         let embedded_nul = [b'o' as u16, 0, b'x' as u16];
         let empty_request =
             valid_recycle_bin_request(DESKBOX_RECYCLE_BIN_OPERATION_QUERY, &parent, &[]);
@@ -2610,7 +2610,7 @@ mod tests {
 
     #[test]
     fn recycle_bin_rejects_incompatible_result_without_touching_it() {
-        let parent: Vec<u16> = r"C:\DeskBox".encode_utf16().collect();
+        let parent: Vec<u16> = r"C:\FeatherDesk".encode_utf16().collect();
         let name: Vec<u16> = "owned-item".encode_utf16().collect();
         let request =
             valid_recycle_bin_request(DESKBOX_RECYCLE_BIN_OPERATION_QUERY, &parent, &name);

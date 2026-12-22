@@ -25,15 +25,8 @@ internal static class UpdateDownloadRoutes
         List<Uri> routes = [origin];
         if (!china || origin.Scheme != "https" || origin.Host != "github.com" || !origin.IsDefaultPort ||
             origin.UserInfo.Length != 0 || origin.Query.Length != 0 || origin.Fragment.Length != 0 ||
-            !origin.AbsolutePath.StartsWith("/Tianyu199509/DeskBox/releases/download/", StringComparison.OrdinalIgnoreCase))
+            !origin.AbsolutePath.StartsWith("/shawnlxuan/FeatherDesk/releases/download/", StringComparison.OrdinalIgnoreCase))
             return routes;
-
-        string? officialUrl = architecture == "arm64" ? manifest.Arm64ChinaDownloadUrl : manifest.ChinaDownloadUrl;
-        if (Uri.TryCreate(officialUrl, UriKind.Absolute, out var official) && official.Scheme == "https" &&
-            official.UserInfo.Length == 0 && official.IsDefaultPort &&
-            (official.Host == "deskbox.fun" || official.Host.EndsWith(".deskbox.fun", StringComparison.OrdinalIgnoreCase)) &&
-            official.Segments.Last() == origin.Segments.Last())
-            routes.Add(official);
 
         foreach (string host in (IEnumerable<string>?)manifest.ChinaMirrorHosts ?? PublicHosts)
         {

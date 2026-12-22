@@ -29,7 +29,7 @@ else {
 }
 $evidenceRoot = Join-Path $repoRoot ".artifacts\aot-hotkey-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-hotkey-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.HotkeySmoke.v1"
 
@@ -99,7 +99,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -312,7 +312,7 @@ function Invoke-HotkeyPhase {
         throw "Hotkey phase '$Phase' did not complete the registration lifecycle matrix."
     }
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     $failureLines = @(
         Get-Content -LiteralPath $runtimeLogPath |
             Where-Object {
@@ -444,7 +444,7 @@ $settings | ConvertTo-Json -Depth 16 |
 
 $productionBefore = Get-DirectoryStateFingerprint -Path $productionDataRoot
 $previewExecutablePath = [System.IO.Path]::GetFullPath(
-    (Join-Path ([string]$auditSummary.publishDirectory) "DeskBox.exe"))
+    (Join-Path ([string]$auditSummary.publishDirectory) "FeatherDesk.exe"))
 $runSucceeded = $false
 $previewRootCleaned = $false
 $primary = $null
@@ -510,8 +510,8 @@ try {
         -LiteralPath $settingsPath `
         -Destination (Join-Path $archiveRoot "settings.json")
     Copy-Item `
-        -LiteralPath (Join-Path $DataRoot "DeskBox.log") `
-        -Destination (Join-Path $archiveRoot "DeskBox.log")
+        -LiteralPath (Join-Path $DataRoot "FeatherDesk.log") `
+        -Destination (Join-Path $archiveRoot "FeatherDesk.log")
 
     Assert-OwnedRootAndRemove -Root $DataRoot
     $previewRootCleaned = -not (Test-Path -LiteralPath $DataRoot)

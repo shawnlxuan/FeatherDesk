@@ -482,9 +482,9 @@ public sealed class LocalizationService
     {
         ReadOnlySpan<string> candidateKeys =
         [
-            @"HKEY_CURRENT_USER\Software\DeskBox",
-            @"HKEY_CURRENT_USER\Software\DeskBox\DirectInstall",
-            @"HKEY_LOCAL_MACHINE\Software\DeskBox\DirectInstall"
+            @"HKEY_CURRENT_USER\Software\FeatherDesk",
+            @"HKEY_CURRENT_USER\Software\FeatherDesk\DirectInstall",
+            @"HKEY_LOCAL_MACHINE\Software\FeatherDesk\DirectInstall"
         ];
 
         foreach (string keyPath in candidateKeys)
@@ -946,7 +946,7 @@ public sealed class LocalizationService
                 return new FileStream(candidate, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             }
 
-            string repoCandidate = Path.Combine(directory, "src", "DeskBox", "Strings", fileName);
+            string repoCandidate = Path.Combine(directory, "src", "FeatherDesk", "Strings", fileName);
             if (File.Exists(repoCandidate))
             {
                 return new FileStream(repoCandidate, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);

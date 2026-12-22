@@ -29,7 +29,7 @@ internal static unsafe partial class DesktopListViewAccessibilityInterop
         maxConcurrency: 1,
         maxQueued: 4,
         queueTimeout: TimeSpan.FromMilliseconds(120),
-        threadName: "DeskBox.DesktopHitTestSta");
+        threadName: "FeatherDesk.DesktopHitTestSta");
 
     [StructLayout(LayoutKind.Sequential)]
     private struct NativeVariant

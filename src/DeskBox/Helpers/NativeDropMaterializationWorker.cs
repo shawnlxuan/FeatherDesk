@@ -126,7 +126,7 @@ internal static class NativeDropMaterializationWorker
     {
         var thread = new Thread(RunWorkerLoop)
         {
-            Name = "DeskBox.NativeDropMaterialization",
+            Name = "FeatherDesk.NativeDropMaterialization",
             IsBackground = true,
         };
         thread.Start();

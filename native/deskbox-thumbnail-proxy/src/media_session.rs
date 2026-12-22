@@ -2,7 +2,7 @@
 //!
 //! Runs in a dedicated `deskbox-thumbnail-proxy.exe --media-session-server`
 //! child process so `Windows.Media.MediaControl.dll` is never loaded into the
-//! main DeskBox UI process. All WinRT calls execute sequentially on a single
+//! main FeatherDesk UI process. All WinRT calls execute sequentially on a single
 //! owner thread; WinRT event callbacks only post lightweight signals onto an
 //! `mpsc` channel, eliminating cross-thread reentrancy and detach races.
 

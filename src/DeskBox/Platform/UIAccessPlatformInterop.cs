@@ -18,7 +18,7 @@ internal readonly record struct UIAccessAuthenticodeStatus(
 
 internal static partial class UIAccessPlatformInterop
 {
-    internal const string ExpectedSignerCommonName = "Tianyu Zhu";
+    internal const string ExpectedSignerCommonName = "shawnlxuan";
     internal const string ExpectedSignerCountry = "CN";
     internal const string CodeSigningEkuOid = "1.3.6.1.5.5.7.3.3";
 
@@ -189,7 +189,7 @@ internal static partial class UIAccessPlatformInterop
             return false;
         }
 
-        if (!string.Equals(Path.GetFileName(hostExePath), "DeskBox.exe", StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(Path.GetFileName(hostExePath), "FeatherDesk.exe", StringComparison.OrdinalIgnoreCase))
         {
             failureReason = "unexpected-host-executable-name";
             return false;
@@ -529,7 +529,7 @@ internal static partial class UIAccessPlatformInterop
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == ErrorElevationRequired)
             {
-                // Expected when DeskBox.exe runs with uiAccess="false" and DeskBox.UIAccess.exe
+                // Expected when FeatherDesk.exe runs with uiAccess="false" and DeskBox.UIAccess.exe
                 // carries asInvoker + uiAccess="true": Windows requires ShellExecuteExW so the
                 // AppInfo service silently brokers TokenUIAccess=1 without a UAC prompt.
             }
@@ -541,7 +541,7 @@ internal static partial class UIAccessPlatformInterop
             // 2. AppInfo silent UIAccess broker via ShellExecuteExW + kernel-PID-gated one-shot token pipe.
             Span<byte> nonce = stackalloc byte[12];
             RandomNumberGenerator.Fill(nonce);
-            string tokPipeLeaf = $"DeskBox_UIAccess_Tok_{instanceScope}_S{sessionId}_{Convert.ToHexStringLower(nonce)}";
+            string tokPipeLeaf = $"FeatherDesk_UIAccess_Tok_{instanceScope}_S{sessionId}_{Convert.ToHexStringLower(nonce)}";
 
             await using NamedPipeServerStream? tokPipe = TryCreateExclusiveUIAccessPipe(
                 tokPipeLeaf,

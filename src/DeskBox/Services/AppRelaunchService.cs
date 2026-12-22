@@ -20,10 +20,10 @@ public static class AppRelaunchService
             return AppRelaunchScheduleResult.StartedSuccessfully;
         }
 
-        string appPath = AppExecutablePath.ResolveMainExecutablePath() ?? Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+        string appPath = AppExecutablePath.ResolveMainExecutablePath() ?? Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         if (!File.Exists(appPath))
         {
-            return AppRelaunchScheduleResult.Failed("DeskBox.exe was not found.");
+            return AppRelaunchScheduleResult.Failed("FeatherDesk.exe was not found.");
         }
 
         try

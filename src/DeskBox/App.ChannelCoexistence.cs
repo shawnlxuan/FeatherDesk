@@ -238,7 +238,7 @@ public partial class App
             {
                 string culture = global::DeskBox.Services.LocalizationService.ResolvePersistedOrAmbientCultureName();
                 SingleInstanceAndActivationInterop.ShowPreUiConfirmation(
-                    "DeskBox",
+                    "FeatherDesk",
                     global::DeskBox.Services.LocalizationService.TranslateForCulture(culture, "Store.Upgrade.Paused"),
                     yesNo: false,
                     isRtl: CustomWidgetLocaleCatalog.IsRightToLeftCulture(culture));

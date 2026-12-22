@@ -225,7 +225,7 @@ internal sealed unsafe partial class ShortcutNativeModule
         {
             return Failure(
                 ShortcutNativeLoadFailure.UnsupportedArchitecture,
-                $"DeskBox native module ABI supports x64 and ARM64; process architecture is {RuntimeInformation.ProcessArchitecture}.");
+                $"FeatherDesk native module ABI supports x64 and ARM64; process architecture is {RuntimeInformation.ProcessArchitecture}.");
         }
 
         string fullPath;
@@ -276,7 +276,7 @@ internal sealed unsafe partial class ShortcutNativeModule
             {
                 return Failure(
                     ShortcutNativeLoadFailure.AbiMismatch,
-                    $"DeskBox native module ABI mismatch: expected {AbiVersion}, found {actualAbi}.");
+                    $"FeatherDesk native module ABI mismatch: expected {AbiVersion}, found {actualAbi}.");
             }
 
             var capabilitiesProbe = (delegate* unmanaged[Cdecl]<ulong>)(void*)capabilities;
@@ -712,7 +712,7 @@ internal sealed unsafe partial class ShortcutNativeModule
             return true;
         }
 
-        detail = $"The DeskBox native export '{name}' is missing.";
+        detail = $"The FeatherDesk native export '{name}' is missing.";
         return false;
     }
 

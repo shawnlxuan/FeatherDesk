@@ -232,7 +232,7 @@ internal static unsafe partial class DesktopIconPositionInterop
 
         var targetSet = new HashSet<string>(normalizedPaths, StringComparer.OrdinalIgnoreCase);
         return RunBoundedSta(
-            "DeskBox.DesktopIconCapture",
+            "FeatherDesk.DesktopIconCapture",
             timeoutMs,
             () => CaptureOnStaThread(targetSet),
             fallback: new Dictionary<string, DesktopIconPoint>(StringComparer.OrdinalIgnoreCase));
@@ -251,7 +251,7 @@ internal static unsafe partial class DesktopIconPositionInterop
             desiredPositionsByPath,
             StringComparer.OrdinalIgnoreCase);
         return RunBoundedSta(
-            "DeskBox.DesktopIconRestore",
+            "FeatherDesk.DesktopIconRestore",
             timeoutMs,
             () => RestoreOnStaThread(snapshot, timeoutMs),
             fallback: new HashSet<string>(StringComparer.OrdinalIgnoreCase));
@@ -874,7 +874,7 @@ internal static unsafe partial class DesktopIconPositionInterop
                             previouslyPurged,
                             StringComparer.OrdinalIgnoreCase);
                         return RunBoundedSta(
-                            "DeskBox.DesktopGhostPurge",
+                            "FeatherDesk.DesktopGhostPurge",
                             timeoutMs: 1400,
                             () => PurgeGhostDesktopItemsOnStaThread(
                                 stillMissing,

@@ -11,7 +11,7 @@ param(
     [Parameter(ParameterSetName='Catalog')][string]$OutputFile,
     [Parameter(Mandatory,ParameterSetName='BuiltIn')][string[]]$BuiltIn,
     [string]$AssertionsFile,
-    [string]$Executable = (Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/DeskBox.exe')
+    [string]$Executable = (Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/FeatherDesk.exe')
 )
 $ErrorActionPreference='Stop'
 $binary = (Resolve-Path -LiteralPath $Executable).Path

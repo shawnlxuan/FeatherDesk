@@ -5,7 +5,7 @@
   No model calls, production credentials, real feed requests, or desktop commits.
 #>
 [CmdletBinding()]
-param([string]$Executable=(Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/DeskBox.exe'))
+param([string]$Executable=(Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/FeatherDesk.exe'))
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $output=Join-Path $projectRoot ('.artifacts/widget-runtime-'+[guid]::NewGuid().ToString('N'))

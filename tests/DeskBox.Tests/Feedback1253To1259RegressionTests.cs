@@ -327,11 +327,11 @@ public sealed class Feedback1253To1259RegressionTests : IDisposable
     [Fact]
     public void SettingsHostLaunch_DetectsBareSettingsWithoutPid()
     {
-        Assert.True(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["DeskBox.exe", "--settings"]));
-        Assert.True(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["DeskBox.exe", "--settings", "--open-settings"]));
-        Assert.False(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["DeskBox.exe", "--settings", "4242"]));
-        Assert.False(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["DeskBox.exe", "--open-settings"]));
-        Assert.False(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["DeskBox.exe"]));
+        Assert.True(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["FeatherDesk.exe", "--settings"]));
+        Assert.True(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["FeatherDesk.exe", "--settings", "--open-settings"]));
+        Assert.False(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["FeatherDesk.exe", "--settings", "4242"]));
+        Assert.False(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["FeatherDesk.exe", "--open-settings"]));
+        Assert.False(App.SettingsHostLaunch.IsBareSettingsArgumentWithoutPid(["FeatherDesk.exe"]));
     }
 
     [Fact]

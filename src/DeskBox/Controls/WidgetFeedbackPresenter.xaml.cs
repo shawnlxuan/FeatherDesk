@@ -109,7 +109,7 @@ public sealed partial class WidgetFeedbackPresenter : UserControl
         AutomationNotificationProcessing processing = severity is WidgetFeedbackSeverity.Warning or WidgetFeedbackSeverity.Error
             ? AutomationNotificationProcessing.ImportantMostRecent
             : AutomationNotificationProcessing.MostRecent;
-        peer.RaiseNotificationEvent(kind, processing, message, "DeskBox.Feedback");
+        peer.RaiseNotificationEvent(kind, processing, message, "FeatherDesk.Feedback");
     }
 
     public void Clear(string? deduplicationKey = null)

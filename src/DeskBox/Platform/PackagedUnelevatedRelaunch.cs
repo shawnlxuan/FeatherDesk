@@ -151,7 +151,7 @@ internal static unsafe partial class PackagedUnelevatedRelaunch
         })
         {
             IsBackground = true,
-            Name = "DeskBox-PackagedUnelevatedRelaunch"
+            Name = "FeatherDesk-PackagedUnelevatedRelaunch"
         };
         worker.SetApartmentState(ApartmentState.STA);
         worker.Start();

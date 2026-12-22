@@ -203,7 +203,7 @@ public sealed class ClipboardHotkeyService : IDisposable, IHookHealthProbeTarget
         if (TryGetDeskBoxHotkeyConflict(_settingsService.Settings, activation, _localizationService, out string? conflictMsg))
         {
             LastError = conflictMsg;
-            App.Log($"[ClipboardHotkey] Activation {CurrentGestureText} conflicts with another DeskBox hotkey");
+            App.Log($"[ClipboardHotkey] Activation {CurrentGestureText} conflicts with another FeatherDesk hotkey");
             if (!quiet && wasRegistered)
             {
                 RegistrationChanged?.Invoke();

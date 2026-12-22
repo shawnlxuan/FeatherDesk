@@ -14,9 +14,9 @@ namespace DeskBox.Tests;
 /// </summary>
 public sealed class AppUpdateManifestMalformedFeedTests : IDisposable
 {
-    private const string ManifestUrl = "https://deskbox.fun/update/pr-2-malformed-feed.json";
+    private const string ManifestUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/pr-2-malformed-feed.json";
     private const string ReleaseNotesUrl =
-        "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.7.0";
+        "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.7.0";
 
     private readonly string _tempRoot = Path.Combine(Path.GetTempPath(), "DeskBox.Tests", Guid.NewGuid().ToString("N"));
 
@@ -61,7 +61,7 @@ public sealed class AppUpdateManifestMalformedFeedTests : IDisposable
             {
               "schemaVersion": 1,
               "version": "1.7.0",
-              "downloadUrl": "https://deskbox.fun/DeskBox_Setup_1.7.0_{{arch}}.exe",
+              "downloadUrl": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.7.0/FeatherDesk_Setup_1.7.0_{{arch}}.exe",
               "sha256": "{{sha256}}",
               "blockedVersions": {{blockedJson}},
               "summary": {{summaryJson}},
@@ -131,8 +131,8 @@ public sealed class AppUpdateManifestMalformedFeedTests : IDisposable
     }
 
     [Theory]
-    [InlineData("""{"tag_name":"v1.2.4","html_url":"https://github.com/Tianyu199509/DeskBox/releases/tag/v1.2.4","assets":null}""")]
-    [InlineData("""{"tag_name":"v1.2.4","html_url":"https://github.com/Tianyu199509/DeskBox/releases/tag/v1.2.4","assets":[{"name":null,"browser_download_url":"https://github.com/Tianyu199509/DeskBox/releases/download/v1.2.4/DeskBox_Setup_1.2.4_x64.exe","size":10}]}""")]
+    [InlineData("""{"tag_name":"v1.2.4","html_url":"https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.2.4","assets":null}""")]
+    [InlineData("""{"tag_name":"v1.2.4","html_url":"https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.2.4","assets":[{"name":null,"browser_download_url":"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_x64.exe","size":10}]}""")]
     public async Task CheckForUpdatesAsync_WhenGitHubReleaseLacksUsableAssets_ReportsFailureInsteadOfThrowing(string releaseJson)
     {
         // The GitHub fallback runs when the manifest is unreachable. A
@@ -165,7 +165,7 @@ public sealed class AppUpdateManifestMalformedFeedTests : IDisposable
     {
         Assert.False(AppUpdateService.IsInstallerAssetName(null!, "x64"));
         Assert.False(AppUpdateService.IsInstallerAssetName(string.Empty, "x64"));
-        Assert.True(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.2.4_x64.exe", "x64"));
+        Assert.True(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.2.4_x64.exe", "x64"));
     }
 
     public void Dispose()

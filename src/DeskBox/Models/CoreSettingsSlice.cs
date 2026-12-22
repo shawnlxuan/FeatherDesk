@@ -53,7 +53,7 @@ public sealed class CoreSettingsSlice
     public bool SilentStartup { get; set; }
 
     /// <summary>Whether DeskBox should check for updates in the background.</summary>
-    public bool AutoCheckForUpdates { get; set; } = true;
+    public bool AutoCheckForUpdates { get; set; }
 
     /// <summary>Last time DeskBox successfully attempted an update check.</summary>
     public DateTimeOffset? LastUpdateCheckAt { get; set; }
@@ -78,7 +78,7 @@ public sealed class CoreSettingsSlice
     /// channel only). Installation itself always waits for the user; metered
     /// connections are skipped by the download trigger.
     /// </summary>
-    public bool AutoDownloadUpdates { get; set; } = true;
+    public bool AutoDownloadUpdates { get; set; }
     public bool AutoSwitchUpdateRoute { get; set; } = true;
 
     /// <summary>Whether the update-available toast notifications are shown.</summary>
@@ -115,7 +115,7 @@ public sealed class CoreSettingsSlice
     /// </summary>
     public bool HasResolvedInitialFileWidgetSetup { get; set; }
 
-    /// <summary>Whether the native Explorer shell context menu ("Send to DeskBox") is enabled.</summary>
+    /// <summary>Whether the native Explorer shell context menu ("Send to FeatherDesk") is enabled.</summary>
 #if DESKBOX_STORE
     // Store registers the COM extension at install time. Only expose commands after opt-in.
     public bool EnableShellContextMenu { get; set; }

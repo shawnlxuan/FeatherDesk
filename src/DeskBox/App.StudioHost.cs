@@ -10,7 +10,7 @@ using DeskBox.Views;
 namespace DeskBox;
 
 /// <summary>
-/// Out-of-process Custom Widget Studio companion host (<c>DeskBox.exe --studio &lt;mainPid&gt;</c>).
+/// Out-of-process Custom Widget Studio companion host (<c>FeatherDesk.exe --studio &lt;mainPid&gt;</c>).
 /// Mirrors the single-executable Settings host pattern (<see cref="SettingsHostLaunch"/>):
 /// running the Workshop in its own companion process avoids duplicating the NativeAOT image on disk
 /// while guaranteeing that closing the Workshop window terminates the process and immediately
@@ -642,7 +642,7 @@ public partial class App
         })
         {
             IsBackground = true,
-            Name = "DeskBox.StudioHostExitBackstop",
+            Name = "FeatherDesk.StudioHostExitBackstop",
         };
         hardKill.Start();
 

@@ -307,7 +307,7 @@ public sealed partial class StudioWorkspaceEngine
                     if (string.Equals(key, "minSize", StringComparison.OrdinalIgnoreCase))
                     {
                         _manifestRoot.Remove("minSize");
-                        ctx.Notes.Add("Ignored host-managed 'minSize' (DeskBox enforces unified minimum widget size; use 'defaultSize' for initial dimensions).");
+                        ctx.Notes.Add("Ignored host-managed 'minSize' (FeatherDesk enforces unified minimum widget size; use 'defaultSize' for initial dimensions).");
                         continue;
                     }
 
@@ -1222,7 +1222,7 @@ public sealed partial class StudioWorkspaceEngine
             path.StartsWith("minSize.", StringComparison.OrdinalIgnoreCase))
         {
             root.Remove("minSize");
-            ctx.Notes.Add("Ignored host-managed 'minSize' (DeskBox enforces unified minimum widget size; use 'defaultSize' for initial dimensions).");
+            ctx.Notes.Add("Ignored host-managed 'minSize' (FeatherDesk enforces unified minimum widget size; use 'defaultSize' for initial dimensions).");
             return true;
         }
 

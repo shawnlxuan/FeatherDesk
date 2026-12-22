@@ -137,7 +137,7 @@ public sealed partial class DirectStartupService
 
         if (!runApproved)
         {
-            Log("Restored standard Run entry so Windows Startup Apps can re-enable DeskBox");
+            Log("Restored standard Run entry so Windows Startup Apps can re-enable FeatherDesk");
             return new(StartupRegistrationState.DisabledByUser, EffectiveMode: StartupMode.Standard);
         }
 

@@ -321,7 +321,7 @@ mod windows_app {
 
         // Anti-EoP Law 2 + Law 4: Open parent handle immediately and verify
         // both binaries sit in the same protected system directory and carry
-        // valid official Authenticode signatures ("Tianyu Zhu").
+        // valid official Authenticode signatures ("shawnlxuan").
         let parent_raw = unsafe {
             OpenProcess(
                 PROCESS_SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
@@ -510,12 +510,12 @@ mod windows_app {
                 }
                 "--pipe" => {
                     i += 1;
-                    let candidate = normalize_pipe_leaf(raw.get(i)?, "DeskBox_UIAccess_Ipc_")?;
+                    let candidate = normalize_pipe_leaf(raw.get(i)?, "FeatherDesk_UIAccess_Ipc_")?;
                     pipe_name = Some(candidate);
                 }
                 "--token-pipe" => {
                     i += 1;
-                    let candidate = normalize_pipe_leaf(raw.get(i)?, "DeskBox_UIAccess_Tok_")?;
+                    let candidate = normalize_pipe_leaf(raw.get(i)?, "FeatherDesk_UIAccess_Tok_")?;
                     token_pipe_name = Some(candidate);
                 }
                 _ => return None,
@@ -823,7 +823,7 @@ mod windows_app {
     }
 
     // Anti-EoP Law 1: TransferForeground ONLY transfers focus to an HWND owned
-    // by the verified DeskBox.exe parent PID.
+    // by the verified FeatherDesk.exe parent PID.
     fn execute_transfer_foreground(parent_pid: u32, deskbox_hwnd: i64) -> (bool, u32) {
         if deskbox_hwnd == 0 {
             return (false, ERROR_ACCESS_DENIED.0);

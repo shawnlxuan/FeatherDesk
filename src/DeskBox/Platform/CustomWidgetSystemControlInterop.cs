@@ -201,7 +201,7 @@ internal static class CustomWidgetSystemControlInterop
             {
                 if (s_keepAwakePowerRequest == IntPtr.Zero || s_keepAwakePowerRequest == new IntPtr(-1))
                 {
-                    IntPtr reasonPtr = Marshal.StringToHGlobalUni("DeskBox Keep Awake");
+                    IntPtr reasonPtr = Marshal.StringToHGlobalUni("FeatherDesk Keep Awake");
                     try
                     {
                         var context = new ReasonContext

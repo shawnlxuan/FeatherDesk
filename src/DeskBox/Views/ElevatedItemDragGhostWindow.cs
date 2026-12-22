@@ -156,7 +156,7 @@ internal sealed class ElevatedItemDragGhostWindow : IDisposable
 
         _window = new Window
         {
-            Title = "DeskBox Item Drag Preview",
+            Title = "FeatherDesk Item Drag Preview",
             Content = _surfaceBorder
         };
 

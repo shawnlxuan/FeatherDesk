@@ -105,14 +105,14 @@ internal sealed record LegacyRunningChannelProcess(
 /// </summary>
 internal static class ChannelCoexistenceService
 {
-    internal const string StorePackageIdentityName = "D1FC332A.DeskBoxWidgets";
+    internal const string StorePackageIdentityName = "shawnlxuan.FeatherDesk";
     private const string StorePackagesSubkey =
         @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages";
-    private const string DirectInstallSubkey = @"Software\DeskBox\DirectInstall";
+    private const string DirectInstallSubkey = @"Software\FeatherDesk\DirectInstall";
     private const string DirectUninstallSubkey =
-        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{5E052824-3456-427E-9759-3BCAE078A1D3}_is1";
+        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1";
     private const string DirectWowUninstallSubkey =
-        @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{5E052824-3456-427E-9759-3BCAE078A1D3}_is1";
+        @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1";
 
     internal static SafeFileHandle? PublishPrimaryInstanceOwner(
         DeskBoxDataPathService dataPaths,
@@ -270,7 +270,7 @@ internal static class ChannelCoexistenceService
         Process[] processes;
         try
         {
-            processes = Process.GetProcessesByName("DeskBox");
+            processes = Process.GetProcessesByName("FeatherDesk");
         }
         catch
         {
@@ -359,7 +359,7 @@ internal static class ChannelCoexistenceService
     }
 
     internal static string GetDirectDataRoot(string localAppDataPath) =>
-        Path.GetFullPath(Path.Combine(localAppDataPath, "DeskBox"));
+        Path.GetFullPath(Path.Combine(localAppDataPath, "FeatherDesk"));
 
     internal static string GetStoreDurableDataRoot(string userProfilePath) =>
         Path.GetFullPath(Path.Combine(
@@ -369,7 +369,7 @@ internal static class ChannelCoexistenceService
     internal static string GetLegacyStoreDurableDataRoot(string userProfilePath) =>
         Path.GetFullPath(Path.Combine(
             userProfilePath,
-            "DeskBox",
+            "FeatherDesk",
             DeskBoxDataPathService.LegacyStoreDurableSubdirectoryName));
 
     internal static string GetSiblingDataRoot(
@@ -528,7 +528,7 @@ internal static class ChannelCoexistenceService
         try
         {
             string normalized = Path.TrimEndingDirectorySeparator(Path.GetFullPath(candidate.Trim().Trim('"')));
-            if (File.Exists(Path.Combine(normalized, "DeskBox.exe")))
+            if (File.Exists(Path.Combine(normalized, "FeatherDesk.exe")))
             {
                 return normalized;
             }

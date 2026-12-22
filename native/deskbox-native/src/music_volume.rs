@@ -117,7 +117,7 @@ pub(crate) unsafe fn execute(
         };
 
     result.attempted_phases |= DESKBOX_MUSIC_VOLUME_PHASE_GET_DEVICE;
-    // SAFETY: The fixed flow and role fallback match DeskBox's render endpoint contract.
+    // SAFETY: The fixed flow and role fallback match FeatherDesk's render endpoint contract.
     let device = match unsafe { default_render_endpoint(&device_enumerator) } {
         Ok(value) => {
             result.device_hresult = DESKBOX_NATIVE_S_OK;

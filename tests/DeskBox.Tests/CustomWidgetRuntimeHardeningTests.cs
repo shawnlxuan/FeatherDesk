@@ -187,7 +187,7 @@ public sealed class CustomWidgetRuntimeHardeningTests
     {
         // 1. Official template protocol install preserves locales + logic.js + official origin
         Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            $"deskbox://install-widget?template={Uri.EscapeDataString(CustomWidgetTemplates.PomodoroTemplateId)}",
+            $"featherdesk://install-widget?template={Uri.EscapeDataString(CustomWidgetTemplates.PomodoroTemplateId)}",
             out DeskBoxProtocolIntent? tplIntent,
             out _));
         Assert.NotNull(tplIntent);
@@ -234,12 +234,12 @@ public sealed class CustomWidgetRuntimeHardeningTests
         });
 
         Assert.False(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://install-widget?url=https%3A%2F%2Fexample.com%2Fremote-zip-demo.dbxwidget",
+            "featherdesk://install-widget?url=https%3A%2F%2Fexample.com%2Fremote-zip-demo.dbxwidget",
             out _,
             out _));
 
         Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://install-widget?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianyu199509%2FDeskBox%2Fmain%2Fremote-zip-demo.dbxwidget",
+            "featherdesk://install-widget?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianyu199509%2FDeskBox%2Fmain%2Fremote-zip-demo.dbxwidget",
             out DeskBoxProtocolIntent? urlIntent,
             out _));
         Assert.NotNull(urlIntent);

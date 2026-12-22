@@ -15,9 +15,9 @@ param(
         "http://timestamp.digicert.com"
     ),
 
-    [string]$Description = "DeskBox",
+    [string]$Description = "FeatherDesk",
 
-    [string]$DescriptionUrl = "https://deskbox.fun",
+    [string]$DescriptionUrl = "https://github.com/shawnlxuan/FeatherDesk",
 
     [switch]$AllowSelfSignedForTesting,
 

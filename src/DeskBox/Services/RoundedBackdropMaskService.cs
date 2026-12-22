@@ -500,7 +500,7 @@ internal static unsafe class RoundedBackdropMaskService
         // Prefer the inbox WARP adapter for these tiny (~36x36 = 5 KB) static
         // CPU-rasterized 9-grid masks: UploadRoundedMaskPixels performs a single
         // UpdateSubresource memcpy with zero shader execution, and using WARP
-        // avoids instantiating a second hardware GPU device context in DeskBox.exe
+        // avoids instantiating a second hardware GPU device context in FeatherDesk.exe
         // (~13 driver worker threads + ~13 MB private driver arenas on discrete GPUs)
         // while preserving full ID3D10Multithread support for DirectComposition.
         int hr = D3D11CreateDevice(

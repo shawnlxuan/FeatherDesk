@@ -47,11 +47,11 @@ internal static partial class DropStagingFileOps
 
             if (!string.IsNullOrWhiteSpace(localLow))
             {
-                return Path.GetFullPath(Path.Combine(localLow, "DeskBox", "TempStaging"));
+                return Path.GetFullPath(Path.Combine(localLow, "FeatherDesk", "TempStaging"));
             }
         }
 
-        return Path.GetFullPath(Path.Combine(Path.GetTempPath(), "DeskBox"));
+        return Path.GetFullPath(Path.Combine(Path.GetTempPath(), "FeatherDesk"));
     }
 
     internal static string GetVirtualDropsRootDirectory(bool? isMicrosoftStoreOverride = null) =>
@@ -552,10 +552,10 @@ internal static partial class DropStagingFileOps
         // Already inside DeskBox's owned VirtualDrops / DroppedFiles staging roots.
         if (fullPath.StartsWith(virtualDropsRootWithSep, StringComparison.OrdinalIgnoreCase) ||
             fullPath.StartsWith(
-                tempRootWithSep + "DeskBox" + Path.DirectorySeparatorChar + "DroppedFiles" + Path.DirectorySeparatorChar,
+                tempRootWithSep + "FeatherDesk" + Path.DirectorySeparatorChar + "DroppedFiles" + Path.DirectorySeparatorChar,
                 StringComparison.OrdinalIgnoreCase) ||
             fullPath.StartsWith(
-                tempRootWithSep + "DeskBox" + Path.DirectorySeparatorChar + "VirtualDrops" + Path.DirectorySeparatorChar,
+                tempRootWithSep + "FeatherDesk" + Path.DirectorySeparatorChar + "VirtualDrops" + Path.DirectorySeparatorChar,
                 StringComparison.OrdinalIgnoreCase) ||
             fullPath.StartsWith(
                 EnsureTrailingSeparator(GetVirtualDropsRootDirectory()),
@@ -597,9 +597,9 @@ internal static partial class DropStagingFileOps
                  fullPath.StartsWith(unvirtualizedTempRootWithSep, StringComparison.OrdinalIgnoreCase))
         {
             string droppedFilesUnderUnvirt =
-                unvirtualizedTempRootWithSep + "DeskBox" + Path.DirectorySeparatorChar + "DroppedFiles" + Path.DirectorySeparatorChar;
+                unvirtualizedTempRootWithSep + "FeatherDesk" + Path.DirectorySeparatorChar + "DroppedFiles" + Path.DirectorySeparatorChar;
             string virtualDropsUnderUnvirt =
-                unvirtualizedTempRootWithSep + "DeskBox" + Path.DirectorySeparatorChar + "VirtualDrops" + Path.DirectorySeparatorChar;
+                unvirtualizedTempRootWithSep + "FeatherDesk" + Path.DirectorySeparatorChar + "VirtualDrops" + Path.DirectorySeparatorChar;
             if (fullPath.StartsWith(virtualDropsUnderUnvirt, StringComparison.OrdinalIgnoreCase) ||
                 fullPath.StartsWith(droppedFilesUnderUnvirt, StringComparison.OrdinalIgnoreCase))
             {

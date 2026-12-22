@@ -121,10 +121,10 @@ public sealed partial class FileSurfaceContent
         if (hasPath) menu.Items.Add(Command("Common.Properties", "\uE90F", () => ShowDirectoryProperties(directory), "Alt+Enter"));
         menu.Items.Add(new MenuFlyoutSeparator());
 
-        var deskBox = Sub("DeskBox", "\uE8A9");
+        var deskBox = Sub("FeatherDesk", "\uE8A9");
         deskBox.Icon = new ImageIcon
         {
-            Source = new Microsoft.UI.Xaml.Media.Imaging.SvgImageSource(new Uri("ms-appx:///Assets/deskbox.svg"))
+            Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appx:///Assets/featherdesk.png"))
         };
         deskBox.Items.Add(Command("ExplorerMenu.Refresh", "\uE72C", () => _ = RunAsync(RefreshAsync), "F5"));
         if (hasPath) deskBox.Items.Add(Command("ExplorerMenu.CopyFolder", "\uE8C8",

@@ -105,7 +105,7 @@ public sealed class CrossPlatformAndLocaleCompatibilityTests
     [Fact]
     public void SingleInstanceAndActivationInterop_MergesPackagedLaunchArgsAndResolvesStoreAliasCandidates()
     {
-        string[] baseArgs = [@"C:\Program Files\WindowsApps\DeskBox_1.6.0_x64\DeskBox.exe"];
+        string[] baseArgs = [@"C:\Program Files\WindowsApps\DeskBox_1.6.0_x64\FeatherDesk.exe"];
         string[] merged = SingleInstanceAndActivationInterop.GetEffectiveLaunchCommandLineArgs(
             baseArgs,
             "--await-parent-exit 4242 --startup");
@@ -126,10 +126,10 @@ public sealed class CrossPlatformAndLocaleCompatibilityTests
             @"C:\Users\Test\AppData\Local");
         Assert.Equal(2, aliases.Count);
         Assert.Equal(
-            @"C:\Users\Test\AppData\Local\Microsoft\WindowsApps\12345Publisher.DeskBox_abcdef\deskbox.exe",
+            @"C:\Users\Test\AppData\Local\Microsoft\WindowsApps\12345Publisher.DeskBox_abcdef\featherdesk.exe",
             aliases[0]);
         Assert.Equal(
-            @"C:\Users\Test\AppData\Local\Microsoft\WindowsApps\deskbox.exe",
+            @"C:\Users\Test\AppData\Local\Microsoft\WindowsApps\featherdesk.exe",
             aliases[1]);
     }
 

@@ -120,7 +120,7 @@ internal sealed unsafe partial class ShortcutNativeModule
         {
             return InputHookCallFailure(
                 InputHookNativeCallFailure.MissingExport,
-                $"The DeskBox native export '{InputHookExport}' is missing.");
+                $"The FeatherDesk native export '{InputHookExport}' is missing.");
         }
 
         NativeMouseDownSample* rawSamples = stackalloc NativeMouseDownSample[InputHookMaxSampleCapacity];

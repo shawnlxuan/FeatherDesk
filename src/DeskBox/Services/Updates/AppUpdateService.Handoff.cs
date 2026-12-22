@@ -72,7 +72,7 @@ public sealed partial class AppUpdateService
         try
         {
             await helper.WaitForExitAsync().ConfigureAwait(false);
-            App.Log($"[Update] Installer helper exited before DeskBox, code={helper.ExitCode}.");
+            App.Log($"[Update] Installer helper exited before FeatherDesk, code={helper.ExitCode}.");
         }
         catch (Exception ex) { App.Log($"[Update] Installer wait failed hr=0x{ex.HResult:X8}"); }
         finally

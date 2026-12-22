@@ -66,7 +66,7 @@ public sealed class CustomWidgetCompatibilityPromptAndLocaleTests
 
         string fakeUnpackagedDir = Path.Combine(tempLocalAppData, "direct");
         Directory.CreateDirectory(fakeUnpackagedDir);
-        string directExe = Path.Combine(fakeUnpackagedDir, "DeskBox.exe");
+        string directExe = Path.Combine(fakeUnpackagedDir, "FeatherDesk.exe");
         File.WriteAllBytes(directExe, [0x4D, 0x5A]);
 
         try
@@ -74,7 +74,7 @@ public sealed class CustomWidgetCompatibilityPromptAndLocaleTests
             string? packagedResolved = CustomWidgetAgentConnectorService.ResolveAutoLaunchExecutablePath(
                 isPackagedOverride: true,
                 localAppDataOverride: tempLocalAppData,
-                currentProcessPathOverride: @"C:\Program Files\WindowsApps\DeskBox_1.0\DeskBox.exe");
+                currentProcessPathOverride: @"C:\Program Files\WindowsApps\DeskBox_1.0\FeatherDesk.exe");
             Assert.Equal(aliasExe, packagedResolved);
 
             string? unpackagedResolved = CustomWidgetAgentConnectorService.ResolveAutoLaunchExecutablePath(

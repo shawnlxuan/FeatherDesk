@@ -248,7 +248,7 @@ $namespaceManager.AddNamespace("uap", "http://schemas.microsoft.com/appx/manifes
 $namespaceManager.AddNamespace("uap5", "http://schemas.microsoft.com/appx/manifest/uap/windows10/5")
 $namespaceManager.AddNamespace("rescap", "http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities")
 $executionAlias = $manifest.SelectSingleNode(
-    "/f:Package/f:Applications/f:Application/f:Extensions/uap5:Extension[@Category='windows.appExecutionAlias']/uap5:AppExecutionAlias/uap5:ExecutionAlias[@Alias='deskbox.exe']",
+    "/f:Package/f:Applications/f:Application/f:Extensions/uap5:Extension[@Category='windows.appExecutionAlias']/uap5:AppExecutionAlias/uap5:ExecutionAlias[@Alias='featherdesk.exe']",
     $namespaceManager)
 $protocolExtension = $manifest.SelectSingleNode(
     "/f:Package/f:Applications/f:Application/f:Extensions/uap:Extension[@Category='windows.protocol']/uap:Protocol[@Name='deskbox']",
@@ -278,21 +278,21 @@ if ($null -eq $identity) {
     Add-AuditFailure "The package identity is missing."
 }
 else {
-    if ($identity.Name -ne "D1FC332A.DeskBoxWidgets") {
+    if ($identity.Name -ne "shawnlxuan.FeatherDesk") {
         Add-AuditFailure "Unexpected package identity name '$($identity.Name)'."
     }
-    if ($identity.Publisher -ne "CN=3B75AA4A-2433-4F71-9CC1-B644B26F474A") {
+    if ($identity.Publisher -ne "CN=shawnlxuan") {
         Add-AuditFailure "Unexpected package publisher '$($identity.Publisher)'."
     }
     if ($identity.ProcessorArchitecture -ine $platformSegment) {
         Add-AuditFailure "Package architecture '$($identity.ProcessorArchitecture)' does not match '$platformSegment'."
     }
 }
-if ($null -eq $application -or $application.Executable -ne "DeskBox.exe") {
-    Add-AuditFailure "The package application does not target DeskBox.exe."
+if ($null -eq $application -or $application.Executable -ne "FeatherDesk.exe") {
+    Add-AuditFailure "The package application does not target FeatherDesk.exe."
 }
 if ($null -eq $executionAlias) {
-    Add-AuditFailure "The package application does not declare the 'deskbox.exe' uap5:ExecutionAlias."
+    Add-AuditFailure "The package application does not declare the 'featherdesk.exe' uap5:ExecutionAlias."
 }
 if ($null -eq $protocolExtension) {
     Add-AuditFailure "The package application does not declare the 'deskbox' uap:Protocol."
@@ -309,7 +309,7 @@ if ($null -eq $frameworkDependency -or
 }
 
 $requiredFiles = @(
-    "DeskBox.exe",
+    "FeatherDesk.exe",
     "DeskBox.ThumbnailProxy.exe",
     "deskbox_native.dll",
     "deskbox_shell_ext.dll",
@@ -355,9 +355,9 @@ foreach ($missingFile in $missingRequiredFiles) {
 }
 
 $forbiddenPatterns = @(
-    '(^|/)DeskBox\.dll$',
-    '(^|/)DeskBox\.deps\.json$',
-    '(^|/)DeskBox\.runtimeconfig\.json$',
+    '(^|/)(?:DeskBox|FeatherDesk)\.dll$',
+    '(^|/)(?:DeskBox|FeatherDesk)\.deps\.json$',
+    '(^|/)(?:DeskBox|FeatherDesk)\.runtimeconfig\.json$',
     '(^|/)DeskBox\.Updater(?:\.|/|$)',
     '(^|/)DeskBox\.UIAccess.*',
     '(^|/)DeskBox\.Shell\.msix$',
@@ -403,7 +403,7 @@ foreach ($locale in Get-ChildItem -LiteralPath (Join-Path $layoutDirectory 'Stri
     }
 }
 
-$deskBoxExePath = Join-Path $layoutDirectory "DeskBox.exe"
+$deskBoxExePath = Join-Path $layoutDirectory "FeatherDesk.exe"
 $thumbnailProxyPath = Join-Path $layoutDirectory "DeskBox.ThumbnailProxy.exe"
 $nativeDllPath = Join-Path $layoutDirectory "deskbox_native.dll"
 $shellExtDllPath = Join-Path $layoutDirectory "deskbox_shell_ext.dll"
@@ -416,13 +416,13 @@ $qjsContract = $null
 if (Test-Path -LiteralPath $deskBoxExePath -PathType Leaf) {
     $deskBoxPe = Get-PeFacts -Path $deskBoxExePath
     if ($deskBoxPe.Machine -ne $expectedMachine) {
-        Add-AuditFailure "DeskBox.exe machine '$($deskBoxPe.MachineHex)' does not match $ExpectedPlatform."
+        Add-AuditFailure "FeatherDesk.exe machine '$($deskBoxPe.MachineHex)' does not match $ExpectedPlatform."
     }
     if ($deskBoxPe.HasClrHeader) {
-        Add-AuditFailure "DeskBox.exe still contains a CLR header instead of a Native AOT image."
+        Add-AuditFailure "FeatherDesk.exe still contains a CLR header instead of a Native AOT image."
     }
     if ($deskBoxPe.Length -lt 10MB) {
-        Add-AuditFailure "DeskBox.exe is unexpectedly small for the current Native AOT product image."
+        Add-AuditFailure "FeatherDesk.exe is unexpectedly small for the current Native AOT product image."
     }
 }
 
@@ -530,7 +530,7 @@ if (Test-Path -LiteralPath $shellExtDllPath -PathType Leaf) {
 $publishHashMatch = $null
 if (-not [string]::IsNullOrWhiteSpace($ExpectedPublishDirectory)) {
     $resolvedPublishDirectory = [System.IO.Path]::GetFullPath($ExpectedPublishDirectory)
-    $publishedExe = Join-Path $resolvedPublishDirectory "DeskBox.exe"
+    $publishedExe = Join-Path $resolvedPublishDirectory "FeatherDesk.exe"
     $publishedThumbnailProxy = Join-Path $resolvedPublishDirectory "DeskBox.ThumbnailProxy.exe"
     $publishedNative = Join-Path $resolvedPublishDirectory "deskbox_native.dll"
     $publishedShellExt = Join-Path $resolvedPublishDirectory "deskbox_shell_ext.dll"
@@ -577,7 +577,7 @@ if (-not [string]::IsNullOrWhiteSpace($AppxSymPath)) {
             $archive.Dispose()
         }
         foreach ($requiredSymbol in @(
-                "DeskBox.pdb",
+                "FeatherDesk.pdb",
                 "DeskBox.ThumbnailProxy.pdb",
                 "deskbox_native.pdb",
                 "deskbox_shell_ext.pdb",

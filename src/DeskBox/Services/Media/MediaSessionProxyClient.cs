@@ -9,7 +9,7 @@ namespace DeskBox.Services.Media;
 /// <summary>
 /// Process-wide client managing the dedicated out-of-process Rust SMTC server
 /// (<c>deskbox-thumbnail-proxy.exe --media-session-server</c>). Keeps
-/// <c>Windows.Media.MediaControl.dll</c> completely out of <c>DeskBox.exe</c>
+/// <c>Windows.Media.MediaControl.dll</c> completely out of <c>FeatherDesk.exe</c>
 /// while multiplexing events, cached session lists, and requests across all
 /// Music widgets and Custom Widget media subscribers.
 /// </summary>

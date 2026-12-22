@@ -299,7 +299,7 @@ public sealed class DesktopDoubleClickActivationService : IDisposable, IHookHeal
             thread = new Thread(() => HookThreadMain(ready, generation))
             {
                 IsBackground = true,
-                Name = "DeskBox.DesktopDoubleClickHook"
+                Name = "FeatherDesk.DesktopDoubleClickHook"
             };
             _thread = thread;
         }

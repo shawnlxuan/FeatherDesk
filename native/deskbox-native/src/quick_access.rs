@@ -593,9 +593,9 @@ mod tests {
 
     #[test]
     fn path_comparison_is_case_insensitive_and_ignores_trailing_separators() {
-        let left: Vec<u16> = r"C:\DeskBox\Managed".encode_utf16().collect();
+        let left: Vec<u16> = r"C:\FeatherDesk\Managed".encode_utf16().collect();
         let right: Vec<u16> = r"c:\deskbox\managed\\".encode_utf16().collect();
-        let different: Vec<u16> = r"C:\DeskBox\Other".encode_utf16().collect();
+        let different: Vec<u16> = r"C:\FeatherDesk\Other".encode_utf16().collect();
 
         assert!(paths_equal(&left, &right));
         assert!(!paths_equal(&left, &different));

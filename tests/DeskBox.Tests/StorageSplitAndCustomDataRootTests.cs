@@ -42,7 +42,7 @@ public sealed class StorageSplitAndCustomDataRootTests : IDisposable
 
         // Simulate early startup log written into .deskbox before EnsureStoreDurableRootInitialized runs.
         string newStoreRoot = Directory.CreateDirectory(Path.Combine(fakeUserProfile, ".deskbox")).FullName;
-        File.WriteAllText(Path.Combine(newStoreRoot, "DeskBox.log"), "boot log", Encoding.UTF8);
+        File.WriteAllText(Path.Combine(newStoreRoot, "FeatherDesk.log"), "boot log", Encoding.UTF8);
 
         var storePaths = new DeskBoxDataPathService(
             rootPath: null,
@@ -252,7 +252,7 @@ public sealed class StorageSplitAndCustomDataRootTests : IDisposable
 
         Assert.False(paths.IsDevelopmentRoot);
         Assert.True(paths.IsCustomUserDataRoot);
-        Assert.Equal("7F3A9B2E", paths.InstanceScope);
+        Assert.Equal("BC78CF6D", paths.InstanceScope);
         Assert.Equal(customRoot, paths.RootPath);
         Assert.Equal(Path.Combine(fakeLocalAppData, "DeskBox", "updates"), paths.UpdatesDirectory);
         Assert.Equal(Path.Combine(fakeLocalAppData, "DeskBox", "DeskBox.Updater.log"), paths.UpdaterLogFilePath);
@@ -262,7 +262,7 @@ public sealed class StorageSplitAndCustomDataRootTests : IDisposable
             isMicrosoftStore: false,
             localAppDataPath: fakeLocalAppData,
             userProfilePath: fakeProfile,
-            customRootPath: @"Z:\NonExistentLockedDrive_7F3A9B2E\DeskBoxData",
+            customRootPath: @"Z:\NonExistentLockedDrive_BC78CF6D\DeskBoxData",
             legacyCopyRootPath: null,
             writeRegistryMirror: false);
 

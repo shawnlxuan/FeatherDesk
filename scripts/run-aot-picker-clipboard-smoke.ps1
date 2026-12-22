@@ -33,7 +33,7 @@ $evidenceRoot = Join-Path `
     $repoRoot `
     ".artifacts\aot-managed-ui-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-managed-ui-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.PickerClipboardSmoke.v1"
 
@@ -103,7 +103,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -652,7 +652,7 @@ function Invoke-PickerClipboardPhase {
         }
     }
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     $failureLines = @(
         Get-Content -LiteralPath $runtimeLogPath |
             Where-Object {
@@ -1199,7 +1199,7 @@ $settings | ConvertTo-Json -Depth 16 |
 
 $productionBefore = Get-DirectoryStateFingerprint -Path $productionDataRoot
 $previewExecutablePath = [System.IO.Path]::GetFullPath(
-    (Join-Path ([string]$auditSummary.publishDirectory) "DeskBox.exe"))
+    (Join-Path ([string]$auditSummary.publishDirectory) "FeatherDesk.exe"))
 $runSucceeded = $false
 $previewRootCleaned = $false
 $recoveryRootCleaned = $false
@@ -1261,7 +1261,7 @@ try {
             -Destination (Join-Path $phaseArchive "result.json")
         Copy-Item `
             -LiteralPath ([string]$phase.runtimeLogPath) `
-            -Destination (Join-Path $phaseArchive "DeskBox.log")
+            -Destination (Join-Path $phaseArchive "FeatherDesk.log")
         @($phase.automation) | ConvertTo-Json -Depth 12 |
             Set-Content `
                 -LiteralPath (Join-Path $phaseArchive "picker-automation.json") `

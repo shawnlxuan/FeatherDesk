@@ -35,7 +35,7 @@ use windows::{
     core::{GUID, PCWSTR, PWSTR},
 };
 
-const EXPECTED_SIGNER_CN: &str = "Tianyu Zhu";
+const EXPECTED_SIGNER_CN: &str = "shawnlxuan";
 const EXPECTED_SIGNER_COUNTRY: &str = "CN";
 const OID_COMMON_NAME: &[u8] = b"2.5.4.3\0";
 const OID_COUNTRY_NAME: &[u8] = b"2.5.4.6\0";
@@ -459,7 +459,7 @@ pub fn verify_parent_and_self(parent_process: HANDLE) -> bool {
     };
 
     if !os_str_equals_ordinal_ignore_case(self_name, OsStr::new("DeskBox.UIAccess.exe"))
-        || !os_str_equals_ordinal_ignore_case(parent_name, OsStr::new("DeskBox.exe"))
+        || !os_str_equals_ordinal_ignore_case(parent_name, OsStr::new("FeatherDesk.exe"))
     {
         return false;
     }
@@ -1091,7 +1091,7 @@ mod tests {
             root_is_test_cert: false,
             root_is_trusted: true,
             leaf_has_code_signing_eku: true,
-            leaf_cn: Some("Tianyu Zhu".to_string()),
+            leaf_cn: Some("shawnlxuan".to_string()),
             leaf_country: Some("CN".to_string()),
             root_spki_sha256: Some(TRUSTED_CERTUM_ROOT_SPKI_SHA256[0]),
             root_sha1: None,
@@ -1110,20 +1110,20 @@ mod tests {
     #[test]
     fn strict_descendant_rejects_root_itself_and_sibling_prefixes() {
         assert!(is_strict_descendant_case_insensitive(
-            Path::new(r"C:\Program Files\DeskBox\DeskBox.UIAccess.exe"),
+            Path::new(r"C:\Program Files\FeatherDesk\DeskBox.UIAccess.exe"),
             Path::new(r"C:\Program Files")
         ));
         assert!(is_strict_descendant_case_insensitive(
-            Path::new(r"c:\program files (x86)\DeskBox\DeskBox.exe"),
+            Path::new(r"c:\program files (x86)\FeatherDesk\FeatherDesk.exe"),
             Path::new(r"C:\Program Files (x86)")
         ));
         assert!(is_strict_descendant_case_insensitive(
-            Path::new(r"\\?\C:\Program Files\DeskBox\DeskBox.exe"),
+            Path::new(r"\\?\C:\Program Files\FeatherDesk\FeatherDesk.exe"),
             Path::new(r"C:\Program Files")
         ));
         // Non-ASCII ordinal case-folding via Win32 CompareStringOrdinal(..., TRUE)
         assert!(is_strict_descendant_case_insensitive(
-            Path::new("C:\\Program Files\\ÜmlautDir\\DeskBox.exe"),
+            Path::new("C:\\Program Files\\ÜmlautDir\\FeatherDesk.exe"),
             Path::new("C:\\Program Files\\ümlautdir")
         ));
         assert!(!is_strict_descendant_case_insensitive(
@@ -1131,31 +1131,31 @@ mod tests {
             Path::new(r"C:\Program Files")
         ));
         assert!(!is_strict_descendant_case_insensitive(
-            Path::new(r"C:\Program Files_Evil\DeskBox\DeskBox.UIAccess.exe"),
+            Path::new(r"C:\Program Files_Evil\FeatherDesk\DeskBox.UIAccess.exe"),
             Path::new(r"C:\Program Files")
         ));
         assert!(!is_strict_descendant_case_insensitive(
-            Path::new(r"C:\Users\alice\AppData\Local\Programs\DeskBox\DeskBox.UIAccess.exe"),
+            Path::new(r"C:\Users\alice\AppData\Local\Programs\FeatherDesk\DeskBox.UIAccess.exe"),
             Path::new(r"C:\Program Files")
         ));
     }
 
     #[test]
     fn strip_extended_dos_prefix_normalizes_local_and_unc_paths() {
-        let local_wide: Vec<u16> = OsStr::new(r"\\?\C:\Program Files\DeskBox\DeskBox.exe")
+        let local_wide: Vec<u16> = OsStr::new(r"\\?\C:\Program Files\FeatherDesk\FeatherDesk.exe")
             .encode_wide()
             .collect();
         assert_eq!(
             strip_extended_dos_prefix(&local_wide),
-            PathBuf::from(r"C:\Program Files\DeskBox\DeskBox.exe")
+            PathBuf::from(r"C:\Program Files\FeatherDesk\FeatherDesk.exe")
         );
 
-        let unc_wide: Vec<u16> = OsStr::new(r"\\?\UNC\fileserver\share\DeskBox.exe")
+        let unc_wide: Vec<u16> = OsStr::new(r"\\?\UNC\fileserver\share\FeatherDesk.exe")
             .encode_wide()
             .collect();
         assert_eq!(
             strip_extended_dos_prefix(&unc_wide),
-            PathBuf::from(r"\\fileserver\share\DeskBox.exe")
+            PathBuf::from(r"\\fileserver\share\FeatherDesk.exe")
         );
     }
 
@@ -1233,7 +1233,7 @@ mod tests {
         assert!(!evaluate_official_chain_policy(&wrong_cn));
 
         let mut wrong_case_cn = valid_baseline_claims();
-        wrong_case_cn.leaf_cn = Some("tianyu zhu".to_string());
+        wrong_case_cn.leaf_cn = Some("ShawnLxuan".to_string());
         assert!(!evaluate_official_chain_policy(&wrong_case_cn));
 
         let mut wrong_country = valid_baseline_claims();
@@ -1307,7 +1307,7 @@ mod tests {
             .join(".artifacts")
             .join("signed-release-win-x64")
             .join("publish");
-        for name in ["DeskBox.exe", "DeskBox.UIAccess.exe", "deskbox_shell_ext.dll"] {
+        for name in ["FeatherDesk.exe", "DeskBox.UIAccess.exe", "deskbox_shell_ext.dll"] {
             let candidate = staged_dir.join(name);
             if candidate.exists() {
                 assert!(

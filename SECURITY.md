@@ -1,45 +1,11 @@
-# Security Policy
+# FeatherDesk 安全报告
 
-**English** | [中文](#中文)
+请先确认问题出现在 [FeatherDesk 的 main 分支](https://github.com/shawnlxuan/FeatherDesk/tree/main)。本仓库尚未发布正式版本，报告中请写明提交号、Windows 版本、复现条件和影响范围。
 
----
+涉及漏洞、敏感日志或私人文件时，请勿公开提交细节。如果[本仓库的安全页面](https://github.com/shawnlxuan/FeatherDesk/security)提供私密报告入口，请使用该入口。若入口不可用，请等待维护者提供私密渠道。请勿将本分支的报告发送给上游作者。
 
-## English
+请勿附上个人配置、完整诊断包、令牌或 WebDAV 凭据。复现请使用测试文件和脱敏数据。
 
-### Supported versions
+## Security reports
 
-Only the latest published release receives security fixes. Please check [Releases](https://github.com/Tianyu199509/DeskBox/releases) before reporting.
-
-### Reporting a vulnerability
-
-Please do **not** open a public issue for security problems. Instead:
-
-1. Use GitHub's private vulnerability reporting: [Report a vulnerability](https://github.com/Tianyu199509/DeskBox/security/advisories/new).
-2. Or email: **1047078635@qq.com** with `[DeskBox security]` in the subject.
-
-Include what you found, how it could affect users, and reproduction steps if available. You will receive an acknowledgment within 7 days. Fixes ship in the next regular release unless the issue is critical.
-
-### Scope notes
-
-DeskBox is a local desktop application: it does not operate servers or process other users' data. Reports about the application itself, its installer, updater, or the optional WebDAV cloud-backup client flow are all in scope.
-
----
-
-## 中文
-
-### 支持版本
-
-仅最新发布版本接收安全修复，报告前请先查看 [Releases](https://github.com/Tianyu199509/DeskBox/releases)。
-
-### 如何报告漏洞
-
-请**不要**用公开 Issue 报告安全问题，而是：
-
-1. 使用 GitHub 私有漏洞报告：[Report a vulnerability](https://github.com/Tianyu199509/DeskBox/security/advisories/new)。
-2. 或发送邮件至 **1047078635@qq.com**，标题注明 `[DeskBox security]`。
-
-请说明发现的问题、可能对用户造成的影响，以及可复现的步骤（如有）。我们会在 7 天内确认收到；非严重问题随常规版本发布修复。
-
-### 范围说明
-
-DeskBox 是本地桌面应用，不运营服务器、不处理其他用户的数据。应用本体、安装器、更新器以及可选的 WebDAV 云备份客户端链路都在受理范围内。
+Include the FeatherDesk commit, Windows version, reproduction conditions and impact. Use private reporting on this repository’s [Security page](https://github.com/shawnlxuan/FeatherDesk/security) when available. Otherwise, wait for a private contact channel. Keep details private and omit credentials, personal data and full diagnostic bundles.

@@ -5,15 +5,15 @@ namespace DeskBox.Tests;
 public sealed class DeskBoxDataPathIsolationTests
 {
     [Fact]
-    public void ProductionRoot_PreservesLegacyInstanceNamesAndRecoveryLocation()
+    public void ProductionRoot_UsesIndependentInstanceNamesAndRecoveryLocation()
     {
         var service = new DeskBoxDataPathService();
 
         Assert.False(service.IsDevelopmentRoot);
-        Assert.Equal("DeskBox_Activate_Event_7F3A9B2E", service.ActivationEventName);
-        Assert.Equal("DeskBox_SingleInstance_Mutex_7F3A9B2E", service.SingleInstanceMutexName);
+        Assert.Equal("FeatherDesk_Activate_Event_BC78CF6D", service.ActivationEventName);
+        Assert.Equal("FeatherDesk_SingleInstance_Mutex_BC78CF6D", service.SingleInstanceMutexName);
         Assert.Equal(
-            Path.Combine(Path.GetDirectoryName(service.RootPath)!, "DeskBox-Recovery"),
+            Path.Combine(Path.GetDirectoryName(service.RootPath)!, "FeatherDesk-Recovery"),
             service.RecoveryDirectory);
     }
 
@@ -31,7 +31,7 @@ public sealed class DeskBoxDataPathIsolationTests
         Assert.StartsWith(first.RootPath, first.DataDirectory, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(first.SingleInstanceMutexName, same.SingleInstanceMutexName);
         Assert.NotEqual(first.SingleInstanceMutexName, second.SingleInstanceMutexName);
-        Assert.NotEqual("DeskBox_SingleInstance_Mutex_7F3A9B2E", first.SingleInstanceMutexName);
+        Assert.NotEqual("FeatherDesk_SingleInstance_Mutex_BC78CF6D", first.SingleInstanceMutexName);
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public sealed class DeskBoxDataPathIsolationTests
     {
         string source = File.ReadAllText(TestPaths.FromRepository("scripts/start-debug.ps1"));
 
-        Assert.Contains("DeskBox-Dev", source, StringComparison.Ordinal);
+        Assert.Contains("FeatherDesk-Dev", source, StringComparison.Ordinal);
         Assert.Contains("DESKBOX_DEV_DATA_ROOT", source, StringComparison.Ordinal);
         Assert.Contains("UseProductionData", source, StringComparison.Ordinal);
         Assert.Contains("ExecutablePath.StartsWith($repoRootPath", source, StringComparison.Ordinal);
@@ -111,7 +111,7 @@ public sealed class DeskBoxDataPathIsolationTests
         DeskBoxDataPathService current = DeskBoxDataPathService.Current;
         string productionRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "DeskBox")));
+            "FeatherDesk")));
         string tempRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
         string actualRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(current.RootPath));
 

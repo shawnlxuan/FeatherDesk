@@ -7,7 +7,7 @@ namespace DeskBox.Tests;
 public sealed class DirectStartupServiceTests
 {
     private const string ExecutablePath =
-        @"C:\Program Files\DeskBox\DeskBox.exe";
+        @"C:\Program Files\DeskBox\FeatherDesk.exe";
 
     [Fact]
     public void TaskXml_UsesImmediateInteractiveLeastPrivilegeContract()
@@ -399,7 +399,7 @@ public sealed class DirectStartupServiceTests
         var backend = new FakeTaskBackend();
         var run = new FakeRunEntryStore
         {
-            Value = $"\"{Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "DeskBox.exe")}\" --startup"
+            Value = $"\"{Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "FeatherDesk.exe")}\" --startup"
         };
         Assert.True(CreateService(backend, run).Enable().IsEnabled);
         Assert.NotNull(backend.Registration);
@@ -407,7 +407,7 @@ public sealed class DirectStartupServiceTests
     }
 
     private static string MissingDeskBox() =>
-        Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "DeskBox.exe");
+        Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "FeatherDesk.exe");
 
     [Theory]
     [InlineData(false)]
@@ -524,8 +524,8 @@ public sealed class DirectStartupServiceTests
 
     [Theory]
     [InlineData(@"C:\missing-other-application\something.exe")]
-    [InlineData(@"\\offline\share\DeskBox.exe")]
-    [InlineData("DeskBox.exe")]
+    [InlineData(@"\\offline\share\FeatherDesk.exe")]
+    [InlineData("FeatherDesk.exe")]
     public void Migration_DoesNotAdoptAmbiguousTargets(string target)
     {
         var backend = new FakeTaskBackend { Registration = CreatePreferredRegistration(target) };

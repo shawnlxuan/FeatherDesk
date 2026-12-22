@@ -342,7 +342,7 @@ public class UIAccessRelaySecurityTests
         // token pipe, so the pipe itself never reports anything.
         using System.Diagnostics.Process refused = StartStandInHelperThatExitsWith(11);
         await using NamedPipeServerStream? tokPipe = UIAccessPlatformInterop.TryCreateExclusiveUIAccessPipe(
-            $"DeskBox_UIAccess_Tok_test_{Guid.NewGuid():N}",
+            $"FeatherDesk_UIAccess_Tok_test_{Guid.NewGuid():N}",
             bufferSize: 256,
             outboundOnly: true);
         Assert.NotNull(tokPipe);
@@ -363,7 +363,7 @@ public class UIAccessRelaySecurityTests
     [Fact]
     public async Task TokenPipeWait_StillResolvesOnARealClient_AndHonoursCancellation()
     {
-        string leaf = $"DeskBox_UIAccess_Tok_test_{Guid.NewGuid():N}";
+        string leaf = $"FeatherDesk_UIAccess_Tok_test_{Guid.NewGuid():N}";
         await using NamedPipeServerStream? tokPipe = UIAccessPlatformInterop.TryCreateExclusiveUIAccessPipe(
             leaf,
             bufferSize: 256,
@@ -386,7 +386,7 @@ public class UIAccessRelaySecurityTests
 
         // Nothing connects and the caller gives up: the wait ends with the cancellation.
         await using NamedPipeServerStream? idlePipe = UIAccessPlatformInterop.TryCreateExclusiveUIAccessPipe(
-            $"DeskBox_UIAccess_Tok_test_{Guid.NewGuid():N}",
+            $"FeatherDesk_UIAccess_Tok_test_{Guid.NewGuid():N}",
             bufferSize: 256,
             outboundOnly: true);
         Assert.NotNull(idlePipe);
@@ -431,7 +431,7 @@ public class UIAccessRelaySecurityTests
         // replies. Each user command must wait its own timeout three times, then stop asking.
         UIAccessRelayService? previousCurrent = UIAccessRelayService.Current;
         var relay = new UIAccessRelayService($"test_silent_{Guid.NewGuid():N}");
-        string leaf = $"DeskBox_UIAccess_Ipc_test_{Guid.NewGuid():N}";
+        string leaf = $"FeatherDesk_UIAccess_Ipc_test_{Guid.NewGuid():N}";
         await using NamedPipeServerStream? server = UIAccessPlatformInterop.TryCreateExclusiveUIAccessPipe(
             leaf,
             bufferSize: 16 * 1024,

@@ -129,10 +129,10 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
                 Channel: "Direct",
                 Enabled: enabled,
                 InstanceScope: "ProdTest",
-                PipeName: "DeskBox_Shell_Ipc_ProdTest_S1",
-                ActivationEventName: "DeskBox_Activate_Event_ProdTest",
+                PipeName: "FeatherDesk_Shell_Ipc_ProdTest_S1",
+                ActivationEventName: "FeatherDesk_Activate_Event_ProdTest",
                 PendingImportsDir: Path.Combine(_tempRoot, "pending-shell-imports"),
-                ExePath: @"C:\Program Files\DeskBox\DeskBox.exe",
+                ExePath: @"C:\Program Files\DeskBox\FeatherDesk.exe",
                 MruWidgetId: mruId,
                 Widgets:
                 [
@@ -402,10 +402,10 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
             Channel: "Direct",
             Enabled: true,
             InstanceScope: "ProdTest",
-            PipeName: "DeskBox_Shell_Ipc_ProdTest_S1",
-            ActivationEventName: "DeskBox_Activate_Event_ProdTest",
+            PipeName: "FeatherDesk_Shell_Ipc_ProdTest_S1",
+            ActivationEventName: "FeatherDesk_Activate_Event_ProdTest",
             PendingImportsDir: Path.Combine(_tempRoot, "pending-shell-imports"),
-            ExePath: @"C:\Program Files\DeskBox\DeskBox.exe",
+            ExePath: @"C:\Program Files\DeskBox\FeatherDesk.exe",
             MruWidgetId: null,
             Widgets: [],
             Strings: CreateSampleStrings(),
@@ -538,7 +538,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
             directDistribution,
             backend,
             _ => trustedSignature
-                ? new OfficialPackageSignatureCheckResult(true, 0, "Tianyu Zhu", "D3DD483E2BBF4C05E8AF10F5FA7626CFD3DC3092", string.Empty)
+                ? new OfficialPackageSignatureCheckResult(true, 0, "shawnlxuan", "D3DD483E2BBF4C05E8AF10F5FA7626CFD3DC3092", string.Empty)
                 : new OfficialPackageSignatureCheckResult(false, unchecked((int)0x800B0100), null, null, "unsigned"),
             DirectShellSparsePackageRegistrar.TryReadMsixIdentityVersion);
 
@@ -557,7 +557,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
         backend.Packages =
         [
             new RegisteredSparsePackageInfo(
-                "TianyuZhu.DeskBox.Shell_1.6.2.0_x64__abcdef",
+                "shawnlxuan.FeatherDesk.Shell_1.6.2.0_x64__abcdef",
                 new Version(1, 6, 2, 0),
                 appDir)
         ];
@@ -581,13 +581,13 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
         backend.Packages =
         [
             new RegisteredSparsePackageInfo(
-                "TianyuZhu.DeskBox.Shell_1.6.3.0_x64__abcdef",
+                "shawnlxuan.FeatherDesk.Shell_1.6.3.0_x64__abcdef",
                 new Version(1, 6, 3, 0),
                 appDir)
         ];
         SparsePackageReconcileResult disabled = await registrar.ReconcileAsync(enabled: false, appDir);
         Assert.Equal(SparsePackageReconcileStatus.DisabledRemoved, disabled.Status);
-        Assert.Equal(["TianyuZhu.DeskBox.Shell_1.6.3.0_x64__abcdef"], backend.RemovedPackageFullNames);
+        Assert.Equal(["shawnlxuan.FeatherDesk.Shell_1.6.3.0_x64__abcdef"], backend.RemovedPackageFullNames);
     }
 
     [Fact]
@@ -596,7 +596,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
         var sparseIdentityService = new AppDistributionService(
             AppDistributionChannel.Direct,
             isPackaged: true,
-            packageFullName: "TianyuZhu.DeskBox.Shell_1.6.3.0_x64__8wekyb3d8bbwe");
+            packageFullName: "shawnlxuan.FeatherDesk.Shell_1.6.3.0_x64__8wekyb3d8bbwe");
         Assert.True(sparseIdentityService.IsPackaged);
         Assert.False(sparseIdentityService.IsStorePackageIdentity);
         Assert.False(sparseIdentityService.IsMicrosoftStore);
@@ -606,16 +606,16 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
         var storeIdentityService = new AppDistributionService(
             AppDistributionChannel.Direct,
             isPackaged: true,
-            packageFullName: "D1FC332A.DeskBoxWidgets_1.6.3.0_x64__k9x1234567890");
+            packageFullName: "shawnlxuan.FeatherDesk_1.6.3.0_x64__k9x1234567890");
         Assert.True(storeIdentityService.IsStorePackageIdentity);
         Assert.IsType<StoreAppUpdateService>(AppUpdateServiceFactory.Create(storeIdentityService));
         Assert.IsType<StoreStartupService>(StartupServiceFactory.Create(storeIdentityService));
 
-        // ChannelCoexistenceService and DeskBox.Uninstall.iss only treat D1FC332A.DeskBoxWidgets as Store.
-        Assert.Equal("D1FC332A.DeskBoxWidgets", ChannelCoexistenceService.StorePackageIdentityName);
+        // ChannelCoexistenceService and DeskBox.Uninstall.iss only treat shawnlxuan.FeatherDesk as Store.
+        Assert.Equal("shawnlxuan.FeatherDesk", ChannelCoexistenceService.StorePackageIdentityName);
         string uninstallIss = File.ReadAllText(TestPaths.FromRepository("installer/DeskBox.Uninstall.iss"));
-        Assert.Contains("DeskBoxStorePackageIdentityName = 'D1FC332A.DeskBoxWidgets';", uninstallIss, StringComparison.Ordinal);
-        Assert.Contains("DeskBoxDirectShellSparsePackageIdentityName = 'TianyuZhu.DeskBox.Shell';", uninstallIss, StringComparison.Ordinal);
+        Assert.Contains("DeskBoxStorePackageIdentityName = 'shawnlxuan.FeatherDesk';", uninstallIss, StringComparison.Ordinal);
+        Assert.Contains("DeskBoxDirectShellSparsePackageIdentityName = 'shawnlxuan.FeatherDesk.Shell';", uninstallIss, StringComparison.Ordinal);
         Assert.Contains("RemoveDirectShellSparsePackage;", uninstallIss, StringComparison.Ordinal);
         Assert.Contains("CleanupDirectShellContextMenuState;", uninstallIss, StringComparison.Ordinal);
     }
@@ -642,7 +642,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
             Assert.Contains("0x" + clsid.Replace('-', '_'), rustExt, StringComparison.OrdinalIgnoreCase);
         }
 
-        // Direct Sparse template uses Direct CLSIDs, AllowExternalContent, disabled VFS/registry write virtualization, and ThumbnailProxy host (never DeskBox.exe!)
+        // Direct Sparse template uses Direct CLSIDs, AllowExternalContent, disabled VFS/registry write virtualization, and ThumbnailProxy host (never FeatherDesk.exe!)
         var sparseDoc = XDocument.Parse(sparseTemplate);
         Assert.NotNull(sparseDoc.Root);
         XNamespace foundationNs = "http://schemas.microsoft.com/appx/manifest/foundation/windows10";
@@ -659,16 +659,16 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
         Assert.Contains(ShellContextMenuConstants.DirectBackgroundMenuClsid, sparseTemplate, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(ShellContextMenuConstants.StoreItemMenuClsid, sparseTemplate, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(ShellContextMenuConstants.StoreBackgroundMenuClsid, sparseTemplate, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Name=\"TianyuZhu.DeskBox.Shell\"", sparseTemplate, StringComparison.Ordinal);
-        Assert.Contains("Publisher=\"CN=Tianyu Zhu, O=Tianyu Zhu, L=Wuhan, S=Hubei, C=CN\"", sparseTemplate, StringComparison.Ordinal);
+        Assert.Contains("Name=\"shawnlxuan.FeatherDesk.Shell\"", sparseTemplate, StringComparison.Ordinal);
+        Assert.Contains("Publisher=\"CN=shawnlxuan\"", sparseTemplate, StringComparison.Ordinal);
         Assert.Contains("<uap10:AllowExternalContent>true</uap10:AllowExternalContent>", sparseTemplate, StringComparison.Ordinal);
         Assert.Contains("Executable=\"DeskBox.ThumbnailProxy.exe\"", sparseTemplate, StringComparison.Ordinal);
         Assert.Contains("AppListEntry=\"none\"", sparseTemplate, StringComparison.Ordinal);
-        Assert.DoesNotContain("DeskBox.exe", sparseTemplate, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("FeatherDesk.exe", sparseTemplate, StringComparison.OrdinalIgnoreCase);
 
-        // Rust wakeup uses deskbox://shell-queue and never calls synchronous FlushFileBuffers on pipes
+        // Rust wakeup uses featherdesk://shell-queue and never calls synchronous FlushFileBuffers on pipes
         Assert.Contains(ShellContextMenuConstants.ShellQueueProtocolUri, rustExt, StringComparison.Ordinal);
-        Assert.DoesNotContain("deskbox://wakeup", rustExt, StringComparison.Ordinal);
+        Assert.DoesNotContain("featherdesk://wakeup", rustExt, StringComparison.Ordinal);
         string rustExtNonCommentLines = string.Join(
             '\n',
             rustExt.Split('\n').Where(static line => !line.TrimStart().StartsWith("//", StringComparison.Ordinal)));
@@ -681,7 +681,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
         Assert.Contains(ShellContextMenuConstants.StoreBackgroundMenuClsid, storeManifest, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(ShellContextMenuConstants.DirectItemMenuClsid, storeManifest, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(ShellContextMenuConstants.DirectBackgroundMenuClsid, storeManifest, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Name=\"D1FC332A.DeskBoxWidgets\"", storeManifest, StringComparison.Ordinal);
+        Assert.Contains("Name=\"shawnlxuan.FeatherDesk\"", storeManifest, StringComparison.Ordinal);
         Assert.Contains("Publisher=\"CN=3B75AA4A-2433-4F71-9CC1-B644B26F474A\"", storeManifest, StringComparison.Ordinal);
         Assert.Contains("<PublisherDisplayName>朱天雨</PublisherDisplayName>", storeManifest, StringComparison.Ordinal);
     }
@@ -771,7 +771,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
     [Fact]
     public async Task CrossAdminSparseUninstall_EnumeratesFindUsersAndCleansUpPerUserWhenRemoveForAllUsersFails()
     {
-        const string fullName = "TianyuZhu.DeskBox.Shell_1.6.3.0_x64__abcdef";
+        const string fullName = "shawnlxuan.FeatherDesk.Shell_1.6.3.0_x64__abcdef";
         const string packageName = ShellContextMenuConstants.DirectSparsePackageIdentityName;
 
         var fakeUninstall = new FakeSparsePackageUninstallBackend
@@ -827,7 +827,7 @@ public sealed class ShellContextMenuAndSparseMsixTests : IDisposable
             $"""
             <?xml version="1.0" encoding="utf-8"?>
             <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">
-              <Identity Name="TianyuZhu.DeskBox.Shell" Publisher="CN=Tianyu Zhu, O=Tianyu Zhu, L=Wuhan, S=Hubei, C=CN" Version="{fourPartVersion}" ProcessorArchitecture="x64" />
+              <Identity Name="shawnlxuan.FeatherDesk.Shell" Publisher="CN=shawnlxuan" Version="{fourPartVersion}" ProcessorArchitecture="x64" />
             </Package>
             """);
     }

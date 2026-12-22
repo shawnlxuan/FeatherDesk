@@ -84,7 +84,7 @@ begin
   Entries.Sorted := True;
 
   if not LoadStringsFromFile(ManifestPath, RawLines) then
-    RaiseException('DeskBox could not read install manifest: ' + ManifestPath);
+    RaiseException('FeatherDesk could not read install manifest: ' + ManifestPath);
 
   for Index := 0 to GetArrayLength(RawLines) - 1 do
   begin
@@ -138,7 +138,7 @@ var
   FailedSummary: string;
 begin
   if not LoadStringsFromFile(CandidateManifestPath, RawLines) then
-    RaiseException('DeskBox could not read cleanup manifest: ' + CandidateManifestPath);
+    RaiseException('FeatherDesk could not read cleanup manifest: ' + CandidateManifestPath);
 
   FailedCount := 0;
   FailedSummary := '';
@@ -156,14 +156,14 @@ begin
 
       if not NormalizeDeskBoxManifestEntry(RawTrimmed, Normalized) then
       begin
-        Log('Ignoring unsafe DeskBox install manifest entry: ' + RawTrimmed);
+        Log('Ignoring unsafe FeatherDesk install manifest entry: ' + RawTrimmed);
         Continue;
       end;
 
       CandidateFullPath := AddBackslash(RootPath) + Normalized;
       if not IsDirectoryWithinRoot(ExtractFileDir(CandidateFullPath), RootPath) then
       begin
-        Log('Ignoring out-of-root DeskBox install manifest entry: ' + RawTrimmed);
+        Log('Ignoring out-of-root FeatherDesk install manifest entry: ' + RawTrimmed);
         Continue;
       end;
 
@@ -185,7 +185,7 @@ begin
 
       if DeleteFile(CandidateFullPath) or (not FileExists(CandidateFullPath)) then
       begin
-        Log('Removed stale DeskBox install file: ' + Normalized);
+        Log('Removed stale FeatherDesk install file: ' + Normalized);
         PruneEmptyParentDirectories(ExtractFileDir(CandidateFullPath), RootPath);
       end
       else
@@ -203,7 +203,7 @@ begin
 
   if FailedCount > 0 then
     RaiseException(Format(
-      'DeskBox install cleanup could not remove %d stale file(s): %s', [FailedCount, FailedSummary]));
+      'FeatherDesk install cleanup could not remove %d stale file(s): %s', [FailedCount, FailedSummary]));
 end;
 
 procedure RunDeskBoxInstallCleanup(
@@ -218,38 +218,38 @@ var
 begin
   NormalizedRoot := NormalizeDirPath(InstallRoot);
   if (NormalizedRoot = '') or (not DirExists(NormalizedRoot)) then
-    RaiseException('The DeskBox install root does not exist: ' + InstallRoot);
+    RaiseException('The FeatherDesk install root does not exist: ' + InstallRoot);
 
   DriveRoot := NormalizeDirPath(ExtractFileDrive(NormalizedRoot));
   if (DriveRoot <> '') and (CompareText(NormalizedRoot, DriveRoot) = 0) then
     RaiseException('Refusing to clean a volume root: ' + NormalizedRoot);
 
   if not FileExists(AddBackslash(NormalizedRoot) + DeskBoxLegacyExeName) then
-    RaiseException('The selected install root does not contain DeskBox.exe: ' + NormalizedRoot);
+    RaiseException('The selected install root does not contain FeatherDesk.exe: ' + NormalizedRoot);
 
   if (Trim(CurrentManifestPath) = '') or (not FileExists(CurrentManifestPath)) then
-    RaiseException('The current DeskBox install manifest is missing: ' + CurrentManifestPath);
+    RaiseException('The current FeatherDesk install manifest is missing: ' + CurrentManifestPath);
 
   CurrentEntries := TStringList.Create;
   try
     ReadNormalizedDeskBoxManifestEntries(NormalizedRoot, CurrentManifestPath, CurrentEntries);
-    if CurrentEntries.IndexOf('DeskBox.exe') < 0 then
-      RaiseException('The current DeskBox install manifest is invalid because ''DeskBox.exe'' is missing.');
+    if CurrentEntries.IndexOf('FeatherDesk.exe') < 0 then
+      RaiseException('The current FeatherDesk install manifest is invalid because ''FeatherDesk.exe'' is missing.');
     if CurrentEntries.IndexOf('DeskBox.InstallManifest.txt') < 0 then
-      RaiseException('The current DeskBox install manifest is invalid because ''DeskBox.InstallManifest.txt'' is missing.');
+      RaiseException('The current FeatherDesk install manifest is invalid because ''DeskBox.InstallManifest.txt'' is missing.');
 
     if (Trim(LegacyManifestPath) = '') or (not FileExists(LegacyManifestPath)) then
-      RaiseException('The DeskBox legacy install manifest is missing: ' + LegacyManifestPath);
+      RaiseException('The FeatherDesk legacy install manifest is missing: ' + LegacyManifestPath);
 
     if (Trim(PreviousManifestPath) <> '') and FileExists(PreviousManifestPath) then
     begin
       RemoveStaleDeskBoxInstallEntries(NormalizedRoot, PreviousManifestPath, CurrentEntries);
-      Log('DeskBox install cleanup completed using the previous manifest.');
+      Log('FeatherDesk install cleanup completed using the previous manifest.');
     end
     else
     begin
       RemoveStaleDeskBoxInstallEntries(NormalizedRoot, LegacyManifestPath, CurrentEntries);
-      Log('DeskBox legacy bundled-runtime cleanup completed using the exact compatibility manifest.');
+      Log('FeatherDesk legacy bundled-runtime cleanup completed using the exact compatibility manifest.');
     end;
   finally
     CurrentEntries.Free;
@@ -266,16 +266,16 @@ begin
   begin
     if not PreExistingInstallDirDetected then
     begin
-      Log('DeskBox first-install path detected; stale install cleanup skipped.');
+      Log('FeatherDesk first-install path detected; stale install cleanup skipped.');
       Exit;
     end;
-    Log('Pre-existing DeskBox install directory detected at wizard target; running stale install cleanup.');
+    Log('Pre-existing FeatherDesk install directory detected at wizard target; running stale install cleanup.');
   end;
 
-  ExtractTemporaryFile('DeskBox.LegacyBundledRuntimeFiles.txt');
+  ExtractTemporaryFile('FeatherDesk.LegacyBundledRuntimeFiles.txt');
 
   CurrentManifestPath := ExpandConstant('{tmp}\DeskBox.InstallManifest.current.txt');
-  LegacyManifestPath := ExpandConstant('{tmp}\DeskBox.LegacyBundledRuntimeFiles.txt');
+  LegacyManifestPath := ExpandConstant('{tmp}\FeatherDesk.LegacyBundledRuntimeFiles.txt');
   PreviousManifestPath := AddBackslash(WizardDirValue) + 'DeskBox.InstallManifest.txt';
 
   RunDeskBoxInstallCleanup(
@@ -284,7 +284,7 @@ begin
     LegacyManifestPath,
     PreviousManifestPath);
 
-  Log('DeskBox stale install-file cleanup completed successfully.');
+  Log('FeatherDesk stale install-file cleanup completed successfully.');
 end;
 #endif
 
@@ -299,9 +299,9 @@ begin
      (Pos('RUNASADMIN', Uppercase(Value)) > 0) then
   begin
     if RegDeleteValue(RootKey, DeskBoxAppCompatLayersKey, ExePath) then
-      Log('DeskBox installer removed AppCompat RUNASADMIN value: ' + ExePath)
+      Log('FeatherDesk installer removed AppCompat RUNASADMIN value: ' + ExePath)
     else
-      Log('DeskBox installer could not remove AppCompat value: ' + ExePath);
+      Log('FeatherDesk installer could not remove AppCompat value: ' + ExePath);
   end;
 end;
 
@@ -310,13 +310,13 @@ var
   ExePath: string;
 begin
   ExePath := AddBackslash(NormalizeDirPath(InstallPath)) + DeskBoxLegacyExeName;
-  DeleteAppCompatLayerValue(HKEY_CURRENT_USER, AddBackslash(NormalizeDirPath(InstallPath)) + 'DeskBox.Settings.exe');
+  DeleteAppCompatLayerValue(HKEY_CURRENT_USER, AddBackslash(NormalizeDirPath(InstallPath)) + 'FeatherDesk.Settings.exe');
   DeleteAppCompatLayerValue(HKEY_CURRENT_USER, ExePath);
 
   if IsAdminInstallMode then
   begin
     DeleteAppCompatLayerValue(HKEY_LOCAL_MACHINE, ExePath);
-    DeleteAppCompatLayerValue(HKEY_LOCAL_MACHINE, AddBackslash(NormalizeDirPath(InstallPath)) + 'DeskBox.Settings.exe');
+    DeleteAppCompatLayerValue(HKEY_LOCAL_MACHINE, AddBackslash(NormalizeDirPath(InstallPath)) + 'FeatherDesk.Settings.exe');
   end;
 end;
 
@@ -353,7 +353,7 @@ begin
   end;
   if AutomaticUpdate and (not CanUpgradeDeskBoxInPlace(WizardDirValue)) then
   begin
-    Log('DeskBox installation changed during automatic update.');
+    Log('FeatherDesk installation changed during automatic update.');
     Result := SetupMessage(msgSetupAborted);
     Exit;
   end;
@@ -374,17 +374,17 @@ begin
     PreExistingInstallDirDetected or
     (PendingPerUserMigrationSourcePath <> '');
 
-  // Close the DeskBox process belonging to the target install directory, any
+  // Close the FeatherDesk process belonging to the target install directory, any
   // per-user source install being migrated to Program Files, and any unregistered
-  // DeskBox.exe holding the single-instance mutex.
+  // FeatherDesk.exe holding the single-instance mutex.
   if not StopDeskBoxProcessesAtPath(WizardDirValue) then
-    Log('DeskBox path-scoped shutdown incomplete; checking image availability.');
+    Log('FeatherDesk path-scoped shutdown incomplete; checking image availability.');
 
   if (PendingPerUserMigrationSourcePath <> '') and
      (not SameInstallPath(PendingPerUserMigrationSourcePath, WizardDirValue)) then
   begin
     if not StopDeskBoxProcessesAtPath(PendingPerUserMigrationSourcePath) then
-      Log('DeskBox migration-source process shutdown failed for: ' + PendingPerUserMigrationSourcePath);
+      Log('FeatherDesk migration-source process shutdown failed for: ' + PendingPerUserMigrationSourcePath);
   end;
 
   for Index := 0 to GetArrayLength(RunningUnregisteredProcessPaths) - 1 do
@@ -394,7 +394,7 @@ begin
     begin
       StoppedAnyProcess := True;
       if not StopDeskBoxProcessesAtPath(UnregisteredPath) then
-        Log('DeskBox unregistered process shutdown failed for: ' + UnregisteredPath);
+        Log('FeatherDesk unregistered process shutdown failed for: ' + UnregisteredPath);
     end;
   end;
 
@@ -421,7 +421,7 @@ begin
   begin
     PendingPerUserMigrationAutoStart := DetectPerUserAutoStartForPath(PendingPerUserMigrationSourcePath);
     if PendingPerUserMigrationAutoStart then
-      Log('DeskBox detected active autostart on the per-user install and will restore it after migration.');
+      Log('FeatherDesk detected active autostart on the per-user install and will restore it after migration.');
     if not MigrateOutOldPerUserInstallation(PendingPerUserMigrationSourcePath, MigrationError) then
     begin
       Result := MigrationError;
@@ -441,7 +441,7 @@ begin
     CleanupInstallAppCompatFlags(PendingPerUserMigrationSourcePath);
   end;
 
-  // DeskBox must continue to run at normal user integrity so Explorer drag and
+  // FeatherDesk must continue to run at normal user integrity so Explorer drag and
   // drop remains available after an upgrade from older Program Files builds.
   CleanupInstallAppCompatFlags(WizardDirValue);
 

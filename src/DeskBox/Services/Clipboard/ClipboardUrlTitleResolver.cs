@@ -253,7 +253,7 @@ internal static partial class ClipboardUrlTitleResolver
         for (int hop = 0; ; hop++)
         {
             using var req = new HttpRequestMessage(HttpMethod.Get, currentUri);
-            req.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) DeskBox/1.0");
+            req.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FeatherDesk/1.0");
             req.Headers.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml;q=0.9,*/*;q=0.1");
 
             HttpResponseMessage resp = await s_safeTitleHttpClient.Value

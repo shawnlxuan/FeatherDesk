@@ -836,7 +836,7 @@ public sealed partial class GlanceImageService
             AutomaticDecompression = DecompressionMethods.All
         };
         var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("DeskBox/1.4.8 (https://deskbox.fun)");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherDesk/1.4.8 (https://github.com/shawnlxuan/FeatherDesk)");
         return client;
     }
 

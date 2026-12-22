@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $guard = Join-Path $PSScriptRoot 'Assert-DeskBoxRetailContent.ps1'
 $valid = @(
-    'DeskBox.exe', 'DeskBox.ThumbnailProxy.exe', 'DeskBox.UIAccess.exe',
+    'FeatherDesk.exe', 'DeskBox.ThumbnailProxy.exe', 'DeskBox.UIAccess.exe',
     'DeskBox.Updater.exe', 'DeskBox.Shell.msix', 'deskbox_native.dll',
     'Assets/WebP-NOTICES.txt', 'zh-CN/Microsoft.ui.xaml.dll.mui',
     'assets/TestHostIcon.png', 'assets/DeskBox.TestsOverview.png'

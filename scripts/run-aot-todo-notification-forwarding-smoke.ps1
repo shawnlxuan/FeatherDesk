@@ -33,7 +33,7 @@ $evidenceRoot = Join-Path `
     $repoRoot `
     ".artifacts\aot-todo-notification-forwarding-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-todo-notification-forwarding-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.TodoNotificationForwardingSmoke.v1"
 $primaryPhases = @(
@@ -108,7 +108,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -504,7 +504,7 @@ $settings | ConvertTo-Json -Depth 16 |
 
 $productionBefore = Get-DirectoryStateFingerprint -Path $productionDataRoot
 $previewExecutablePath = [System.IO.Path]::GetFullPath(
-    (Join-Path ([string]$auditSummary.publishDirectory) "DeskBox.exe"))
+    (Join-Path ([string]$auditSummary.publishDirectory) "FeatherDesk.exe"))
 $runSucceeded = $false
 $previewRootCleaned = $false
 $phaseRuns = [System.Collections.Generic.List[object]]::new()
@@ -557,7 +557,7 @@ try {
         throw "Typed envelope, corruption, UserInput, or postflight evidence changed."
     }
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     $forbiddenLogLines = @(
         Get-Content -LiteralPath $runtimeLogPath |
             Where-Object {
@@ -597,8 +597,8 @@ try {
         -LiteralPath $settingsPath `
         -Destination (Join-Path $archiveRoot "preview-settings.json")
     Copy-Item `
-        -LiteralPath (Join-Path $DataRoot "DeskBox.log") `
-        -Destination (Join-Path $archiveRoot "DeskBox.log")
+        -LiteralPath (Join-Path $DataRoot "FeatherDesk.log") `
+        -Destination (Join-Path $archiveRoot "FeatherDesk.log")
 
     Assert-OwnedRootAndRemove -Root $DataRoot
     $previewRootCleaned = -not (Test-Path -LiteralPath $DataRoot)

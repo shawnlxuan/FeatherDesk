@@ -63,7 +63,7 @@ internal sealed partial class TrayContextMenuWindow : Window
 
     private TrayContextMenuWindow()
     {
-        Title = "DeskBox Tray Menu Anchor";
+        Title = "FeatherDesk Tray Menu Anchor";
 
         WindowHandle = WindowNative.GetWindowHandle(this);
         WindowId windowId = Win32Interop.GetWindowIdFromWindow(WindowHandle);

@@ -15,7 +15,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $project=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$exe=Join-Path $project "src/DeskBox/bin/$BuildFolder/DeskBox.exe"
+$exe=Join-Path $project "src/DeskBox/bin/$BuildFolder/FeatherDesk.exe"
 $tests=Join-Path $project "tests/DeskBox.Tests/bin/$BuildFolder/DeskBox.Tests.dll"
 if (!$Replay) {
     $perTurn=if ($Quality) {8} else {4}

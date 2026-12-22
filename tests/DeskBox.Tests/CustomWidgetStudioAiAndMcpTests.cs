@@ -353,11 +353,11 @@ public sealed class CustomWidgetStudioAiAndMcpTests
     {
         string dshYaml = CustomWidgetAgentConnectorService.BuildMcpSnippet(
             McpConfigFormat.DeepSeekHarnessYaml,
-            exePathOverride: @"C:\Tools\DeskBox\DeskBox.exe",
+            exePathOverride: @"C:\Tools\DeskBox\FeatherDesk.exe",
             isPackagedOverride: false);
         Assert.Contains("\"@deepseek-ai/dsh-mcp-client\":", dshYaml, StringComparison.Ordinal);
         Assert.Contains("transport: stdio", dshYaml, StringComparison.Ordinal);
-        Assert.Contains("C:\\\\Tools\\\\DeskBox\\\\DeskBox.exe", dshYaml, StringComparison.Ordinal);
+        Assert.Contains("C:\\\\Tools\\\\DeskBox\\\\FeatherDesk.exe", dshYaml, StringComparison.Ordinal);
 
         string pipeName = $"DeskBox.AgentBridge.Phase2Test.{Guid.NewGuid():N}";
         await using var bridge = new DeskBoxAgentBridgeServer(

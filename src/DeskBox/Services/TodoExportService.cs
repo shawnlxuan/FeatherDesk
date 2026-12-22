@@ -273,7 +273,7 @@ public static class TodoExportService
         string prefix = SanitizeFileSegment(localizationService.T("Todo.Export.FilePrefix"));
         if (string.IsNullOrWhiteSpace(prefix))
         {
-            prefix = "DeskBox_Todo";
+            prefix = "FeatherDesk_Todo";
         }
 
         DateTime localNow = now.ToLocalTime().DateTime;

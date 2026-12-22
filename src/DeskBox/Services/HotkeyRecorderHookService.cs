@@ -148,7 +148,7 @@ internal sealed class HotkeyRecorderHookService : IDisposable
             thread = new Thread(() => HookThreadMain(ready, generation))
             {
                 IsBackground = true,
-                Name = "DeskBox.HotkeyRecorderHook"
+                Name = "FeatherDesk.HotkeyRecorderHook"
             };
             _thread = thread;
         }

@@ -166,7 +166,7 @@ internal sealed class NativeTrayIconHost : IDisposable
     private IntPtr _iconHandle;
     private string? _iconPath;
     private uint _loadedIconDpi;
-    private string _toolTipText = "DeskBox";
+    private string _toolTipText = "FeatherDesk";
     private Guid _configuredGuid;
     private bool _usesGuidIdentity = true;
     private bool _isCreated;
@@ -174,7 +174,7 @@ internal sealed class NativeTrayIconHost : IDisposable
     private uint _notifyIconVersion;
     private bool _disposed;
 
-    public NativeTrayIconHost(string windowTitle = "DeskBox Tray Host")
+    public NativeTrayIconHost(string windowTitle = "FeatherDesk Tray Host")
     {
         EnsureWindowClassRegistered();
         _configuredGuid = ComputeDeterministicIconGuid(Environment.ProcessPath);
@@ -225,7 +225,7 @@ internal sealed class NativeTrayIconHost : IDisposable
             : Path.GetFullPath(processPath.Trim()).ToUpperInvariant();
 
         Span<byte> hash = stackalloc byte[32];
-        byte[] input = Encoding.UTF8.GetBytes("DeskBox.TrayIcon.v1:" + normalized);
+        byte[] input = Encoding.UTF8.GetBytes("FeatherDesk.TrayIcon.v1:" + normalized);
         SHA256.HashData(input, hash);
 
         Span<byte> guidBytes = stackalloc byte[16];
@@ -236,7 +236,7 @@ internal sealed class NativeTrayIconHost : IDisposable
         return new Guid(guidBytes);
     }
 
-    public static IntPtr CreateTransientOwnerWindow(string title = "DeskBox Picker Host")
+    public static IntPtr CreateTransientOwnerWindow(string title = "FeatherDesk Picker Host")
     {
         EnsureWindowClassRegistered();
         return CreateTopLevelHostWindow(title);
@@ -697,7 +697,7 @@ internal sealed class NativeTrayIconHost : IDisposable
 
     private static unsafe IntPtr ExtractEmbeddedBrandIcon(int size)
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+        string path = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         int result = ShellIconNativeMethods.SHDefExtractIcon(path, 0, 0, out IntPtr icon, null, (uint)size);
         if (result == 0) return icon;
         if (icon != IntPtr.Zero) _ = DestroyIcon(icon);

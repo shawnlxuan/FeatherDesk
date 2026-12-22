@@ -1,13 +1,13 @@
 ﻿[Code]
 const
-  DeskBoxProductAppId = '{5E052824-3456-427E-9759-3BCAE078A1D3}';
-  DeskBoxLegacyExeName = 'DeskBox.exe';
-  DeskBoxUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{5E052824-3456-427E-9759-3BCAE078A1D3}_is1';
-  DeskBoxWowUninstallKey = 'Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{5E052824-3456-427E-9759-3BCAE078A1D3}_is1';
-  DeskBoxInstallStateKey = 'Software\DeskBox\DirectInstall';
+  DeskBoxProductAppId = '{F857D4E8-30C3-4204-B366-E1A67B7429FB}';
+  DeskBoxLegacyExeName = 'FeatherDesk.exe';
+  DeskBoxUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1';
+  DeskBoxWowUninstallKey = 'Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1';
+  DeskBoxInstallStateKey = 'Software\FeatherDesk\DirectInstall';
   DeskBoxInstallStartupRunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
   DeskBoxInstallWowStartupRunKey = 'Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run';
-  DeskBoxInstallStartupTaskPrefix = 'DeskBox User Startup';
+  DeskBoxInstallStartupTaskPrefix = 'FeatherDesk User Startup';
   DeskBoxProcessTerminateAccess = $0001;
   DeskBoxProcessQueryLimitedInfoAccess = $1000;
   DeskBoxProcessSynchronizeAccess = $00100000;
@@ -81,7 +81,7 @@ begin
     try
       TrimmedPath := ExpandConstant(TrimmedPath);
     except
-      Log('DeskBox preserved literal brace path without constant expansion: ' + TrimmedPath);
+      Log('FeatherDesk preserved literal brace path without constant expansion: ' + TrimmedPath);
     end;
   end;
 
@@ -214,7 +214,7 @@ function IsManagedDeskBoxProcessName(FileName: string): Boolean;
 begin
   Result :=
     (CompareText(FileName, DeskBoxLegacyExeName) = 0) or
-    (CompareText(FileName, 'DeskBox.Settings.exe') = 0) or
+    (CompareText(FileName, 'FeatherDesk.Settings.exe') = 0) or
     (CompareText(FileName, 'DeskBox.ThumbnailProxy.exe') = 0) or
     (CompareText(FileName, 'DeskBox.UIAccess.exe') = 0) or
     (CompareText(FileName, 'RestartAgent.exe') = 0);
@@ -241,7 +241,7 @@ begin
     DirExists(NormalizedPath) and
     (IsDeskBoxInstallPath(NormalizedPath) or
      FileExists(AddBackslash(NormalizedPath) + 'DeskBox.Updater.exe') or
-     FileExists(AddBackslash(NormalizedPath) + 'DeskBox.runtimeconfig.json'));
+     FileExists(AddBackslash(NormalizedPath) + 'FeatherDesk.runtimeconfig.json'));
 end;
 
 function GetUsersRootPath: string;
@@ -389,7 +389,7 @@ begin
     Exit;
   end;
 
-  // Exclude temporary directories and DeskBox self-update staging folders.
+  // Exclude temporary directories and FeatherDesk self-update staging folders.
   TempRoot := NormalizeDirPath(ExpandConstant('{%TEMP}'));
   if (TempRoot <> '') and IsDirectoryWithinRoot(NormalizedPath, TempRoot) then
   begin
@@ -466,7 +466,7 @@ begin
   if ExistingInstallPath = '' then
     ExistingInstallPath := NormalizedPath;
 
-  Log('DeskBox install candidate detected from ' + Source + ': ' + NormalizedPath);
+  Log('FeatherDesk install candidate detected from ' + Source + ': ' + NormalizedPath);
 end;
 
 procedure AddHeuristicInstallCandidate(Path: string; Source: string; RequireExecutable: Boolean);
@@ -479,7 +479,7 @@ begin
 
   if IsExcludedHeuristicInstallPath(NormalizedPath) then
   begin
-    Log('DeskBox ignored excluded heuristic install candidate from ' + Source + ': ' + NormalizedPath);
+    Log('FeatherDesk ignored excluded heuristic install candidate from ' + Source + ': ' + NormalizedPath);
     Exit;
   end;
 
@@ -501,7 +501,7 @@ var
   ExecutablePath: string;
 begin
   CommandValue := '';
-  if not RegQueryStringValue(RootKey, KeyName, 'DeskBox', CommandValue) then
+  if not RegQueryStringValue(RootKey, KeyName, 'FeatherDesk', CommandValue) then
     Exit;
 
   ExecutablePath := ExtractExecutablePath(CommandValue);
@@ -608,7 +608,7 @@ begin
     TargetPath := Trim(Format('%s', [ShortcutObject.TargetPath]));
     Result := TargetPath <> '';
   except
-    Log('DeskBox could not inspect shortcut: ' + ShortcutPath);
+    Log('FeatherDesk could not inspect shortcut: ' + ShortcutPath);
   end;
 end;
 
@@ -669,7 +669,7 @@ begin
     begin
       AddRegistryInstallCandidate(HKEY_USERS, Sid + '\' + DeskBoxUninstallKey, 'HKU ' + Sid + ' uninstall');
       AddRegistryInstallCandidate(HKEY_USERS, Sid + '\' + DeskBoxWowUninstallKey, 'HKU ' + Sid + ' 32-bit uninstall');
-      AddRegistryInstallCandidate(HKEY_USERS, Sid + '\' + DeskBoxInstallStateKey, 'HKU ' + Sid + ' DeskBox install state');
+      AddRegistryInstallCandidate(HKEY_USERS, Sid + '\' + DeskBoxInstallStateKey, 'HKU ' + Sid + ' FeatherDesk install state');
       AddStartupRunInstallCandidate(HKEY_USERS, Sid + '\' + DeskBoxInstallStartupRunKey, 'HKU ' + Sid + ' Run startup');
     end;
   end;
@@ -736,7 +736,7 @@ begin
       end;
     end;
   except
-    Log('DeskBox startup scheduled tasks could not be inspected during install discovery.');
+    Log('FeatherDesk startup scheduled tasks could not be inspected during install discovery.');
   end;
 end;
 
@@ -762,18 +762,18 @@ begin
         begin
           ProfileRoot := AddBackslash(UsersRoot) + FindRec.Name;
           AddHeuristicInstallCandidate(
-            ProfileRoot + '\AppData\Local\Programs\DeskBox',
+            ProfileRoot + '\AppData\Local\Programs\FeatherDesk',
             'user profile default path (' + FindRec.Name + ')',
             True);
           AddHeuristicInstallCandidate(
-            ProfileRoot + '\AppData\Local\DeskBox',
+            ProfileRoot + '\AppData\Local\FeatherDesk',
             'user profile legacy path (' + FindRec.Name + ')',
             True);
-          AddHeuristicShortcutInstallCandidate(ProfileRoot + '\Desktop\DeskBox.lnk');
+          AddHeuristicShortcutInstallCandidate(ProfileRoot + '\Desktop\FeatherDesk.lnk');
           AddHeuristicShortcutInstallCandidate(
-            ProfileRoot + '\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\DeskBox.lnk');
+            ProfileRoot + '\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\FeatherDesk.lnk');
           AddHeuristicShortcutInstallCandidate(
-            ProfileRoot + '\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DeskBox.lnk');
+            ProfileRoot + '\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\FeatherDesk.lnk');
         end;
       until not FindNext(FindRec);
     finally
@@ -794,10 +794,10 @@ begin
      HasLoadedUserHiveRegistrationForPath(NormalizedPath) or
      FileExists(AddBackslash(NormalizedPath) + 'unins000.dat') or
      FileExists(AddBackslash(NormalizedPath) + 'unins000.exe') or
-     SameInstallPath(NormalizedPath, ExpandConstant('{commonpf}\DeskBox')) or
-     SameInstallPath(NormalizedPath, ExpandConstant('{commonpf32}\DeskBox')) or
-     SameInstallPath(NormalizedPath, ExpandConstant('{localappdata}\Programs\DeskBox')) or
-     SameInstallPath(NormalizedPath, ExpandConstant('{localappdata}\DeskBox')));
+     SameInstallPath(NormalizedPath, ExpandConstant('{commonpf}\FeatherDesk')) or
+     SameInstallPath(NormalizedPath, ExpandConstant('{commonpf32}\FeatherDesk')) or
+     SameInstallPath(NormalizedPath, ExpandConstant('{localappdata}\Programs\FeatherDesk')) or
+     SameInstallPath(NormalizedPath, ExpandConstant('{localappdata}\FeatherDesk')));
 end;
 
 procedure AddRunningUnregisteredProcessPath(CandidatePath: string; Source: string);
@@ -819,7 +819,7 @@ begin
 
   SetArrayLength(RunningUnregisteredProcessPaths, Count + 1);
   RunningUnregisteredProcessPaths[Count] := NormalizedPath;
-  Log('DeskBox unregistered running process queued for pre-install shutdown from ' + Source + ': ' + NormalizedPath);
+  Log('FeatherDesk unregistered running process queued for pre-install shutdown from ' + Source + ': ' + NormalizedPath);
 end;
 
 procedure AddRunningExecutableCandidate(RawExecutablePath: string; Source: string);
@@ -835,7 +835,7 @@ begin
   CandidateDir := NormalizeDirPath(ExtractFileDir(ExecutablePath));
   if IsExcludedHeuristicInstallPath(CandidateDir) then
   begin
-    Log('DeskBox ignored excluded running process from ' + Source + ': ' + CandidateDir);
+    Log('FeatherDesk ignored excluded running process from ' + Source + ': ' + CandidateDir);
     Exit;
   end;
 
@@ -876,7 +876,7 @@ begin
       Continue;
 
     if TryQueryProcessExecutablePath(Pid, ExecutablePath) then
-      AddRunningExecutableCandidate(ExecutablePath, 'running DeskBox.exe process (Win32)');
+      AddRunningExecutableCandidate(ExecutablePath, 'running FeatherDesk.exe process (Win32)');
   end;
 end;
 
@@ -899,7 +899,7 @@ begin
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Service := Locator.ConnectServer('.', 'root\cimv2');
-    Processes := Service.ExecQuery('SELECT ExecutablePath FROM Win32_Process WHERE Name = ''DeskBox.exe''');
+    Processes := Service.ExecQuery('SELECT ExecutablePath FROM Win32_Process WHERE Name = ''FeatherDesk.exe''');
     Count := Processes.Count;
     for Index := 0 to Count - 1 do
     begin
@@ -908,11 +908,11 @@ begin
       if (not VarIsNull(ExecutablePathValue)) and (not VarIsEmpty(ExecutablePathValue)) then
       begin
         ExecutablePath := ExecutablePathValue;
-        AddRunningExecutableCandidate(ExecutablePath, 'running DeskBox.exe process');
+        AddRunningExecutableCandidate(ExecutablePath, 'running FeatherDesk.exe process');
       end;
     end;
   except
-    Log('DeskBox WMI running-process fallback failed (' + GetExceptionMessage + ').');
+    Log('FeatherDesk WMI running-process fallback failed (' + GetExceptionMessage + ').');
   end;
 end;
 
@@ -927,21 +927,21 @@ begin
   AddRegistryInstallCandidate(HKEY_CURRENT_USER, DeskBoxWowUninstallKey, 'HKCU 32-bit uninstall');
   AddRegistryInstallCandidate(HKEY_LOCAL_MACHINE, DeskBoxUninstallKey, 'HKLM uninstall');
   AddRegistryInstallCandidate(HKEY_LOCAL_MACHINE, DeskBoxWowUninstallKey, 'HKLM 32-bit uninstall');
-  AddRegistryInstallCandidate(HKEY_CURRENT_USER, DeskBoxInstallStateKey, 'HKCU DeskBox install state');
-  AddRegistryInstallCandidate(HKEY_LOCAL_MACHINE, DeskBoxInstallStateKey, 'HKLM DeskBox install state');
+  AddRegistryInstallCandidate(HKEY_CURRENT_USER, DeskBoxInstallStateKey, 'HKCU FeatherDesk install state');
+  AddRegistryInstallCandidate(HKEY_LOCAL_MACHINE, DeskBoxInstallStateKey, 'HKLM FeatherDesk install state');
 
-  AddInstallCandidate(ExpandConstant('{localappdata}\Programs\DeskBox'), 'current default path', True);
-  AddInstallCandidate(ExpandConstant('{localappdata}\DeskBox'), 'legacy user path', True);
-  AddInstallCandidate(ExpandConstant('{commonpf}\DeskBox'), 'default Program Files path', True);
-  AddInstallCandidate(ExpandConstant('{commonpf32}\DeskBox'), 'default Program Files (x86) path', True);
+  AddInstallCandidate(ExpandConstant('{localappdata}\Programs\FeatherDesk'), 'current default path', True);
+  AddInstallCandidate(ExpandConstant('{localappdata}\FeatherDesk'), 'legacy user path', True);
+  AddInstallCandidate(ExpandConstant('{commonpf}\FeatherDesk'), 'default Program Files path', True);
+  AddInstallCandidate(ExpandConstant('{commonpf32}\FeatherDesk'), 'default Program Files (x86) path', True);
 
-  AddShortcutInstallCandidate(ExpandConstant('{userprograms}\DeskBox.lnk'));
-  AddShortcutInstallCandidate(ExpandConstant('{commonprograms}\DeskBox.lnk'));
-  AddShortcutInstallCandidate(ExpandConstant('{userdesktop}\DeskBox.lnk'));
-  AddShortcutInstallCandidate(ExpandConstant('{commondesktop}\DeskBox.lnk'));
-  AddShortcutInstallCandidate(ExpandConstant('{userstartup}\DeskBox.lnk'));
-  AddShortcutInstallCandidate(ExpandConstant('{commonstartup}\DeskBox.lnk'));
-  AddShortcutInstallCandidate(ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\DeskBox.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{userprograms}\FeatherDesk.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{commonprograms}\FeatherDesk.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{userdesktop}\FeatherDesk.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{commondesktop}\FeatherDesk.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{userstartup}\FeatherDesk.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{commonstartup}\FeatherDesk.lnk'));
+  AddShortcutInstallCandidate(ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\FeatherDesk.lnk'));
 
   AddStartupRunInstallCandidate(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'HKCU Run startup');
   AddStartupRunInstallCandidate(HKEY_LOCAL_MACHINE, DeskBoxInstallStartupRunKey, 'HKLM Run startup');
@@ -985,7 +985,7 @@ begin
   if DirectInstallUpgrade and (ExistingInstallPath <> '') then
     Result := ExistingInstallPath
   else
-    Result := ExpandConstant('{autopf}\DeskBox');
+    Result := ExpandConstant('{autopf}\FeatherDesk');
 end;
 
 function GetInstallScopeName(Param: string): string;
@@ -1175,19 +1175,19 @@ begin
   InstallPath := NormalizeDirPath(InstallPath);
   if (InstallPath = '') or IsOtherUserProfileInstallPath(InstallPath) then Exit;
 
-  if RegQueryStringValue(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'DeskBox', CommandValue) and
+  if RegQueryStringValue(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'FeatherDesk', CommandValue) and
      StartupCommandTargetsInstallPath(CommandValue, InstallPath) then
   begin
     PendingPerUserMigrationOptOut := StartupApprovalDisabled(
-      'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', 'DeskBox');
+      'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', 'FeatherDesk');
     if PendingPerUserMigrationOptOut then Exit;
     Result := True;
   end;
 
-  if ShortcutTargetsInstall(ExpandConstant('{userstartup}\DeskBox.lnk'), InstallPath) then
+  if ShortcutTargetsInstall(ExpandConstant('{userstartup}\FeatherDesk.lnk'), InstallPath) then
   begin
     PendingPerUserMigrationOptOut := StartupApprovalDisabled(
-      'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder', 'DeskBox.lnk');
+      'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder', 'FeatherDesk.lnk');
     if PendingPerUserMigrationOptOut then
     begin
       Result := False;
@@ -1266,9 +1266,9 @@ begin
   if RegistryKeyMatchesInstallPath(HKEY_CURRENT_USER, DeskBoxInstallStateKey, InstallPath) then
     RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, DeskBoxInstallStateKey);
 
-  if RegQueryStringValue(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'DeskBox', CommandValue) and
+  if RegQueryStringValue(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'FeatherDesk', CommandValue) and
      StartupCommandTargetsInstallPath(CommandValue, InstallPath) then
-    RegDeleteValue(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'DeskBox');
+    RegDeleteValue(HKEY_CURRENT_USER, DeskBoxInstallStartupRunKey, 'FeatherDesk');
 end;
 
 procedure RemoveOwnerCheckedPerUserShortcuts(InstallPath: string);
@@ -1279,15 +1279,15 @@ begin
   if InstallPath = '' then
     Exit;
 
-  ShortcutPath := ExpandConstant('{userdesktop}\DeskBox.lnk');
+  ShortcutPath := ExpandConstant('{userdesktop}\FeatherDesk.lnk');
   if ShortcutTargetsInstall(ShortcutPath, InstallPath) then
     DeleteFile(ShortcutPath);
 
-  ShortcutPath := ExpandConstant('{userprograms}\DeskBox.lnk');
+  ShortcutPath := ExpandConstant('{userprograms}\FeatherDesk.lnk');
   if ShortcutTargetsInstall(ShortcutPath, InstallPath) then
     DeleteFile(ShortcutPath);
 
-  ShortcutPath := ExpandConstant('{userstartup}\DeskBox.lnk');
+  ShortcutPath := ExpandConstant('{userstartup}\FeatherDesk.lnk');
   if ShortcutTargetsInstall(ShortcutPath, InstallPath) then
     DeleteFile(ShortcutPath);
 end;
@@ -1311,11 +1311,11 @@ begin
   OldExePath := AddBackslash(InstallPath) + DeskBoxLegacyExeName;
   if ResolvePerUserUninstallerPath(InstallPath, UninstallerPath) then
   begin
-    Log('DeskBox migrating out per-user installation using uninstaller: ' + UninstallerPath);
+    Log('FeatherDesk migrating out per-user installation using uninstaller: ' + UninstallerPath);
     ResultCode := 0;
     if Exec(UninstallerPath, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', InstallPath, SW_HIDE, ewWaitUntilTerminated, ResultCode) then
     begin
-      Log('DeskBox per-user uninstaller phase 1 completed with exitCode=' + IntToStr(ResultCode) + '.');
+      Log('FeatherDesk per-user uninstaller phase 1 completed with exitCode=' + IntToStr(ResultCode) + '.');
       // Inno Setup uninstallers hand off final file/registry cleanup to a
       // temporary second-phase helper process before self-deleting. Wait up
       // to 15 seconds for the old executable and uninstaller to finish vanishing.
@@ -1329,15 +1329,15 @@ begin
       end;
     end
     else
-      Log('DeskBox per-user uninstaller launch failed with errorCode=' + IntToStr(ResultCode) + '.');
+      Log('FeatherDesk per-user uninstaller launch failed with errorCode=' + IntToStr(ResultCode) + '.');
   end;
 
   ClearOwnerCheckedCurrentUserRegistry(InstallPath);
   RemoveOwnerCheckedPerUserShortcuts(InstallPath);
 
-  // If the legacy directory had no unins000.exe (or phase 2 left DeskBox.exe
+  // If the legacy directory had no unins000.exe (or phase 2 left FeatherDesk.exe
   // behind), remove the executable binary so future upgrades never see two
-  // Side-by-Side DeskBox.exe copies, and remove the directory only if empty.
+  // Side-by-Side FeatherDesk.exe copies, and remove the directory only if empty.
   if FileExists(OldExePath) then
     DeleteFile(OldExePath);
   RemoveDir(InstallPath);
@@ -1345,11 +1345,11 @@ begin
   if FileExists(OldExePath) or HasCurrentUserRegistrationForPath(InstallPath) then
   begin
     ErrorText := FmtMessage(ExpandConstant('{cm:PerUserMigrateCleanupFailed}'), [InstallPath]);
-    Log('DeskBox per-user migration failed: previous installation still present at ' + InstallPath);
+    Log('FeatherDesk per-user migration failed: previous installation still present at ' + InstallPath);
     Exit;
   end;
 
-  Log('DeskBox per-user migration cleanup succeeded for: ' + InstallPath);
+  Log('FeatherDesk per-user migration cleanup succeeded for: ' + InstallPath);
   Result := True;
 end;
 
@@ -1371,25 +1371,25 @@ begin
     Exit;
 
   // A repair can be much later. Never overwrite a new owner's startup command.
-  if RegValueExists(HKEY_CURRENT_USER, RunKey, 'DeskBox') then
-    if (not RegQueryStringValue(HKEY_CURRENT_USER, RunKey, 'DeskBox', ExistingRun)) or
+  if RegValueExists(HKEY_CURRENT_USER, RunKey, 'FeatherDesk') then
+    if (not RegQueryStringValue(HKEY_CURRENT_USER, RunKey, 'FeatherDesk', ExistingRun)) or
        (not StartupCommandTargetsInstallPath(ExistingRun, TargetDir)) then
     begin
-      Log('DeskBox preserved a different startup target during migration repair.');
+      Log('FeatherDesk preserved a different startup target during migration repair.');
       Exit;
     end;
 
   if RegWriteStringValue(
        HKEY_CURRENT_USER,
        RunKey,
-       'DeskBox',
+       'FeatherDesk',
        '"' + ExePath + '" --startup') then
   begin
     RegDeleteValue(HKEY_CURRENT_USER, StateKey, 'PendingStartupRepairDir');
-    Log('DeskBox restored autostart Run entry after per-user migration: ' + ExePath);
+    Log('FeatherDesk restored autostart Run entry after per-user migration: ' + ExePath);
   end
   else
-    Log('DeskBox could not write autostart Run entry after per-user migration.');
+    Log('FeatherDesk could not write autostart Run entry after per-user migration.');
 end;
 
 procedure RestoreMigratedPerUserAutoStart(TargetDir: string);
@@ -1506,11 +1506,11 @@ begin
   for Index := 0 to GetArrayLength(SubkeyNames) - 1 do
   begin
     PackageName := SubkeyNames[Index];
-    if (CompareText(PackageName, 'D1FC332A.DeskBoxWidgets') = 0) or
-       (CompareText(Copy(PackageName, 1, Length('D1FC332A.DeskBoxWidgets_')), 'D1FC332A.DeskBoxWidgets_') = 0) then
+    if (CompareText(PackageName, 'shawnlxuan.FeatherDesk') = 0) or
+       (CompareText(Copy(PackageName, 1, Length('shawnlxuan.FeatherDesk_')), 'shawnlxuan.FeatherDesk_') = 0) then
     begin
       Result := True;
-      Log('DeskBox setup detected existing Microsoft Store edition (' + SourceLabel + '): ' + PackageName);
+      Log('FeatherDesk setup detected existing Microsoft Store edition (' + SourceLabel + '): ' + PackageName);
       Exit;
     end;
   end;
@@ -1531,7 +1531,7 @@ begin
 
   // Under Over-the-Shoulder UAC elevation (standard user elevating with a
   // separate admin account), HKCU belongs to the admin; scan loaded user hives
-  // so the standard user's Store DeskBox installation is still detected.
+  // so the standard user's Store FeatherDesk installation is still detected.
   if not RegGetSubkeyNames(HKEY_USERS, '', UserSids) then
     Exit;
 
@@ -1577,7 +1577,7 @@ begin
   // primary feed URL. Block an incompatible payload before ANY install.
   if (ExpectedInstallerPeMachine <> DESKBOX_PE_MACHINE_ARM64) and (not IsX64Compatible) then
   begin
-    Log('DeskBox update rejected: system cannot run x64.');
+    Log('FeatherDesk update rejected: system cannot run x64.');
     ExplainUpdateRejection(ExplicitDirectory, True);
     Exit;
   end;
@@ -1596,7 +1596,7 @@ begin
       ExpandConstant('{cm:MultipleInstallationsTitle}') + #13#10#13#10 +
       FmtMessage(ExpandConstant('{cm:MultipleInstallationsBody}'), [BuildInstallCandidateList]) + #13#10#13#10 +
       ExpandConstant('{cm:MultipleInstallationsFooter}');
-    Log('DeskBox installation blocked because multiple installations were detected: ' + ExistingInstallCandidates);
+    Log('FeatherDesk installation blocked because multiple installations were detected: ' + ExistingInstallCandidates);
     if not ShouldSuppressDirectInstallMessages then
       MsgBox(MessageText, mbError, MB_OK);
     Exit;
@@ -1614,7 +1614,7 @@ begin
        (ExistingMachine = DESKBOX_PE_MACHINE_ARM64) then
     begin
       MessageText := FmtMessage(ExpandConstant('{cm:ArchitectureMismatchBody}'), [ExistingInstallPath]);
-      Log('DeskBox installation blocked: the existing DeskBox.exe is the native ARM64 build; this installer is x64.');
+      Log('FeatherDesk installation blocked: the existing FeatherDesk.exe is the native ARM64 build; this installer is x64.');
       if not ShouldSuppressDirectInstallMessages then
         MsgBox(MessageText, mbError, MB_OK);
       DirectInstallUpgrade := False;
@@ -1646,20 +1646,20 @@ begin
 
         if not MigrationApproved then
         begin
-          Log('DeskBox setup cancelled by user at per-user to all-users migration confirmation.');
+          Log('FeatherDesk setup cancelled by user at per-user to all-users migration confirmation.');
           DirectInstallUpgrade := False;
           Exit;
         end;
 
         PendingPerUserMigrationSourcePath := ExistingInstallPath;
         DirectInstallUpgrade := False;
-        Log('DeskBox will migrate per-user installation from "' + ExistingInstallPath + '" to all-users mode.');
+        Log('FeatherDesk will migrate per-user installation from "' + ExistingInstallPath + '" to all-users mode.');
         Result := True;
         Exit;
       end;
 
       MessageText := FmtMessage(ExpandConstant('{cm:PerUserUpgradeScopeMismatch}'), [ExistingInstallPath]);
-      Log('DeskBox installation blocked: existing per-user installation cannot be upgraded in all-users mode: ' + ExistingInstallPath);
+      Log('FeatherDesk installation blocked: existing per-user installation cannot be upgraded in all-users mode: ' + ExistingInstallPath);
       if not ShouldSuppressDirectInstallMessages then
         MsgBox(MessageText, mbError, MB_OK);
       DirectInstallUpgrade := False;
@@ -1670,7 +1670,7 @@ begin
        HasMachineRegistrationForPath(ExistingInstallPath) then
     begin
       MessageText := FmtMessage(ExpandConstant('{cm:AllUsersUpgradeScopeMismatch}'), [ExistingInstallPath]);
-      Log('DeskBox installation blocked: existing all-users installation cannot be upgraded in per-user mode: ' + ExistingInstallPath);
+      Log('FeatherDesk installation blocked: existing all-users installation cannot be upgraded in per-user mode: ' + ExistingInstallPath);
       if not ShouldSuppressDirectInstallMessages then
         MsgBox(MessageText, mbError, MB_OK);
       DirectInstallUpgrade := False;
@@ -1682,7 +1682,7 @@ begin
        (not SameInstallPath(ExplicitDirectory, ExistingInstallPath)) then
     begin
       MessageText := FmtMessage(ExpandConstant('{cm:UpgradeDirectoryMismatch}'), [ExistingInstallPath, ExplicitDirectory]);
-      Log('DeskBox installation blocked because /DIR does not match the existing install: ' + ExplicitDirectory);
+      Log('FeatherDesk installation blocked because /DIR does not match the existing install: ' + ExplicitDirectory);
       if not ShouldSuppressDirectInstallMessages then
         MsgBox(MessageText, mbError, MB_OK);
       DirectInstallUpgrade := False;
@@ -1715,7 +1715,7 @@ begin
 
       if MigrationChoice = IDCANCEL then
       begin
-        Log('DeskBox setup cancelled by user at per-user migration prompt.');
+        Log('FeatherDesk setup cancelled by user at per-user migration prompt.');
         DirectInstallUpgrade := False;
         Exit;
       end;
@@ -1732,12 +1732,12 @@ begin
              ewNoWait,
              RelaunchErrorCode) then
         begin
-          Log('DeskBox launched elevated all-users setup to migrate per-user installation: ' + ExistingInstallPath);
+          Log('FeatherDesk launched elevated all-users setup to migrate per-user installation: ' + ExistingInstallPath);
           DirectInstallUpgrade := False;
           Exit;
         end;
 
-        Log('DeskBox elevated migration relaunch declined or failed (errorCode=' + IntToStr(RelaunchErrorCode) + ').');
+        Log('FeatherDesk elevated migration relaunch declined or failed (errorCode=' + IntToStr(RelaunchErrorCode) + ').');
         MsgBox(ExpandConstant('{cm:PerUserMigrateElevationCancelled}'), mbInformation, MB_OK);
         DirectInstallUpgrade := False;
         Exit;
@@ -1746,16 +1746,16 @@ begin
       Log('User chose in-place per-user upgrade at: ' + ExistingInstallPath);
     end;
 
-    Log('DeskBox upgrade locked to existing install directory: ' + ExistingInstallPath);
+    Log('FeatherDesk upgrade locked to existing install directory: ' + ExistingInstallPath);
   end
   else
   begin
-    Log('DeskBox installation plan: first install.');
+    Log('FeatherDesk installation plan: first install.');
     if IsStoreDeskBoxInstalledForSetup and (not ShouldSuppressDirectInstallMessages) then
     begin
       if MsgBox(ExpandConstant('{cm:StoreEditionInstallNotice}'), mbConfirmation, MB_YESNO) <> IDYES then
       begin
-        Log('DeskBox installation cancelled by user because Microsoft Store edition is already installed.');
+        Log('FeatherDesk installation cancelled by user because Microsoft Store edition is already installed.');
         Exit;
       end;
       Log('User chose to continue Direct installation alongside an existing Microsoft Store edition.');
@@ -1784,7 +1784,7 @@ begin
   Image := 0;
   Result := (ErrorCode = 2) or (ErrorCode = 3);
   if not Result then
-    Log(Format('DeskBox image unavailable: Win32=%d Path=%s', [ErrorCode, Path]));
+    Log(Format('FeatherDesk image unavailable: Win32=%d Path=%s', [ErrorCode, Path]));
 end;
 
 function StopDeskBoxProcessesAtPath(InstallPath: string): Boolean;
@@ -1807,7 +1807,7 @@ begin
   if InstallPath = '' then
     Exit;
 
-  Log('DeskBox stopping processes under: ' + InstallPath);
+  Log('FeatherDesk stopping processes under: ' + InstallPath);
   HadFailure := False;
   SelfPid := GetCurrentProcessId;
 
@@ -1820,7 +1820,7 @@ begin
     BytesReturned := 0;
     if K32EnumProcesses(Pids, DeskBoxPidBufferCapacity * 4, BytesReturned) = 0 then
     begin
-      Log('DeskBox K32EnumProcesses failed during path-scoped process shutdown.');
+      Log('FeatherDesk K32EnumProcesses failed during path-scoped process shutdown.');
       Result := False;
       Exit;
     end;
@@ -1879,10 +1879,10 @@ begin
       if IsProcessStillActive(Pid) then
       begin
         HadFailure := True;
-        Log('DeskBox process did not exit within timeout: PID=' + IntToStr(Integer(Pid)) + ' Path=' + ExecutablePath);
+        Log('FeatherDesk process did not exit within timeout: PID=' + IntToStr(Integer(Pid)) + ' Path=' + ExecutablePath);
       end
       else
-        Log('DeskBox stopped process: PID=' + IntToStr(Integer(Pid)) + ' Path=' + ExecutablePath);
+        Log('FeatherDesk stopped process: PID=' + IntToStr(Integer(Pid)) + ' Path=' + ExecutablePath);
     end;
 
     if (not StoppedAnyInPass) or HadFailure then

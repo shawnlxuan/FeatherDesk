@@ -164,7 +164,7 @@ internal sealed class WidgetPerformanceMonitor
             if (_percent >= 20) Issue(issues,"host_cpu","Inspect hot scripts and rebuild rates across widgets before attributing host CPU.");
             return new JsonObject
             {
-                ["scope"]="whole DeskBox process. Query again after 5-120s for deltas.",
+                ["scope"]="whole FeatherDesk process. Query again after 5-120s for deltas.",
                 ["intervalMs"]=_interval, ["cpuPercent"]=_percent, ["privateDeltaBytes"]=_delta,
                 ["privateBytes"]=privateBytes, ["workingSetBytes"]=workingSet, ["issues"]=issues
             };

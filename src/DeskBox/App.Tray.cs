@@ -41,7 +41,7 @@ public partial class App
     private void CreateTrayIcon()
     {
         _trayHost?.Dispose();
-        _trayHost = new NativeTrayIconHost("DeskBox Tray Host");
+        _trayHost = new NativeTrayIconHost("FeatherDesk Tray Host");
         _trayHost.TaskbarAppearanceChanged += ScheduleTrayThemeRefresh;
         RefreshTrayToolTipText();
 
@@ -1241,7 +1241,7 @@ public partial class App
     private IntPtr RecreateFolderPickerHelperWindow()
     {
         NativeTrayIconHost.DestroyTransientOwnerWindow(ref _folderPickerHelperWindowHandle);
-        _folderPickerHelperWindowHandle = NativeTrayIconHost.CreateTransientOwnerWindow("DeskBox Picker Host");
+        _folderPickerHelperWindowHandle = NativeTrayIconHost.CreateTransientOwnerWindow("FeatherDesk Picker Host");
         return _folderPickerHelperWindowHandle;
     }
 
@@ -1436,7 +1436,7 @@ public partial class App
         {
             // Never shown (no WS_VISIBLE), so it cannot appear in taskbar/Alt+Tab;
             // skipping TryHideFromSwitchers avoids a 1s Explorer ITaskbarList COM stall at cold boot (#1283/#1302).
-            var lifeline = new Window { Title = "DeskBox XAML Lifeline" };
+            var lifeline = new Window { Title = "FeatherDesk XAML Lifeline" };
             _xamlLoopLifelineWindow = lifeline;
         }
         catch (Exception ex)

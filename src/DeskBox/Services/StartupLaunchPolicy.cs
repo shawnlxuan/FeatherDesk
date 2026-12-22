@@ -6,8 +6,8 @@ internal static class StartupLaunchPolicy
     internal static readonly TimeSpan OsBootClockTolerance = TimeSpan.FromSeconds(30);
 
     private const string StartupArgument = "--startup";
-    private const string StartupProtocolUri = "deskbox://startup";
-    private const string WakeupProtocolUri = "deskbox://wakeup";
+    private const string StartupProtocolUri = "featherdesk://startup";
+    private const string WakeupProtocolUri = "featherdesk://wakeup";
 
     public static bool IsStartupLaunch(
         IEnumerable<string> processArguments,
@@ -21,7 +21,7 @@ internal static class StartupLaunchPolicy
 
     /// <summary>
     /// Detects an unattended OS session-init / logon launch that omitted <c>--startup</c>,
-    /// such as Windows <c>Winlogon\RestartApps</c> restarting a bare <c>DeskBox.exe</c> or a
+    /// such as Windows <c>Winlogon\RestartApps</c> restarting a bare <c>FeatherDesk.exe</c> or a
     /// bare Task Scheduler logon trigger firing within the initial OS boot window.
     /// Interactive shells (<c>explorer.exe</c>, <c>StartMenuExperienceHost.exe</c>, MSIX
     /// <c>svchost.exe</c> DCOM activation, terminals) and any launch carrying explicit
@@ -108,7 +108,7 @@ internal static class StartupLaunchPolicy
         }
 
         if (Uri.TryCreate(normalized, UriKind.Absolute, out Uri? uri) &&
-            string.Equals(uri.Scheme, "deskbox", StringComparison.OrdinalIgnoreCase))
+            string.Equals(uri.Scheme, DeskBoxProtocolActivationService.Scheme, StringComparison.OrdinalIgnoreCase))
         {
             return string.Equals(uri.Host, "startup", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(uri.Host, "wakeup", StringComparison.OrdinalIgnoreCase);

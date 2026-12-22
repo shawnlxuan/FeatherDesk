@@ -317,7 +317,7 @@ public sealed class DeskBoxAiService
     }
 
     private const string DefaultMicroTaskSystemPrompt =
-        "You are a fast, precise structured JSON assistant inside DeskBox. " +
+        "You are a fast, precise structured JSON assistant inside FeatherDesk. " +
         "Respond ONLY with a single valid JSON object (or JSON array when explicitly requested). " +
         "Never include markdown explanations, code commentary, or surrounding prose.";
 

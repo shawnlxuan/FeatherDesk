@@ -464,7 +464,7 @@ internal sealed class AppDataRootMigrationService
         {
             foreach (string logName in new[]
                      {
-                         "DeskBox.log", "DeskBox.log.1",
+                         "FeatherDesk.log", "FeatherDesk.log.1",
                          "DeskBox.Settings.log", "DeskBox.Studio.log",
                          "startup-ledger.json", "pending-protocol-uri.txt"
                      })

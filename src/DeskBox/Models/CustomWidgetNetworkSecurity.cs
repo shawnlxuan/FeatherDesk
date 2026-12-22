@@ -7,7 +7,7 @@ namespace DeskBox.Models;
 
 /// <summary>
 /// Shared SSRF, scheme, and trusted-host validators for declarative Custom Widget
-/// network sources (<c>httpJson</c>, <c>rss</c>), remote catalog OTA, and <c>deskbox://</c> deep links.
+/// network sources (<c>httpJson</c>, <c>rss</c>), remote catalog OTA, and <c>featherdesk://</c> deep links.
 /// </summary>
 public static class CustomWidgetNetworkSecurity
 {
@@ -657,7 +657,7 @@ public static class CustomWidgetNetworkSecurity
     }
 
     internal static readonly HttpRequestOptionsKey<bool> RequirePublicIpOnlyOption =
-        new("DeskBox.RequirePublicIpOnly");
+        new("FeatherDesk.RequirePublicIpOnly");
 
     public static ValueTask<Stream> ConnectToValidatedLocalOrPublicIpAsync(
         SocketsHttpConnectionContext context,
@@ -745,11 +745,6 @@ public static class CustomWidgetNetworkSecurity
         }
 
         string host = uri.DnsSafeHost.Trim().TrimEnd('.').ToLowerInvariant();
-        if (host == "deskbox.fun" || host.EndsWith(".deskbox.fun", StringComparison.Ordinal))
-        {
-            return true;
-        }
-
         if (host is "raw.githubusercontent.com" or "github.com")
         {
             string unescapedPath;
@@ -770,7 +765,7 @@ public static class CustomWidgetNetworkSecurity
                 return false;
             }
 
-            return unescapedPath.StartsWith("/Tianyu199509/DeskBox/", StringComparison.OrdinalIgnoreCase);
+            return unescapedPath.StartsWith("/shawnlxuan/FeatherDesk/", StringComparison.OrdinalIgnoreCase);
         }
 
         return false;
@@ -796,7 +791,7 @@ public static class CustomWidgetNetworkSecurity
         if (requireTrustedOfficialHost && !IsTrustedOfficialRemoteHost(currentUri))
         {
             throw new InvalidOperationException(
-                $"URL host '{currentUri.DnsSafeHost}' is not in the trusted DeskBox official allowlist.");
+                $"URL host '{currentUri.DnsSafeHost}' is not in the trusted FeatherDesk official allowlist.");
         }
 
         for (int hop = 0; ; hop++)
@@ -837,7 +832,7 @@ public static class CustomWidgetNetworkSecurity
                 if (requireTrustedOfficialHost && !IsTrustedOfficialRemoteHost(validatedNext))
                 {
                     throw new InvalidOperationException(
-                        $"Redirect target host '{validatedNext.DnsSafeHost}' is not in the trusted DeskBox official allowlist.");
+                        $"Redirect target host '{validatedNext.DnsSafeHost}' is not in the trusted FeatherDesk official allowlist.");
                 }
 
                 currentUri = validatedNext;

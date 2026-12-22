@@ -150,25 +150,25 @@ public sealed class StartupElevationGateTests
     public void BuildUnelevatedRelaunchArguments_StripsOldAwaitPidQuotesTokensAndPreservesFlags()
     {
         string interactive = DeskBox.App.BuildUnelevatedRelaunchArguments(
-            [@"C:\Program Files\DeskBox\DeskBox.exe", "--await-parent-exit", "111", "--jump", "my folder"],
+            [@"C:\Program Files\DeskBox\FeatherDesk.exe", "--await-parent-exit", "111", "--jump", "my folder"],
             currentProcessId: 4321,
             includeStartupFlagWhenMissing: false);
         Assert.Equal("--await-parent-exit 4321 --jump \"my folder\"", interactive);
 
         string startupTask = DeskBox.App.BuildUnelevatedRelaunchArguments(
-            [@"C:\Program Files\DeskBox\DeskBox.exe", "--await-parent-exit=999"],
+            [@"C:\Program Files\DeskBox\FeatherDesk.exe", "--await-parent-exit=999"],
             currentProcessId: 8765,
             includeStartupFlagWhenMissing: true);
         Assert.Equal("--await-parent-exit 8765 --startup", startupTask);
 
         Assert.True(DeskBox.App.IsAutomatedProbeOrSmokeLaunch(
-            [@"C:\DeskBox.exe", "--aot-shortcut-smoke"],
+            [@"C:\FeatherDesk.exe", "--aot-shortcut-smoke"],
             devDataRootOverride: string.Empty));
         Assert.True(DeskBox.App.IsAutomatedProbeOrSmokeLaunch(
-            [@"C:\DeskBox.exe"],
+            [@"C:\FeatherDesk.exe"],
             devDataRootOverride: @"C:\temp\probe"));
         Assert.False(DeskBox.App.IsAutomatedProbeOrSmokeLaunch(
-            [@"C:\DeskBox.exe", "--startup"],
+            [@"C:\FeatherDesk.exe", "--startup"],
             devDataRootOverride: string.Empty));
     }
 

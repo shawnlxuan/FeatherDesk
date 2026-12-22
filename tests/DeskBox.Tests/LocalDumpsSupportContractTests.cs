@@ -23,7 +23,7 @@ public sealed class LocalDumpsSupportContractTests
         Assert.Contains("Is64BitProcess", enable);
         Assert.Contains("WindowsBuiltInRole]::Administrator", enable);
         Assert.Contains(
-            "[ValidateSet('DeskBox.exe', 'DeskBox.Updater.exe')]",
+            "[ValidateSet('FeatherDesk.exe', 'DeskBox.Updater.exe')]",
             enable,
             StringComparison.Ordinal);
         Assert.Contains("Join-Path $localDumpsRoot $exeName", combined, StringComparison.Ordinal);

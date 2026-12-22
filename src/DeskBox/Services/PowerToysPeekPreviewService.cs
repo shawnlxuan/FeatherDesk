@@ -476,7 +476,7 @@ public sealed class PowerToysPeekPreviewService
         {
             s_integrityHintLogged = true;
             App.Log("[Peek] Integrity mismatch detected: PowerToys Peek is running as administrator " +
-                    "but DeskBox is not. Peek previews stay disabled to avoid spawning a second, " +
+                    "but FeatherDesk is not. Peek previews stay disabled to avoid spawning a second, " +
                     "unelevated Peek window next to the elevated one. " +
                     "To fix: run PowerToys as a normal user (not as administrator).");
         }

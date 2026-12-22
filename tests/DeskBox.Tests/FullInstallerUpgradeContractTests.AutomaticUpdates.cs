@@ -29,7 +29,7 @@ public sealed partial class FullInstallerUpgradeContractTests
         // installation, discovery, process shutdown, registry writes or shortcuts.
         string target = Directory.CreateDirectory(Path.Combine(_tempRoot, "My DeskBox")).FullName;
         string cache = Directory.CreateDirectory(Path.Combine(_tempRoot, "updates", "1.6.4")).FullName;
-        string current = Path.Combine(target, "DeskBox.exe");
+        string current = Path.Combine(target, "FeatherDesk.exe");
         string next = Path.Combine(_tempRoot, "New.exe");
         string version = scenario switch
         {
@@ -42,7 +42,7 @@ public sealed partial class FullInstallerUpgradeContractTests
         string script = Path.Combine(_tempRoot, "Automatic.iss");
         string include = TestPaths.FromRepository("installer/DeskBox.Installation.iss");
         await File.WriteAllTextAsync(script, $$"""
-            #define MyAppExeName "DeskBox.exe"
+            #define MyAppExeName "FeatherDesk.exe"
             #define DeskBoxInstallerPeMachineHex "$8664"
             [Setup]
             AppName=DeskBoxUpdateTest
@@ -59,7 +59,7 @@ public sealed partial class FullInstallerUpgradeContractTests
             OutputDir={{cache}}
             OutputBaseFilename=Setup
             [Files]
-            Source: "{{next}}"; DestDir: "{app}"; DestName: "DeskBox.exe"; Flags: ignoreversion
+            Source: "{{next}}"; DestDir: "{app}"; DestName: "FeatherDesk.exe"; Flags: ignoreversion
             #include "{{include}}"
             [Code]
             function InitializeSetup: Boolean;

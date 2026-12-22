@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 
-PRODUCT_MODULES = ("DeskBox.exe", "DeskBox.ThumbnailProxy.exe", "deskbox_native.dll",
+PRODUCT_MODULES = ("FeatherDesk.exe", "DeskBox.ThumbnailProxy.exe", "deskbox_native.dll",
                    "deskbox_shell_ext.dll", "deskbox_qjs.dll")
 
 

@@ -148,7 +148,7 @@ public sealed partial class FileWidgetSettingsSection
             FileMenuExample.Folder => [Path.TrimEndingDirectorySeparator(directory)],
             FileMenuExample.File or FileMenuExample.StackMember => [file],
             FileMenuExample.Multiple => [file, Path.Combine(directory, "Strings", "zh-CN.json")],
-            FileMenuExample.Application => [Path.Combine(directory, "DeskBox.exe")],
+            FileMenuExample.Application => [Path.Combine(directory, "FeatherDesk.exe")],
             _ => []
         };
         if (samples.Length == 0) return;

@@ -6,7 +6,7 @@ namespace DeskBox.Services;
 
 public sealed partial class DirectStartupService : IStartupService
 {
-    private const string AppName = "DeskBox";
+    private const string AppName = "FeatherDesk";
     private const string LegacyShortcutFileName = AppName + ".lnk";
     private static readonly TimeSpan CrossProcessLockTimeout = TimeSpan.FromSeconds(15);
 
@@ -53,7 +53,7 @@ public sealed partial class DirectStartupService : IStartupService
             },
             ResolveDistinctCommonStartupShortcutPath(),
             IsStartupFolderShortcutApproved,
-            $"DeskBox_StartupReg_Mutex_{DeskBoxDataPathService.Current.InstanceScope}")
+            $"FeatherDesk_StartupReg_Mutex_{DeskBoxDataPathService.Current.InstanceScope}")
     {
         _savedPreference = settingsService is null ? null : () => settingsService.Settings.Core.AutoStart;
         if (settingsService is not null)
@@ -82,7 +82,7 @@ public sealed partial class DirectStartupService : IStartupService
         try
         {
             using RegistryKey? key = RegistryStartupRunEntryStore.OpenCurrentUserKey(
-                @"Software\DeskBox\DirectInstall", writable: clear);
+                @"Software\FeatherDesk\DirectInstall", writable: clear);
             if (key?.GetValue("StartupOptOutDir") is not string dir ||
                 !DirectStartupTaskBackend.PathsEqual(dir, Path.GetDirectoryName(GetExecutablePath())))
                 return false;
@@ -775,7 +775,7 @@ internal sealed class RegistryStartupRunEntryStore : IDirectStartupRunEntryStore
 
     internal RegistryStartupRunEntryStore(
         string registryKeyPath = RegistryKeyPath,
-        string valueName = "DeskBox")
+        string valueName = "FeatherDesk")
     {
         _registryKeyPath = registryKeyPath;
         _valueName = valueName;

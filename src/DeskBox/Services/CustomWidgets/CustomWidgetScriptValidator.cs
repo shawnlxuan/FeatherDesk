@@ -2587,7 +2587,7 @@ public static partial class CustomWidgetScriptValidator
             return $"Unknown action type '{actionType}' in ctx.dispatch{atLine}. Use `{{ type: 'popover.open', popoverId: '<id>' }}`, `popover.close`, or `popover.toggle`.";
         }
 
-        return $"Unknown action type '{actionType}' in ctx.dispatch{atLine}. Check DeskBox's supported action catalog (state.set, collection.*, popover.*, tip.*, toast.show, reminder.notify, script.run, source.refresh, etc.).";
+        return $"Unknown action type '{actionType}' in ctx.dispatch{atLine}. Check FeatherDesk's supported action catalog (state.set, collection.*, popover.*, tip.*, toast.show, reminder.notify, script.run, source.refresh, etc.).";
     }
 
     private static List<(int Start, int End)> EnumerateCtxDispatchArgumentSlices(string codeOnly)

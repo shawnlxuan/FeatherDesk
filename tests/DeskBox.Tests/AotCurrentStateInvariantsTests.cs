@@ -835,7 +835,7 @@ public sealed class AotCurrentStateInvariantsTests
 
         foreach (string token in new[]
                  {
-                     "D1FC332A.DeskBoxWidgets",
+                     "shawnlxuan.FeatherDesk",
                      "Microsoft.WindowsAppRuntime.2",
                      "deskbox_native.dll",
                      "DeskBox\\.deps\\.json",

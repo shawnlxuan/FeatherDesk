@@ -28,14 +28,14 @@ public static class ShellLaunchService
             maxConcurrency: 4,
             maxQueued: 8,
             queueTimeout: TimeSpan.FromSeconds(2),
-            threadName: "DeskBox File Open");
+            threadName: "FeatherDesk File Open");
 
     internal static readonly BoundedStaOperationRunner ModalShellRunner =
         new(
             maxConcurrency: 2,
             maxQueued: 4,
             queueTimeout: TimeSpan.FromSeconds(2),
-            threadName: "DeskBox Modal Shell");
+            threadName: "FeatherDesk Modal Shell");
 
     /// <summary>
     /// Normalizes a candidate owner window handle so destroyed or hidden HWNDs

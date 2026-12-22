@@ -49,14 +49,14 @@ internal static class Program
         "korean",
         "turkish",
     }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
-    private const string InstallStateRegistryPath = @"Software\DeskBox\DirectInstall";
+    private const string InstallStateRegistryPath = @"Software\FeatherDesk\DirectInstall";
     private const string UninstallRegistryPath =
-        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{5E052824-3456-427E-9759-3BCAE078A1D3}_is1";
+        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1";
     private const string WowUninstallRegistryPath =
-        @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{5E052824-3456-427E-9759-3BCAE078A1D3}_is1";
+        @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1";
     private static readonly string LogPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "DeskBox",
+        "FeatherDesk",
         "DeskBox.Updater.log");
 
     private static int Main(string[] args)
@@ -94,7 +94,7 @@ internal static class Program
             WaitForParentExit(options.ParentProcessId);
             if (IsProcessStillRunning(options.ParentProcessId))
             {
-                Log("DeskBox has not exited. Leaving its files untouched.");
+                Log("FeatherDesk has not exited. Leaving its files untouched.");
                 RestartAfterIncompleteUpdate(options, "files-in-use");
                 return FilesInUseExitCode;
             }
@@ -168,7 +168,7 @@ internal static class Program
         try
         {
             using var parentProcess = Process.GetProcessById(parentProcessId);
-            Log($"Waiting for DeskBox process {parentProcessId} to exit.");
+            Log($"Waiting for FeatherDesk process {parentProcessId} to exit.");
             parentProcess.WaitForExit(milliseconds: 90_000);
         }
         catch (ArgumentException)
@@ -218,7 +218,7 @@ internal static class Program
             // Check the signed file while its handle still prevents replacement.
             if (!UpdateVersion.TryGetTarget(options.InstallerPath, installDirectory, options.TargetVersion, out targetVersion))
             {
-                Log($"Rejected update: setup must match the offered version ({options.TargetVersion ?? "legacy"}) and be newer than DeskBox.exe.");
+                Log($"Rejected update: setup must match the offered version ({options.TargetVersion ?? "legacy"}) and be newer than FeatherDesk.exe.");
                 return VersionMismatchExitCode;
             }
 
@@ -242,7 +242,7 @@ internal static class Program
 
             // Inno Setup otherwise falls back to DefaultDirName during a silent
             // install. Always pin an in-app update to the directory containing
-            // the currently running DeskBox.exe.
+            // the currently running FeatherDesk.exe.
             foreach (string argument in BuildInstallerArguments(
                          installDirectory,
                          options.Silent,
@@ -533,7 +533,7 @@ internal static class Program
         try
         {
             string normalizedDirectory = Path.GetFullPath(candidate);
-            string expectedAppPath = Path.Combine(normalizedDirectory, "DeskBox.exe");
+            string expectedAppPath = Path.Combine(normalizedDirectory, "FeatherDesk.exe");
             if (!Directory.Exists(normalizedDirectory) || !File.Exists(expectedAppPath))
             {
                 return false;
@@ -561,7 +561,7 @@ internal static class Program
     {
         if (string.IsNullOrWhiteSpace(options.AppPath) || !File.Exists(options.AppPath))
         {
-            Log($"Cannot restart DeskBox after incomplete update ({outcome}); app executable is missing.");
+            Log($"Cannot restart FeatherDesk after incomplete update ({outcome}); app executable is missing.");
             return;
         }
 
@@ -815,7 +815,7 @@ internal static class Program
                 continue;
             }
 
-            string shortcutPath = Path.Combine(menuRoot, "Programs", "DeskBox.lnk");
+            string shortcutPath = Path.Combine(menuRoot, "Programs", "FeatherDesk.lnk");
             if (!File.Exists(shortcutPath))
             {
                 continue;
@@ -828,7 +828,7 @@ internal static class Program
             }
         }
 
-        Log($"[ERROR] Could not restart DeskBox after update; user launch required. Path: {appPath}");
+        Log($"[ERROR] Could not restart FeatherDesk after update; user launch required. Path: {appPath}");
         return false;
     }
 

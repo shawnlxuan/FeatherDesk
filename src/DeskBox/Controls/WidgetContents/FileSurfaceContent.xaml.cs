@@ -4554,7 +4554,7 @@ public sealed partial class FileSurfaceContent :
                 TryGetString(
                     dataView.Properties,
                     "DeskBoxInternalDragToken"),
-                "DeskBox.WidgetItemDrag.v2",
+                "FeatherDesk.WidgetItemDrag.v2",
                 StringComparison.Ordinal) &&
             string.Equals(
                 TryGetString(

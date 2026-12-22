@@ -71,7 +71,7 @@ internal static class ManagedStoragePathService
 
     internal static string BuildDriveStorageRootPath(string driveRootPath)
     {
-        return Path.Combine(driveRootPath, "DeskBox");
+        return Path.Combine(driveRootPath, "FeatherDesk");
     }
 
     internal static string SelectRecommendedPath(
@@ -80,7 +80,7 @@ internal static class ManagedStoragePathService
         IEnumerable<ManagedStorageDriveCandidate> drives,
         Func<string, bool>? isCandidatePathValid = null)
     {
-        string fallbackPath = Path.Combine(userProfilePath, "DeskBox");
+        string fallbackPath = Path.Combine(userProfilePath, "FeatherDesk");
         IEnumerable<ManagedStorageDriveCandidate> candidateDrives = isCandidatePathValid is null
             ? drives
             : drives.Where(drive => isCandidatePathValid(BuildDriveStorageRootPath(drive.RootPath)));
@@ -151,7 +151,7 @@ internal static class ManagedStoragePathService
             }
 
             string targetPath = isSystem
-                ? Path.Combine(userProfilePath, "DeskBox")
+                ? Path.Combine(userProfilePath, "FeatherDesk")
                 : BuildDriveStorageRootPath(normalizedRoot);
             if (isCandidatePathValid is not null && !isCandidatePathValid(targetPath))
             {
@@ -246,7 +246,7 @@ internal static class ManagedStoragePathService
 
         if (IsDriveOrShareRoot(normalized))
         {
-            return Path.Combine(normalized, "DeskBox");
+            return Path.Combine(normalized, "FeatherDesk");
         }
 
         string trimmed = Path.TrimEndingDirectorySeparator(normalized);
@@ -254,7 +254,7 @@ internal static class ManagedStoragePathService
             !ManagedStorageOwnershipFileOps.HasManifestFile(trimmed) &&
             ManagedStorageOwnershipFileOps.HasExistingUserEntries(trimmed, temporaryMigrationFolderName))
         {
-            return Path.Combine(trimmed, "DeskBox");
+            return Path.Combine(trimmed, "FeatherDesk");
         }
 
         return trimmed;
@@ -384,11 +384,11 @@ internal static class ManagedStoragePathService
                 DeskBoxDataPathService.StoreDurableRecoveryDirectoryName);
             string legacyStoreAppData = Path.Combine(
                 userProfilePath,
-                "DeskBox",
+                "FeatherDesk",
                 DeskBoxDataPathService.LegacyStoreDurableSubdirectoryName);
             string legacyStoreRecovery = Path.Combine(
                 userProfilePath,
-                "DeskBox",
+                "FeatherDesk",
                 DeskBoxDataPathService.LegacyStoreDurableRecoverySubdirectoryName);
             if (IsSameOrAncestorOf(storeRoot, trimmed) ||
                 IsSameOrAncestorOf(storeRecoveryRoot, trimmed) ||

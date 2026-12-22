@@ -22,7 +22,7 @@
                 Orientation="Horizontal"
                 Spacing="10"
                 VerticalAlignment="Center">
-                <Image Width="18" Height="18" Source="ms-appx:///Assets/deskbox.svg" />
+                <Image Width="18" Height="18" Source="ms-appx:///Assets/featherdesk.png" />
                 <TextBlock
                     FontSize="13"
                     FontWeight="SemiBold"

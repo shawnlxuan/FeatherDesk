@@ -34,7 +34,7 @@ internal sealed class SearchApplicationCatalog(
     Func<IReadOnlyList<(string Name, string Id)>> enumeratePackagedApps)
 {
     private readonly BoundedStaOperationRunner _appsFolderRunner =
-        new(1, 0, TimeSpan.FromSeconds(1), "DeskBox Search AppsFolder");
+        new(1, 0, TimeSpan.FromSeconds(1), "FeatherDesk Search AppsFolder");
 
     internal static SearchApplicationCatalog Default { get; } =
         new(null, null, AppsFolderInterop.EnumeratePackagedApps);

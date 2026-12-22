@@ -108,7 +108,7 @@ public static class CustomWidgetActionSchemaValidator
         {
             diagnostics.Add(new(
                 diagPath,
-                $"Dispatched action type '{actionType}' is not supported by the DeskBox host runtime.",
+                $"Dispatched action type '{actionType}' is not supported by the FeatherDesk host runtime.",
                 IsError: true,
                 Code: "ScriptDispatchUnknownActionType"));
             return;

@@ -117,7 +117,7 @@ public sealed class OrganizerService
     /// <see cref="OrganizeDropAsync"/> so undo receipts bind the exact batch
     /// instead of the global latest (which can belong to another widget).
     /// </summary>
-    internal const string PartialHistoryEntryIdDataKey = "DeskBox.OrganizerHistoryEntryId";
+    internal const string PartialHistoryEntryIdDataKey = "FeatherDesk.OrganizerHistoryEntryId";
 
     public OrganizationHistoryEntry? GetLatestUndoableEntry()
     {

@@ -13,7 +13,7 @@ if (args is ["--self-test"])
     return 0;
 }
 
-if (!File.Exists("DeskBox.sln")) throw new InvalidOperationException("Run from the DeskBox repository root.");
+if (!File.Exists("DeskBox.sln")) throw new InvalidOperationException("Run from the FeatherDesk repository root.");
 string revision = args.Length == 0 ? "HEAD" : args.Single();
 if (revision.StartsWith('-')) throw new ArgumentException("Expected a Git revision.");
 var before = new Inventory();
@@ -41,7 +41,7 @@ if (before.Types.Count == 0 || after.Types.Count == 0)
     throw new InvalidOperationException("No product types found. Check the base revision.");
 Directory.CreateDirectory("artifacts");
 using var report = File.CreateText("artifacts/code-health.md");
-report.WriteLine($"# DeskBox code health vs `{revision}`\n");
+report.WriteLine($"# FeatherDesk code health vs `{revision}`\n");
 var changes = after.ChangesFrom(before).ToList();
 int errors = changes.Count(c => c.Block);
 report.WriteLine($"## Changes ({changes.Count})\n");

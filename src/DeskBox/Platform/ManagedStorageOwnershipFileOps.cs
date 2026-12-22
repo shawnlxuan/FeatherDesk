@@ -171,7 +171,7 @@ internal static class ManagedStorageOwnershipFileOps
             {
                 // First time initializing a manifest on an existing root:
                 // only record foreign folders if the root is NOT a dedicated
-                // "DeskBox" directory (inside a dedicated DeskBox root, untracked
+                // "FeatherDesk" directory (inside a dedicated DeskBox root, untracked
                 // folders are legacy kept widget folders).
                 if (!IsDedicatedDeskBoxRootPath(rootPath))
                 {
@@ -354,7 +354,7 @@ internal static class ManagedStorageOwnershipFileOps
         {
             string trimmed = Path.TrimEndingDirectorySeparator(Path.GetFullPath(rootPath));
             string leaf = Path.GetFileName(trimmed);
-            if (string.Equals(leaf, "DeskBox", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(leaf, "FeatherDesk", StringComparison.OrdinalIgnoreCase))
             {
                 return true;
             }
@@ -363,7 +363,7 @@ internal static class ManagedStorageOwnershipFileOps
             if (!string.IsNullOrWhiteSpace(parent))
             {
                 string parentLeaf = Path.GetFileName(Path.TrimEndingDirectorySeparator(parent));
-                if (string.Equals(parentLeaf, "DeskBox", StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(parentLeaf, "FeatherDesk", StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }

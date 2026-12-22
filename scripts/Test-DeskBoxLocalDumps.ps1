@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('DeskBox.exe', 'DeskBox.Updater.exe')]
-    [string]$ExecutableName = 'DeskBox.exe',
+    [ValidateSet('FeatherDesk.exe', 'DeskBox.Updater.exe')]
+    [string]$ExecutableName = 'FeatherDesk.exe',
     [string]$DumpFolder,
     [DateTimeOffset]$Since = [DateTimeOffset]::UtcNow.AddDays(-7),
     [ValidateRange(0, 2147483647)]

@@ -284,9 +284,6 @@ public sealed partial class OnboardingWindow
     private IEnumerable<UIElement> EnumerateSceneLoopElements()
     {
         yield return SceneMarkGroup;
-        yield return SceneMarkSlab0;
-        yield return SceneMarkSlab1;
-        yield return SceneMarkSlab2;
 
         yield return SceneFileToken;
         yield return SceneFileToken2;
@@ -486,83 +483,11 @@ public sealed partial class OnboardingWindow
         LayoutOriginIn(element, root) +
         new Vector2((float)element.ActualWidth / 2f, (float)element.ActualHeight / 2f);
 
-    // ── Step 1: the mark assembles — the three slabs coincide face-on as one
-    // tile, fan apart along the logo diagonal, permute cyclically (each beat
-    // moves every slab one slot; the front slab hops over the top, scaled
-    // down and dimmed to read as passing behind), then merge back into the
-    // stacked logo, breathe, and snap shut into the next cycle ──
-
     private void StartMarkAssemblyLoop()
     {
         var duration = Ms(MarkAssemblyLoopMs);
         var easeOut = Decelerate();
-        var easeIn = Bezier(0.7f, 0f, 0.84f, 0f);
         var easeInOut = Bezier(0.65f, 0f, 0.35f, 1f);
-        var arcEase = Bezier(0.45f, 0f, 0.25f, 1f);
-
-        // Waypoints are the approved 240px-stage preview scaled to the 128px
-        // mark. pitch = one (4,3)-viewBox-unit slab step so all slabs coincide
-        // on the middle footprint; back/middle/front are the exploded slots
-        // straddling the resting logo along its diagonal; arc is the hop over
-        // the top. Fixed z-order by design — the "behind" pass is faked with
-        // scale + dim because Composition cannot animate Canvas.ZIndex.
-        var pitch = new Vector2(21.3f, 16f);
-        var back = new Vector2(-20.3f, -14.9f);
-        var middle = new Vector2(2.1f, -2.1f);
-        var front = new Vector2(22.4f, 17.1f);
-        var arc = new Vector2(1.1f, -34.1f);
-
-        // Back slab: coincides, fans out first, hops over the top on beat 3.
-        StartKeyLoop(SceneMarkSlab0, duration,
-        [
-            new(0.00f, pitch),
-            new(0.12f, pitch, Easing: easeOut),
-            new(0.26f, back, 1.02f),
-            new(0.36f, back),
-            new(0.46f, middle, Easing: easeInOut),
-            new(0.56f, front, Easing: easeInOut),
-            new(0.60f, arc, 0.94f, 0.85f, arcEase),
-            new(0.64f, back, Easing: arcEase),
-            new(0.68f, back),
-            new(0.78f, Vector2.Zero, Easing: easeOut),
-            new(0.92f, Vector2.Zero),
-            new(1.00f, pitch, 0.99f, Easing: easeIn),
-        ]);
-
-        // Middle slab: hops over the top on beat 2.
-        StartKeyLoop(SceneMarkSlab1, duration,
-        [
-            new(0.00f, Vector2.Zero),
-            new(0.14f, Vector2.Zero, Easing: easeOut),
-            new(0.28f, middle, 1.02f),
-            new(0.36f, middle),
-            new(0.46f, front, Easing: easeInOut),
-            new(0.51f, arc, 0.94f, 0.85f, arcEase),
-            new(0.56f, back, Easing: arcEase),
-            new(0.64f, middle, Easing: easeInOut),
-            new(0.70f, middle),
-            new(0.80f, Vector2.Zero, Easing: easeOut),
-            new(0.92f, Vector2.Zero),
-            new(1.00f, Vector2.Zero),
-        ]);
-
-        // Front slab: hops over the top on beat 1.
-        StartKeyLoop(SceneMarkSlab2, duration,
-        [
-            new(0.00f, -pitch),
-            new(0.16f, -pitch, Easing: easeOut),
-            new(0.30f, front, 1.02f),
-            new(0.36f, front),
-            new(0.41f, arc, 0.94f, 0.85f, arcEase),
-            new(0.46f, back, Easing: arcEase),
-            new(0.56f, middle, Easing: easeInOut),
-            new(0.64f, front, Easing: easeInOut),
-            new(0.72f, front),
-            new(0.82f, Vector2.Zero, Easing: easeOut),
-            new(0.92f, Vector2.Zero),
-            new(1.00f, -pitch, 0.99f, Easing: easeIn),
-        ]);
-
         StartMarkGroupLoop(duration, easeOut, easeInOut);
         StartMarkHaloPulse(duration);
     }
@@ -649,13 +574,13 @@ public sealed partial class OnboardingWindow
     }
 
     /// <summary>
-    /// Parks the mark slabs and group on the exact logo pose — the static
+    /// Parks the mark on the exact logo pose — the static
     /// fallback for instant scene applies and disabled animations.
     /// </summary>
     private void ResetMarkPose()
     {
         foreach (var element in new UIElement[]
-                 { SceneMarkSlab0, SceneMarkSlab1, SceneMarkSlab2, SceneMarkGroup })
+                 { SceneMarkGroup })
         {
             Pose(element, 0f, 0f, 1f, 1f);
         }

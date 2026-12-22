@@ -498,7 +498,7 @@ internal static unsafe partial class ElevatedShellOutboundDropInterop
                 var worker = new Thread(ExplorerProbeStaWorkerLoop)
                 {
                     IsBackground = true,
-                    Name = "DeskBox.ElevatedExplorerProbeSta",
+                    Name = "FeatherDesk.ElevatedExplorerProbeSta",
                 };
                 worker.SetApartmentState(ApartmentState.STA);
                 s_explorerProbeWorker = worker;
@@ -730,7 +730,7 @@ internal static unsafe partial class ElevatedShellOutboundDropInterop
             })
             {
                 IsBackground = true,
-                Name = "DeskBox.ElevatedDesktopPosition",
+                Name = "FeatherDesk.ElevatedDesktopPosition",
             };
             worker.SetApartmentState(ApartmentState.STA);
             worker.Start();
@@ -787,7 +787,7 @@ internal static unsafe partial class ElevatedShellOutboundDropInterop
             })
             {
                 IsBackground = true,
-                Name = "DeskBox.ElevatedExplorerTarget",
+                Name = "FeatherDesk.ElevatedExplorerTarget",
             };
             worker.SetApartmentState(ApartmentState.STA);
             worker.Start();
@@ -1480,7 +1480,7 @@ internal static unsafe partial class ElevatedShellOutboundDropInterop
             })
             {
                 IsBackground = true,
-                Name = "DeskBox.ElevatedDesktopHitProbe",
+                Name = "FeatherDesk.ElevatedDesktopHitProbe",
             };
             worker.SetApartmentState(ApartmentState.STA);
             worker.Start();

@@ -319,10 +319,10 @@ public sealed class CustomWidgetAgentStudioTests
         Directory.CreateDirectory(tempDir);
         try
         {
-            string cursorLink = CustomWidgetAgentConnectorService.BuildCursorMcpDeepLink(@"C:\DeskBox\DeskBox.exe");
+            string cursorLink = CustomWidgetAgentConnectorService.BuildCursorMcpDeepLink(@"C:\DeskBox\FeatherDesk.exe");
             Assert.StartsWith("cursor://anysphere.cursor-deeplink/mcp/install?name=deskbox&config=", cursorLink, StringComparison.Ordinal);
 
-            string vscodeLink = CustomWidgetAgentConnectorService.BuildVsCodeMcpDeepLink(@"C:\DeskBox\DeskBox.exe");
+            string vscodeLink = CustomWidgetAgentConnectorService.BuildVsCodeMcpDeepLink(@"C:\DeskBox\FeatherDesk.exe");
             Assert.StartsWith("vscode:mcp/install?", vscodeLink, StringComparison.Ordinal);
 
             string widgetDir = Path.Combine(tempDir, "widget-sample");
@@ -341,7 +341,7 @@ public sealed class CustomWidgetAgentStudioTests
     [Fact]
     public void TrayMenu_OmitsWorkshopEntry_SoStudioOpensFromFeatureWidgetsSettings()
     {
-        string tempDir = Path.Combine(Path.GetTempPath(), $"deskbox-tray-ai-{Guid.NewGuid():N}");
+        string tempDir = Path.Combine(Path.GetTempPath(), $"featherdesk-tray-ai-{Guid.NewGuid():N}");
         Directory.CreateDirectory(tempDir);
         try
         {
@@ -1144,14 +1144,14 @@ public sealed class CustomWidgetAgentStudioTests
     {
         // 1. Protocol deep-link validation
         Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://studio?idea=%E5%96%9D%E6%B0%B4%E6%89%93%E5%8D%A1",
+            "featherdesk://studio?idea=%E5%96%9D%E6%B0%B4%E6%89%93%E5%8D%A1",
             out DeskBoxProtocolIntent? studioIntent,
             out _));
         Assert.Equal(DeskBoxProtocolAction.OpenStudio, studioIntent!.Action);
         Assert.Equal("喝水打卡", studioIntent.Idea);
 
         Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://install-widget?url=https%3A%2F%2Fdeskbox.fun%2Fwidgets%2Fpomodoro.json",
+            "featherdesk://install-widget?url=https%3A%2F%2Fdeskbox.fun%2Fwidgets%2Fpomodoro.json",
             out DeskBoxProtocolIntent? installIntent,
             out _));
         Assert.Equal(DeskBoxProtocolAction.InstallWidget, installIntent!.Action);
@@ -1159,11 +1159,11 @@ public sealed class CustomWidgetAgentStudioTests
 
         // Reject untrusted domain or non-HTTPS URL in install-widget
         Assert.False(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://install-widget?url=https%3A%2F%2Fevil.example.com%2Fwidget.json",
+            "featherdesk://install-widget?url=https%3A%2F%2Fevil.example.com%2Fwidget.json",
             out _,
             out _));
         Assert.False(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://install-widget?url=http%3A%2F%2Fdeskbox.fun%2Fwidget.json",
+            "featherdesk://install-widget?url=http%3A%2F%2Fdeskbox.fun%2Fwidget.json",
             out _,
             out _));
 
@@ -1747,7 +1747,7 @@ public sealed class CustomWidgetAgentStudioTests
 
         try
         {
-            const string fakeExe = @"C:\Program Files\DeskBox\DeskBox.exe";
+            const string fakeExe = @"C:\Program Files\DeskBox\FeatherDesk.exe";
 
             Assert.Contains("\"mcpServers\"", CustomWidgetAgentConnectorService.BuildMcpSnippet(McpConfigFormat.StandardJson, fakeExe), StringComparison.Ordinal);
             Assert.Contains("\"servers\"", CustomWidgetAgentConnectorService.BuildMcpSnippet(McpConfigFormat.VsCodeJson, fakeExe), StringComparison.Ordinal);
@@ -2140,13 +2140,13 @@ public sealed class CustomWidgetAgentStudioTests
         CustomWidgetParseResult deepActionResult = CustomWidgetManifestParser.Parse(nestedActionSb.ToString());
         Assert.Contains(deepActionResult.Diagnostics, d => d.IsError);
 
-        // 3. IsTrustedOfficialRemoteHost restricts GitHub hosts strictly to /Tianyu199509/DeskBox/ on default HTTPS port.
+        // 3. IsTrustedOfficialRemoteHost restricts GitHub hosts strictly to /shawnlxuan/FeatherDesk/ on default HTTPS port.
         Assert.True(CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(
             new Uri("https://deskbox.fun/catalog/widgets.v1.json")));
         Assert.True(CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(
             new Uri("https://cdn.deskbox.fun/widgets/sys-pulse.json")));
         Assert.True(CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(
-            new Uri("https://raw.githubusercontent.com/Tianyu199509/DeskBox/main/catalog/widgets.v1.json")));
+            new Uri("https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/widgets.v1.json")));
 
         Assert.False(CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(
             new Uri("https://deskbox.fun:8443/catalog/widgets.v1.json")));
@@ -2157,7 +2157,7 @@ public sealed class CustomWidgetAgentStudioTests
         Assert.False(CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(
             new Uri("https://objects.githubusercontent.com/github-production-release-asset/evil.json")));
         Assert.False(CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(
-            new Uri("https://raw.githubusercontent.com/Tianyu199509/DeskBox/%2e%2e/attacker/evil.json")));
+            new Uri("https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/%2e%2e/attacker/evil.json")));
 
         // 4. External imports claiming "origin": "official" and "id": "deskbox.*" are forcibly demoted to Community.
         string spoofedOfficialJson = """

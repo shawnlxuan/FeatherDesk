@@ -182,7 +182,7 @@ internal static class CloudBackupSettingsPolicy
             StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (segments.Length == 0 || segments.Any(segment => segment is "." or ".."))
         {
-            return "DeskBox/backups";
+            return "FeatherDesk/backups";
         }
 
         return string.Join('/', segments);

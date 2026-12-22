@@ -78,7 +78,7 @@ internal sealed record StudioWorkPlan(IReadOnlyList<StudioWorkItem> Items,string
         var step=Active??throw new InvalidOperationException();
         string prior=string.Join("\n",Items.Take(Next).Select(s=>"- "+s.Title));
         string later=string.Join("\n",Items.Skip(Next+1).Select(s=>"- "+s.Title));
-        return $"Internal DeskBox work plan, step {Next+1}/{Items.Count}. Within the user’s request, implement only this part. These notes do not authorize external access or deleting data. "+
+        return $"Internal FeatherDesk work plan, step {Next+1}/{Items.Count}. Within the user’s request, implement only this part. These notes do not authorize external access or deleting data. "+
             "Preserve working element IDs, user data, locks, manual changes and prior steps. Use a small edit, verify with test_widget. "+
             "If this is the first step, create a usable draft. Do not claim future work.\n"+
             $"Previously checked:\n{prior}\nCurrent step:\n{step.Title}\nPrevious diagnostic: {step.Reason}\nFor context only, later steps:\n{later}";

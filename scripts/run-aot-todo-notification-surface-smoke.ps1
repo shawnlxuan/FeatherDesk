@@ -32,7 +32,7 @@ $evidenceRoot = Join-Path `
     $repoRoot `
     ".artifacts\aot-todo-notification-surface-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-todo-notification-surface-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.TodoNotificationSurfaceSmoke.v1"
 
@@ -102,7 +102,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -344,7 +344,7 @@ try {
         throw "Todo notification surface process did not exit naturally."
     }
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     $runtimeFailureLogLines = @(
         Get-Content -LiteralPath $runtimeLogPath |
             Where-Object {
@@ -369,7 +369,7 @@ try {
     $archiveRoot = Join-Path $evidenceRoot "runs\$runId"
     New-Item -ItemType Directory -Path $archiveRoot -Force | Out-Null
     $archivedResultPath = Join-Path $archiveRoot "result.json"
-    $archivedLogPath = Join-Path $archiveRoot "DeskBox.log"
+    $archivedLogPath = Join-Path $archiveRoot "FeatherDesk.log"
     $archivedPreviewSessionPath = Join-Path $archiveRoot "preview-session.json"
     Copy-Item -LiteralPath $resultPath -Destination $archivedResultPath
     Copy-Item -LiteralPath $runtimeLogPath -Destination $archivedLogPath

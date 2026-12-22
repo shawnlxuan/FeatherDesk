@@ -18,7 +18,7 @@ internal static class FileShareInterop
         {
             try
             {
-                args.Request.Data.Properties.Title = files.Count == 1 ? files[0].Name : "DeskBox";
+                args.Request.Data.Properties.Title = files.Count == 1 ? files[0].Name : "FeatherDesk";
                 args.Request.Data.SetStorageItems(files);
                 supplied.TrySetResult();
             }

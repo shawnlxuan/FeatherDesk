@@ -80,7 +80,7 @@ internal sealed unsafe partial class ShortcutNativeModule
         {
             return ExplorerShellLaunchCallFailure(
                 ExplorerShellLaunchNativeCallFailure.MissingExport,
-                $"The DeskBox native export '{ExplorerShellLaunchExport}' is missing.");
+                $"The FeatherDesk native export '{ExplorerShellLaunchExport}' is missing.");
         }
 
         var launchExport =

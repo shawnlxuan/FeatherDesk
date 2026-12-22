@@ -248,7 +248,7 @@ internal static class StudioTurnResponseParser
                 }
             }
 
-            sb.AppendLine("[DeskBox Local Tool Result: inspectCapabilities]");
+            sb.AppendLine("[FeatherDesk Local Tool Result: inspectCapabilities]");
             if (matched.Count == 0)
             {
                 sb.Append("No exact capability matched. Available capability IDs: ")
@@ -314,7 +314,7 @@ internal static class StudioTurnResponseParser
                 $"[StudioAI] AgenticAction action=probeHttp nativeTools={useNativeTools} method={probeMethod} target={AiProviderCatalog.RedactUrlForLog(request.Url)} allowLocal={allowLocalProbe}");
             if (probeMethod is not ("GET" or "HEAD"))
             {
-                sb.AppendLine("[DeskBox Local Tool Result: probeHttp]");
+                sb.AppendLine("[FeatherDesk Local Tool Result: probeHttp]");
                 sb.Append("- URL: ").Append(probeMethod).Append(' ').AppendLine(request.Url);
                 sb.AppendLine("- Status: 0 (ok=false)");
                 sb.AppendLine("- Error: probeHttp only supports read-only GET or HEAD schema discovery. Do not execute mutating POST/PUT/PATCH/DELETE calls during authoring; emit runtime action 'http.request' in manifest.json instead.");
@@ -330,7 +330,7 @@ internal static class StudioTurnResponseParser
                     allowLocalAndHttp: allowLocalProbe,
                     ct: cancellationToken);
 
-                sb.AppendLine("[DeskBox Local Tool Result: probeHttp]");
+                sb.AppendLine("[FeatherDesk Local Tool Result: probeHttp]");
                 sb.Append("- URL: ").Append(probeMethod).Append(' ').AppendLine(request.Url);
                 sb.Append("- Status: ").Append(probe.StatusCode).Append(" (ok=").Append(probe.Succeeded ? "true" : "false").AppendLine(")");
                 if (!string.IsNullOrWhiteSpace(probe.ErrorMessage))

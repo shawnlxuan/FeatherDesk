@@ -44,14 +44,14 @@ begin
      HasInstallerCmdArg('/MIGRATEPERUSER') or (AllUsers and CurrentUser) or
      (Marked and ((ExplicitDirectory = '') or (not (AllUsers or CurrentUser)))) then
   begin
-    Log('DeskBox update rejected: missing or conflicting automatic installation parameters.');
+    Log('FeatherDesk update rejected: missing or conflicting automatic installation parameters.');
     Exit;
   end;
 
   if (ExistingInstallCount <> 1) or (not IsDeskBoxInstallPath(ExistingInstallPath)) or
      ((ExplicitDirectory <> '') and (not SameInstallPath(ExistingInstallPath, ExplicitDirectory))) then
   begin
-    Log('DeskBox update rejected: no unique matching install directory.');
+    Log('FeatherDesk update rejected: no unique matching install directory.');
     Exit;
   end;
 
@@ -64,13 +64,13 @@ begin
       IsOtherUserProfileInstallPath(ExistingInstallPath) or
       ((not UserInstall) and HasLoadedUserHiveRegistrationForPath(ExistingInstallPath)))) then
   begin
-    Log('DeskBox update rejected: existing installation scope does not match.');
+    Log('FeatherDesk update rejected: existing installation scope does not match.');
     Exit;
   end;
 
   if not CanUpgradeDeskBoxInPlace(ExistingInstallPath) then
   begin
-    Log('DeskBox update rejected: incompatible architecture or version.');
+    Log('FeatherDesk update rejected: incompatible architecture or version.');
     Exit;
   end;
 
@@ -78,7 +78,7 @@ begin
   AutomaticUpdate := True;
   // Other unregistered builds do not belong to this update.
   SetArrayLength(RunningUnregisteredProcessPaths, 0);
-  Log('DeskBox automatic update locked to ' + ExistingInstallPath + ' (' + GetInstallScopeName('') + ').');
+  Log('FeatherDesk automatic update locked to ' + ExistingInstallPath + ' (' + GetInstallScopeName('') + ').');
   Result := True;
 end;
 
@@ -120,8 +120,8 @@ begin
 #ifdef MyAppRuntimeArchitecture
   CacheDir := ExtractFileDir(ExtractFileDir(ExpandConstant('{srcexe}')));
   Managed := IsDeskBoxUpdateRun and
-    SameInstallPath(CacheDir, ExpandConstant('{localappdata}\DeskBox\updates')) and
-    (Pos('DESKBOX_SETUP_', Uppercase(ExtractFileName(ExpandConstant('{srcexe}')))) = 1);
+    SameInstallPath(CacheDir, ExpandConstant('{localappdata}\FeatherDesk\updates')) and
+    (Pos('FEATHERDESK_SETUP_', Uppercase(ExtractFileName(ExpandConstant('{srcexe}')))) = 1);
   // No prompt or relaunch for arbitrary unattended deployment scripts.
   if (not Managed) and (WizardSilent or (not IncompatibleSystem)) then Exit;
   Path := '';
@@ -137,13 +137,13 @@ begin
       NeedsArm64 := True;
     if not ExecAsOriginalUser(AddBackslash(Path) + DeskBoxLegacyExeName,
        '', Path, SW_SHOWNORMAL, ewNoWait, ErrorCode) then
-      Log('DeskBox legacy recovery failed, code=' + IntToStr(ErrorCode));
+      Log('FeatherDesk legacy recovery failed, code=' + IntToStr(ErrorCode));
   end;
   if NeedsArm64 then
   begin
-    Detail := FmtMessage(ExpandConstant('{cm:UpdateArm64Required}'), ['DeskBox_Setup_{#MyAppVersion}_arm64.exe']);
+    Detail := FmtMessage(ExpandConstant('{cm:UpdateArm64Required}'), ['FeatherDesk_Setup_{#MyAppVersion}_arm64.exe']);
     if MsgBox(Detail, mbInformation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
-      ShellExecAsOriginalUser('open', 'https://deskbox.fun/download/', '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+      ShellExecAsOriginalUser('open', 'https://github.com/shawnlxuan/FeatherDesk/releases', '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
   end
   else if ExistingInstallCount > 1 then
     MsgBox(ExpandConstant('{cm:MultipleInstallationsTitle}') + #13#10 +

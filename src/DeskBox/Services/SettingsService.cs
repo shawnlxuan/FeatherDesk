@@ -907,7 +907,7 @@ settings.FocusClickedWidgetOnRaise = false;
                         try
                         {
                             AppSettings parsed = JsonSerializer.Deserialize(json, SettingsJsonContext.Default.AppSettings)
-                                ?? throw new InvalidDataException("DeskBox settings JSON is empty.");
+                                ?? throw new InvalidDataException("FeatherDesk settings JSON is empty.");
                             loadedJsonHadAutoStartDefaultApplied = parsed.Core.AutoStart || parsed.Core.AutoStartDefaultApplied || AutoStartDefaultPolicy.HasAutoStartDefaultAppliedProperty(json);
                             return parsed;
                         }
@@ -3927,7 +3927,7 @@ settings.FocusClickedWidgetOnRaise = false;
     {
         return Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            "DeskBox");
+            "FeatherDesk");
     }
 
     public static string GetRecommendedManagedStorageRootPath()

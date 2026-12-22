@@ -11,8 +11,8 @@ namespace DeskBox.Services;
 /// </summary>
 public sealed class ManagedStorageDesktopShortcutService
 {
-    internal const string ShortcutFileName = "DeskBox Files.lnk";
-    internal const string ShortcutDescription = "DeskBox managed storage";
+    internal const string ShortcutFileName = "FeatherDesk Files.lnk";
+    internal const string ShortcutDescription = "FeatherDesk managed storage";
     private const int MaxNumberedShortcutCandidates = 99;
 
     private readonly SettingsService _settingsService;

@@ -358,13 +358,13 @@ else {
 }
 
 $requiredFiles = @(
-    "DeskBox.exe",
+    "FeatherDesk.exe",
     "DeskBox.Updater.exe",
     "DeskBox.ThumbnailProxy.exe",
     "DeskBox.UIAccess.exe",
     "deskbox_shell_ext.dll",
     "DeskBox.Shell.msix",
-    "DeskBox.pri",
+    "FeatherDesk.pri",
     "deskbox_native.dll",
     "deskbox_qjs.dll"
 )
@@ -423,7 +423,7 @@ foreach ($pdb in $pdbFiles) {
 }
 $symbolFiles = @(Get-ChildItem -LiteralPath $symbolsDir -Filter "*.pdb" -File -Recurse)
 foreach ($requiredSymbol in @(
-        "DeskBox.pdb",
+        "FeatherDesk.pdb",
         "DeskBox.Updater.pdb",
         "DeskBox.ThumbnailProxy.pdb",
         "DeskBox.UIAccess.pdb",
@@ -442,9 +442,9 @@ $forbiddenNames = @(
     "hostfxr.dll",
     "hostpolicy.dll",
     "System.Private.CoreLib.dll",
-    "DeskBox.dll",
-    "DeskBox.deps.json",
-    "DeskBox.runtimeconfig.json",
+    "FeatherDesk.dll",
+    "FeatherDesk.deps.json",
+    "FeatherDesk.runtimeconfig.json",
     "DeskBox.Updater.dll",
     "DeskBox.Updater.deps.json",
     "DeskBox.Updater.runtimeconfig.json"
@@ -459,7 +459,7 @@ if (@($publishedFiles | Where-Object Extension -eq ".pdb").Count -gt 0) {
 
 $peResults = @(
     foreach ($fileName in @(
-            "DeskBox.exe",
+            "FeatherDesk.exe",
             "DeskBox.Updater.exe",
             "DeskBox.ThumbnailProxy.exe",
             "DeskBox.UIAccess.exe",

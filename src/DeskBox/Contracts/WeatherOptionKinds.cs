@@ -29,7 +29,7 @@ public static class WeatherOptionKinds
     public const string SkinStandard = "Standard";
     public const string SkinRich = "Rich";
 
-    public const string IconStyleDeskBox = "DeskBox";
+    public const string IconStyleDeskBox = "FeatherDesk";
     public const string IconStyleFlat = "Flat";
     public const string IconStyleLine = "Line";
     public const string IconStyleFluent = "Fluent";

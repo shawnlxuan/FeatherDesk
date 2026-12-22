@@ -476,7 +476,7 @@ public sealed class SearchRedesignAndEnhancementsTests : IDisposable
     }
 
     [Theory]
-    [InlineData("DeskBox.exe")]
+    [InlineData("FeatherDesk.exe")]
     [InlineData("Program.cs")]
     [InlineData("Roadmap.pdf")]
     [InlineData("notes.md")]

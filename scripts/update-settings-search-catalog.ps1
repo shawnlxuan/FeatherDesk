@@ -16,6 +16,17 @@ function Get-SearchEntries([System.Xml.Linq.XElement]$Element, [string]$SectionT
     if ($typeName -in @('DataTemplate', 'ControlTemplate', 'ResourceDictionary') -or
         $typeName.EndsWith('.Resources')) { return }
 
+    # The project link is a button in the About header, outside the settings cards.
+    $label = $Element.Attribute($serviceNamespace + 'Localized.Key')
+    if ($SectionTag -eq 'About' -and $typeName -eq 'TextBlock' -and
+        $null -ne $label -and $label.Value -eq 'Settings.About.Website') {
+        [PSCustomObject]@{
+            SectionTag = $SectionTag
+            HeaderKey = 'Settings.About.Website'
+            DescriptionKey = 'Settings.About.WebsiteDescription'
+        }
+    }
+
     $header = $Element.Attribute($serviceNamespace + 'Localized.HeaderKey')
     if ($null -ne $header -and -not [string]::IsNullOrWhiteSpace($header.Value)) {
         $description = $Element.Attribute($serviceNamespace + 'Localized.DescriptionKey')

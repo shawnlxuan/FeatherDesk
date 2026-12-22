@@ -410,13 +410,13 @@ foreach ($pdb in $pdbFiles) {
 }
 
 $requiredFiles = @(
-    "DeskBox.exe",
+    "FeatherDesk.exe",
     "DeskBox.Updater.exe",
     "DeskBox.ThumbnailProxy.exe",
     "DeskBox.UIAccess.exe",
     "deskbox_shell_ext.dll",
     "DeskBox.Shell.msix",
-    "DeskBox.pri"
+    "FeatherDesk.pri"
 )
 if ($rustNativeEnabled) {
     $requiredFiles += "deskbox_native.dll"
@@ -523,9 +523,9 @@ $forbiddenFiles = @(
     "hostfxr.dll",
     "hostpolicy.dll",
     "System.Private.CoreLib.dll",
-    "DeskBox.dll",
-    "DeskBox.deps.json",
-    "DeskBox.runtimeconfig.json",
+    "FeatherDesk.dll",
+    "FeatherDesk.deps.json",
+    "FeatherDesk.runtimeconfig.json",
     "DeskBox.Updater.dll",
     "DeskBox.Updater.deps.json",
     "DeskBox.Updater.runtimeconfig.json"
@@ -545,7 +545,7 @@ if ($publishedPdbFiles.Count -gt 0) {
 
 $symbolFiles = @(Get-ChildItem -LiteralPath $symbolsDir -Filter "*.pdb" -File -Recurse)
 $requiredSymbolFiles = @(
-    "DeskBox.pdb",
+    "FeatherDesk.pdb",
     "DeskBox.Updater.pdb",
     "DeskBox.ThumbnailProxy.pdb",
     "DeskBox.UIAccess.pdb",
@@ -565,7 +565,7 @@ foreach ($requiredSymbolFile in $requiredSymbolFiles) {
 }
 
 $peFiles = @(
-    (Join-Path $publishDir "DeskBox.exe"),
+    (Join-Path $publishDir "FeatherDesk.exe"),
     (Join-Path $publishDir "DeskBox.Updater.exe"),
     (Join-Path $publishDir "DeskBox.ThumbnailProxy.exe"),
     (Join-Path $publishDir "DeskBox.UIAccess.exe"),

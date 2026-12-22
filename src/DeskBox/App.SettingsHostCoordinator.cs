@@ -80,7 +80,7 @@ public partial class App
         (_inProcessFallbackSettingsWindow is { IsVisibleToUser: true });
 
     /// <summary>
-    /// Out-of-process settings lives in a second <c>DeskBox.exe --settings</c> process with its
+    /// Out-of-process settings lives in a second <c>FeatherDesk.exe --settings</c> process with its
     /// own private heap and working set. Only block main-process memory
     /// cleanup / working-set trim while the host is actively recording a
     /// hotkey (hotkeys suspended on the main process).
@@ -368,7 +368,7 @@ public partial class App
             // second copy of the whole app; the process boundary alone is what
             // returns the settings UI memory when the window closes.
             string exePath = Environment.ProcessPath ??
-                Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+                Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
             var startInfo = new ProcessStartInfo(exePath)
             {
                 UseShellExecute = false,
@@ -1006,7 +1006,7 @@ public partial class App
         if (!string.IsNullOrWhiteSpace(protocolUri))
         {
             DeskBoxProtocolActivationService.StorePendingProtocolUri(protocolUri);
-            Log($"[Protocol] Forwarded deskbox:// URI to running instance uri={protocolUri}");
+            Log($"[Protocol] Forwarded featherdesk:// URI to running instance uri={protocolUri}");
         }
         else if (commandLineArgs.Any(static a => string.Equals(
                      a.Trim().Trim('"'),

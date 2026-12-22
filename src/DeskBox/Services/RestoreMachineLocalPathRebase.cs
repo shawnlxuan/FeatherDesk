@@ -57,11 +57,11 @@ internal static class RestoreMachineLocalPathRebase
 
         if (segmentIndex <= 0)
         {
-            segmentIndex = trimmed.LastIndexOf("\\DeskBox\\.appdata\\", StringComparison.OrdinalIgnoreCase);
+            segmentIndex = trimmed.LastIndexOf("\\FeatherDesk\\.appdata\\", StringComparison.OrdinalIgnoreCase);
             if (segmentIndex <= 0 &&
-                trimmed.EndsWith("\\DeskBox\\.appdata", StringComparison.OrdinalIgnoreCase))
+                trimmed.EndsWith("\\FeatherDesk\\.appdata", StringComparison.OrdinalIgnoreCase))
             {
-                segmentIndex = trimmed.Length - "\\DeskBox\\.appdata".Length;
+                segmentIndex = trimmed.Length - "\\FeatherDesk\\.appdata".Length;
             }
         }
 

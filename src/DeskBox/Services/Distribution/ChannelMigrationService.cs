@@ -69,7 +69,7 @@ internal static class ChannelMigrationService
         string directEffectiveRoot = currentChannel == AppDistributionChannel.MicrosoftStore
             ? ChannelCoexistenceService.GetSiblingDataRoot(
                 isCurrentMicrosoftStore: true,
-                dataPaths.LegacyLocalAppDataRoot.EndsWith("DeskBox", StringComparison.OrdinalIgnoreCase)
+                dataPaths.LegacyLocalAppDataRoot.EndsWith("FeatherDesk", StringComparison.OrdinalIgnoreCase)
                     ? (Path.GetDirectoryName(dataPaths.LegacyLocalAppDataRoot) ?? localAppData)
                     : localAppData,
                 userProfile)
@@ -182,17 +182,17 @@ internal static class ChannelMigrationService
                 storeRecoveryRoot);
             if (migratedFromLegacyStoreSubfolder)
             {
-                log?.Invoke("[ChannelMigration] Migrated legacy Store DeskBox\\.appdata profile into standalone .deskbox root.");
+                log?.Invoke("[ChannelMigration] Migrated legacy Store FeatherDesk\\.appdata profile into standalone .deskbox root.");
             }
         }
 
         if (!customProfile && packageLocalCache is not null)
         {
-            string cacheRoot = Path.Combine(packageLocalCache, "DeskBox");
+            string cacheRoot = Path.Combine(packageLocalCache, "FeatherDesk");
             bool adoptedCache = StoreProfileUpgrade.Import(cacheRoot,
-                Path.Combine(packageLocalCache, "DeskBox-Recovery"), storeDurableRoot, storeRecoveryRoot,
+                Path.Combine(packageLocalCache, "FeatherDesk-Recovery"), storeDurableRoot, storeRecoveryRoot,
                 split: false, logicalData: Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DeskBox", "data"));
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FeatherDesk", "data"));
             if (adoptedCache)
                 return new ChannelMigrationOutcome(ChannelMigrationOutcomeKind.MigratedFromLegacyStoreLocalCache);
         }

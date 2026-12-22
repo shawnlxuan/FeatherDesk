@@ -21,7 +21,7 @@ internal readonly record struct SearchDetailsLoadedPreview(
 
 /// <summary>
 /// Lightweight, NativeAOT-safe static preview loader for the search Details sidebar.
-/// Never loads video codecs or WebView2 into DeskBox.exe and always opens local files
+/// Never loads video codecs or WebView2 into FeatherDesk.exe and always opens local files
 /// with <c>FileShare.ReadWrite | FileShare.Delete</c> so user files are never locked.
 /// </summary>
 internal static class SearchDetailsPreviewLoader

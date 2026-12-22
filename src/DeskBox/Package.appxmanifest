@@ -12,15 +12,15 @@
   IgnorableNamespaces="uap uap5 desktop desktop4 desktop5 com rescap">
 
   <Identity
-    Name="D1FC332A.DeskBoxWidgets"
-    Publisher="CN=3B75AA4A-2433-4F71-9CC1-B644B26F474A"
+    Name="shawnlxuan.FeatherDesk"
+    Publisher="CN=shawnlxuan"
     Version="1.6.4.0" />
 
-  <mp:PhoneIdentity PhoneProductId="7bb59608-421d-4fd4-8f12-8929f87d086a" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <mp:PhoneIdentity PhoneProductId="b7d032b3-aaef-4b56-a470-260e73f80161" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
     <DisplayName>ms-resource:AppDisplayName</DisplayName>
-    <PublisherDisplayName>朱天雨</PublisherDisplayName>
+    <PublisherDisplayName>shawnlxuan</PublisherDisplayName>
     <Logo>Assets\Store\StoreLogo.png</Logo>
   </Properties>
 
@@ -66,13 +66,13 @@
       </uap:VisualElements>
       <Extensions>
         <uap:Extension Category="windows.protocol">
-          <uap:Protocol Name="deskbox">
-            <uap:DisplayName>DeskBox</uap:DisplayName>
+          <uap:Protocol Name="featherdesk">
+            <uap:DisplayName>FeatherDesk</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="dbxwidget">
-            <uap:DisplayName>DeskBox Widget</uap:DisplayName>
+            <uap:DisplayName>FeatherDesk Widget</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType>.dbxwidget</uap:FileType>
             </uap:SupportedFileTypes>
@@ -80,33 +80,33 @@
         </uap:Extension>
         <uap5:Extension Category="windows.startupTask">
           <uap5:StartupTask
-            TaskId="DeskBoxStartupTask"
+            TaskId="FeatherDeskStartupTask"
             Enabled="false"
             DisplayName="ms-resource:AppDisplayName" />
         </uap5:Extension>
         <uap5:Extension Category="windows.appExecutionAlias">
           <uap5:AppExecutionAlias>
-            <uap5:ExecutionAlias Alias="deskbox.exe" />
+            <uap5:ExecutionAlias Alias="featherdesk.exe" />
           </uap5:AppExecutionAlias>
         </uap5:Extension>
         <desktop:Extension Category="windows.toastNotificationActivation">
-          <desktop:ToastNotificationActivation ToastActivatorCLSID="4D54EEC6-13BE-4C8F-A8F7-81FE72F4B2C9" />
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="85D45845-F886-47B2-9F07-0AD2351D60B2" />
         </desktop:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
             <com:ExeServer
-              Executable="DeskBox.exe"
+              Executable="FeatherDesk.exe"
               Arguments="----AppNotificationActivated:"
-              DisplayName="DeskBox">
-              <com:Class Id="4D54EEC6-13BE-4C8F-A8F7-81FE72F4B2C9" DisplayName="DeskBox" />
+              DisplayName="FeatherDesk">
+              <com:Class Id="85D45845-F886-47B2-9F07-0AD2351D60B2" DisplayName="FeatherDesk" />
             </com:ExeServer>
-            <com:SurrogateServer DisplayName="DeskBox Shell Context Menu">
+            <com:SurrogateServer DisplayName="FeatherDesk Shell Context Menu">
               <com:Class
-                Id="8A7E4C20-5B92-4D3E-9A11-2F6C8B40E201"
+                Id="3465C720-5B92-4D3E-9A11-2F6C8B40E201"
                 Path="deskbox_shell_ext.dll"
                 ThreadingModel="Both" />
               <com:Class
-                Id="8A7E4C21-5B92-4D3E-9A11-2F6C8B40E202"
+                Id="3465C721-5B92-4D3E-9A11-2F6C8B40E202"
                 Path="deskbox_shell_ext.dll"
                 ThreadingModel="Both" />
             </com:SurrogateServer>
@@ -115,13 +115,13 @@
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
           <desktop4:FileExplorerContextMenus>
             <desktop4:ItemType Type="*">
-              <desktop4:Verb Id="DeskBoxSendItem" Clsid="8A7E4C20-5B92-4D3E-9A11-2F6C8B40E201" />
+              <desktop4:Verb Id="DeskBoxSendItem" Clsid="3465C720-5B92-4D3E-9A11-2F6C8B40E201" />
             </desktop4:ItemType>
             <desktop5:ItemType Type="Directory">
-              <desktop5:Verb Id="DeskBoxSendDirectory" Clsid="8A7E4C20-5B92-4D3E-9A11-2F6C8B40E201" />
+              <desktop5:Verb Id="DeskBoxSendDirectory" Clsid="3465C720-5B92-4D3E-9A11-2F6C8B40E201" />
             </desktop5:ItemType>
             <desktop5:ItemType Type="Directory\Background">
-              <desktop5:Verb Id="DeskBoxBackground" Clsid="8A7E4C21-5B92-4D3E-9A11-2F6C8B40E202" />
+              <desktop5:Verb Id="DeskBoxBackground" Clsid="3465C721-5B92-4D3E-9A11-2F6C8B40E202" />
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>

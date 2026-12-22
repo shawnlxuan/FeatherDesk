@@ -107,7 +107,7 @@ public sealed class ClipboardWidgetTests
 
         Assert.False(ClipboardClassifier.IsHighConfidenceSecret("Meeting notes: ship Clipboard widget v1 today."));
         Assert.False(ClipboardClassifier.IsHighConfidenceSecret("https://learn.microsoft.com/en-us/windows/apps/design/"));
-        Assert.False(ClipboardClassifier.IsHighConfidenceSecret(@"C:\Program Files\DeskBox\DeskBox.exe"));
+        Assert.False(ClipboardClassifier.IsHighConfidenceSecret(@"C:\Program Files\DeskBox\FeatherDesk.exe"));
 
         string maskedOpenAi = ClipboardClassifier.MaskSecretForDisplay(openAiKey);
         Assert.Contains("••••••••••••", maskedOpenAi, StringComparison.Ordinal);

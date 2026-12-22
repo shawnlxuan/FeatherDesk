@@ -437,10 +437,10 @@ public static partial class ClipboardClassifier
             name = name[..^4].Trim();
         }
 
-        if (string.Equals(name, "DeskBox.Settings", StringComparison.OrdinalIgnoreCase) ||
+        if (string.Equals(name, "FeatherDesk.Settings", StringComparison.OrdinalIgnoreCase) ||
             string.Equals(name, "DeskBox.ThumbnailProxy", StringComparison.OrdinalIgnoreCase))
         {
-            return "DeskBox";
+            return "FeatherDesk";
         }
 
         return name;

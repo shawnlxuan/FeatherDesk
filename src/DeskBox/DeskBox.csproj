@@ -6,6 +6,11 @@
     <!-- Keep the compile-time SDK modern while declaring the supported Win10 floor explicitly. -->
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <RootNamespace>DeskBox</RootNamespace>
+    <AssemblyName>FeatherDesk</AssemblyName>
+    <PackageId>DeskBox</PackageId>
+    <Product>FeatherDesk</Product>
+    <Company>shawnlxuan</Company>
+    <Description>FeatherDesk · Independent Windows desktop organizer</Description>
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -35,7 +40,7 @@
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <GarbageCollectionAdaptationMode>1</GarbageCollectionAdaptationMode>
-    <ApplicationIcon>Assets\deskbox.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\featherdesk.ico</ApplicationIcon>
     <DefaultItemExcludes>$(DefaultItemExcludes);**\.mimosa\**;ShellExtension\**</DefaultItemExcludes>
   </PropertyGroup>
 
@@ -366,28 +371,12 @@
   </Target>
 
   <ItemGroup>
-    <!--
-      Microsoft.WinUI.props adds every file below Assets as Content before this
-      project is evaluated. Remove the Direct-only support images first, then
-      opt them back in only for Direct builds so Store packaging cannot inherit
-      them through the SDK wildcard.
-    -->
-    <Content Remove="Assets\wechat-qrcode.jpg" />
-    <Content Remove="Assets\Support\*.png" />
-    <Content Remove="Assets\SupportIcons\*.svg" Condition="'$(DeskBoxDistribution)' == 'Store'" />
     <Content Remove="Assets\CustomWidgets\capability-registry.json" />
     <EmbeddedResource Include="Assets\CustomWidgets\capability-registry.json" LogicalName="DeskBox.Assets.CustomWidgets.capability-registry.json" />
     <!-- city data ships as external Content (Assets\Cities\cities.json) -->
 
 
 
-    <Content Include="Assets\wechat-qrcode.jpg" Condition="'$(DeskBoxDistribution)' != 'Store'">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Assets\Support\*.png" Condition="'$(DeskBoxDistribution)' != 'Store'">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
     <Content Include="Strings\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -415,19 +404,10 @@
 
   <ItemGroup>
     <Content Update="Assets\Materials\*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Update="Assets\deskbox.ico">
+    <Content Update="Assets\featherdesk.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="Assets\deskbox.svg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Update="Assets\deskbox-mark-slab-0.svg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Update="Assets\deskbox-mark-slab-1.svg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Update="Assets\deskbox-mark-slab-2.svg">
+    <Content Update="Assets\featherdesk.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Update="Assets\OnboardingScene\file-txt.png">
@@ -439,19 +419,13 @@
     <Content Update="Assets\OnboardingScene\file-jpg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="Assets\deskbox-tray-light.ico">
+    <Content Update="Assets\featherdesk-tray-light.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="Assets\deskbox-tray-dark.ico">
+    <Content Update="Assets\featherdesk-tray-dark.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Update="Assets\deskbox-tray-light.svg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Update="Assets\deskbox-tray-dark.svg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Update="Assets\SupportIcons\*.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+
     <Content Update="Assets\SettingsNavIcons\*.svg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -611,7 +585,7 @@
     <ItemGroup>
       <PackagingOutputs
         Remove="@(PackagingOutputs)"
-        Condition="'%(PackagingOutputs.TargetPath)' == 'DeskBox.deps.json' or '%(PackagingOutputs.TargetPath)' == 'DeskBox.runtimeconfig.json'" />
+        Condition="'%(PackagingOutputs.TargetPath)' == 'FeatherDesk.deps.json' or '%(PackagingOutputs.TargetPath)' == 'FeatherDesk.runtimeconfig.json'" />
     </ItemGroup>
   </Target>
 

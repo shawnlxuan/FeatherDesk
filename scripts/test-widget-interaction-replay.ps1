@@ -5,7 +5,7 @@
     a script with unknown semantics and a dense action grid in a disposable WinUI host.
 #>
 [CmdletBinding()]
-param([string]$Executable=(Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/DeskBox.exe'))
+param([string]$Executable=(Join-Path $PSScriptRoot '../src/DeskBox/bin/x64/Debug/net10.0-windows10.0.22621.0/FeatherDesk.exe'))
 $ErrorActionPreference='Stop'
 $outDir=Join-Path $PSScriptRoot ('../.artifacts/input-replay-'+[guid]::NewGuid().ToString('N'))
 Write-Output "Evidence in $outDir"

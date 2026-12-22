@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
 Generates multi-file Windows Package Manager (`winget-pkgs`) YAML manifests and a `Scoop` JSON manifest
-for an Authenticode-signed DeskBox Direct release, in accordance with LICENSING.md Section 2.
+for an Authenticode-signed FeatherDesk Direct release, in accordance with LICENSING.md Section 2.
 
 .DESCRIPTION
 Refuses to generate public package-manager manifests for unsigned or self-signed installers
@@ -26,11 +26,11 @@ param(
 
     [string]$ReleaseDate = "",
 
-    [string]$DownloadUrlBase = "https://github.com/Tianyu199509/DeskBox/releases/download",
+    [string]$DownloadUrlBase = "https://github.com/shawnlxuan/FeatherDesk/releases/download",
 
     [string]$ManifestSchemaVersion = "1.9.0",
 
-    [string]$ExpectedSignerSubjectContains = "CN=Tianyu Zhu",
+    [string]$ExpectedSignerSubjectContains = "CN=shawnlxuan",
 
     [string]$ExpectedIssuerContains = "Certum Code Signing",
 
@@ -63,7 +63,7 @@ if (-not (Test-Path -LiteralPath $resolvedArm64Path -PathType Leaf)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
-    $OutputDirectory = Join-Path $artifactRoot "winget\manifests\t\Tianyu199509\DeskBox\$Version"
+    $OutputDirectory = Join-Path $artifactRoot "winget\manifests\s\shawnlxuan\FeatherDesk\$Version"
 }
 elseif (-not [System.IO.Path]::IsPathRooted($OutputDirectory)) {
     $OutputDirectory = Join-Path $repoRoot $OutputDirectory
@@ -72,7 +72,7 @@ $resolvedOutputDir = [System.IO.Path]::GetFullPath($OutputDirectory)
 
 if (-not $SkipScoopManifest) {
     if ([string]::IsNullOrWhiteSpace($ScoopOutputPath)) {
-        $ScoopOutputPath = Join-Path $artifactRoot "scoop\deskbox.json"
+        $ScoopOutputPath = Join-Path $artifactRoot "scoop\featherdesk.json"
     }
     elseif (-not [System.IO.Path]::IsPathRooted($ScoopOutputPath)) {
         $ScoopOutputPath = Join-Path $repoRoot $ScoopOutputPath
@@ -170,10 +170,10 @@ if ($x64Sha256 -eq $arm64Sha256) {
 }
 
 $trimmedBase = $DownloadUrlBase.TrimEnd('/')
-$x64Url = "$trimmedBase/v$Version/DeskBox_Setup_${Version}_x64.exe"
-$arm64Url = "$trimmedBase/v$Version/DeskBox_Setup_${Version}_arm64.exe"
-$packageIdentifier = "Tianyu199509.DeskBox"
-$innoProductCode = "{5E052824-3456-427E-9759-3BCAE078A1D3}_is1"
+$x64Url = "$trimmedBase/v$Version/FeatherDesk_Setup_${Version}_x64.exe"
+$arm64Url = "$trimmedBase/v$Version/FeatherDesk_Setup_${Version}_arm64.exe"
+$packageIdentifier = "shawnlxuan.FeatherDesk"
+$innoProductCode = "{F857D4E8-30C3-4204-B366-E1A67B7429FB}_is1"
 
 if (Test-Path -LiteralPath $resolvedOutputDir) {
     Remove-Item -LiteralPath $resolvedOutputDir -Recurse -Force
@@ -219,13 +219,13 @@ InstallModes:
   - silent
   - silentWithProgress
 Protocols:
-  - deskbox
+  - featherdesk
 FileExtensions:
   - dbxwidget
 ReleaseDate: $ReleaseDate
 AppsAndFeaturesEntries:
-  - DisplayName: DeskBox $Version
-    Publisher: Tianyu Zhu
+  - DisplayName: FeatherDesk $Version
+    Publisher: shawnlxuan
     DisplayVersion: $Version
     ProductCode: '$innoProductCode'
 Installers:
@@ -269,19 +269,19 @@ $enUsManifest = @"
 PackageIdentifier: $packageIdentifier
 PackageVersion: $Version
 PackageLocale: en-US
-Publisher: Tianyu Zhu
-PublisherUrl: https://deskbox.fun
-PublisherSupportUrl: https://github.com/Tianyu199509/DeskBox/issues
-PrivacyUrl: https://github.com/Tianyu199509/DeskBox/blob/main/docs/code-signing.md#privacy-statement
-Author: Tianyu Zhu
-PackageName: DeskBox
-PackageUrl: https://deskbox.fun
-License: GPL-3.0-or-Commercial
-LicenseUrl: https://github.com/Tianyu199509/DeskBox/blob/main/LICENSING.md
-Copyright: Copyright (c) 2026 Tianyu Zhu. All rights reserved.
+Publisher: shawnlxuan
+PublisherUrl: https://github.com/shawnlxuan/FeatherDesk
+PublisherSupportUrl: https://github.com/shawnlxuan/FeatherDesk/blob/main/SUPPORT.md
+PrivacyUrl: https://github.com/shawnlxuan/FeatherDesk/blob/main/PRIVACY.md
+Author: shawnlxuan
+PackageName: FeatherDesk
+PackageUrl: https://github.com/shawnlxuan/FeatherDesk
+License: GPL-3.0-only
+LicenseUrl: https://github.com/shawnlxuan/FeatherDesk/blob/main/LICENSE
+Copyright: Copyright (c) Tianyu Zhu and FeatherDesk contributors.
 ShortDescription: Native Windows 10/11 desktop organizer, workspace boxes, productivity widgets, and custom widget studio.
-Description: DeskBox is a native Windows 10/11 desktop organization and lightweight widget suite built with WinUI 3, .NET Native AOT, and Rust. Organize desktop icons into collapsible workspace boxes, search files, manage todos, quick notes, clipboard history, Pomodoro timers, media controls, and declarative custom widgets offline.
-Moniker: deskbox
+Description: FeatherDesk is an independent fork of DeskBox. It is a native Windows 10/11 desktop organization and lightweight widget suite built with WinUI 3, .NET Native AOT, and Rust. Organize desktop icons into collapsible workspace boxes, search files, manage todos, quick notes, clipboard history, Pomodoro timers, media controls, and declarative custom widgets offline.
+Moniker: featherdesk
 Tags:
   - clipboard
   - desktop
@@ -293,13 +293,13 @@ Tags:
   - todo
   - widgets
   - winui3
-ReleaseNotesUrl: https://github.com/Tianyu199509/DeskBox/releases/tag/v$Version
+ReleaseNotesUrl: https://github.com/shawnlxuan/FeatherDesk/releases/tag/v$Version
 ManifestType: defaultLocale
 ManifestVersion: $ManifestSchemaVersion
 "@
 
 $zhShortDesc = [regex]::Unescape('\u539F\u751F Windows 10/11 \u684C\u9762\u6536\u7EB3\u683C\u3001\u6548\u7387\u5C0F\u7EC4\u4EF6\u4E0E\u81EA\u5B9A\u4E49\u7EC4\u4EF6\u5DE5\u574A\u3002')
-$zhFullDesc = [regex]::Unescape('DeskBox \u662F\u57FA\u4E8E WinUI 3\u3001.NET Native AOT \u4E0E Rust \u539F\u751F\u5C42\u6784\u5EFA\u7684\u8F7B\u91CF\u7EA7 Windows 10/11 \u684C\u9762\u6574\u7406\u4E0E\u6548\u7387\u7EC4\u4EF6\u5DE5\u5177\uFF0C\u652F\u6301\u6587\u4EF6\u6536\u7EB3\u683C\u3001\u6587\u4EF6\u5939\u6620\u5C04\u3001\u5FEB\u6377\u7C98\u8D34\u3001\u5F85\u529E\u3001\u968F\u8BB0\u3001\u756A\u8304\u949F\u3001\u684C\u9762\u641C\u7D22\u4E0E\u58F0\u660E\u5F0F\u81EA\u5B9A\u4E49\u7EC4\u4EF6\u5DE5\u574A\u3002')
+$zhFullDesc = [regex]::Unescape('FeatherDesk \u662F\u57FA\u4E8E WinUI 3\u3001.NET Native AOT \u4E0E Rust \u539F\u751F\u5C42\u6784\u5EFA\u7684\u8F7B\u91CF\u7EA7 Windows 10/11 \u684C\u9762\u6574\u7406\u4E0E\u6548\u7387\u7EC4\u4EF6\u5DE5\u5177\uFF0C\u652F\u6301\u6587\u4EF6\u6536\u7EB3\u683C\u3001\u6587\u4EF6\u5939\u6620\u5C04\u3001\u5FEB\u6377\u7C98\u8D34\u3001\u5F85\u529E\u3001\u968F\u8BB0\u3001\u756A\u8304\u949F\u3001\u684C\u9762\u641C\u7D22\u4E0E\u58F0\u660E\u5F0F\u81EA\u5B9A\u4E49\u7EC4\u4EF6\u5DE5\u574A\u3002')
 $zhTagClipboard = [regex]::Unescape('\u526A\u8D34\u677F')
 $zhTagWidgets = [regex]::Unescape('\u5C0F\u7EC4\u4EF6')
 $zhTagTodo = [regex]::Unescape('\u5F85\u529E')
@@ -314,16 +314,16 @@ $zhCnManifest = @"
 PackageIdentifier: $packageIdentifier
 PackageVersion: $Version
 PackageLocale: zh-CN
-Publisher: Tianyu Zhu
-PublisherUrl: https://deskbox.fun
-PublisherSupportUrl: https://github.com/Tianyu199509/DeskBox/issues
-PrivacyUrl: https://github.com/Tianyu199509/DeskBox/blob/main/docs/code-signing.md#privacy-statement
-Author: Tianyu Zhu
-PackageName: DeskBox
-PackageUrl: https://deskbox.fun
-License: GPL-3.0-or-Commercial
-LicenseUrl: https://github.com/Tianyu199509/DeskBox/blob/main/LICENSING.md
-Copyright: Copyright (c) 2026 Tianyu Zhu. All rights reserved.
+Publisher: shawnlxuan
+PublisherUrl: https://github.com/shawnlxuan/FeatherDesk
+PublisherSupportUrl: https://github.com/shawnlxuan/FeatherDesk/blob/main/SUPPORT.md
+PrivacyUrl: https://github.com/shawnlxuan/FeatherDesk/blob/main/PRIVACY.md
+Author: shawnlxuan
+PackageName: FeatherDesk
+PackageUrl: https://github.com/shawnlxuan/FeatherDesk
+License: GPL-3.0-only
+LicenseUrl: https://github.com/shawnlxuan/FeatherDesk/blob/main/LICENSE
+Copyright: Copyright (c) Tianyu Zhu and FeatherDesk contributors.
 ShortDescription: $zhShortDesc
 Description: $zhFullDesc
 Tags:
@@ -334,7 +334,7 @@ Tags:
   - $zhTagOrganizer
   - $zhTagBoxes
   - $zhTagDesktopWidgets
-ReleaseNotesUrl: https://github.com/Tianyu199509/DeskBox/releases/tag/v$Version
+ReleaseNotesUrl: https://github.com/shawnlxuan/FeatherDesk/releases/tag/v$Version
 ManifestType: locale
 ManifestVersion: $ManifestSchemaVersion
 "@
@@ -351,10 +351,10 @@ if (-not $SkipScoopManifest) {
     $scoopObject = [ordered]@{
         version     = $Version
         description = "Native Windows 10/11 desktop organizer, workspace boxes, and custom widget studio."
-        homepage    = "https://deskbox.fun"
+        homepage    = "https://github.com/shawnlxuan/FeatherDesk"
         license     = [ordered]@{
-            identifier = "GPL-3.0-or-Commercial"
-            url        = "https://github.com/Tianyu199509/DeskBox/blob/main/LICENSING.md"
+            identifier = "GPL-3.0-only"
+            url        = "https://github.com/shawnlxuan/FeatherDesk/blob/main/LICENSE"
         }
         architecture = [ordered]@{
             "64bit" = [ordered]@{
@@ -384,23 +384,23 @@ if (-not $SkipScoopManifest) {
             )
         }
         shortcuts   = @(
-            , @("DeskBox.exe", "DeskBox")
+            , @("FeatherDesk.exe", "FeatherDesk")
         )
         checkver    = [ordered]@{
-            github = "https://github.com/Tianyu199509/DeskBox"
+            github = "https://github.com/shawnlxuan/FeatherDesk"
         }
         autoupdate  = [ordered]@{
             architecture = [ordered]@{
                 "64bit" = [ordered]@{
-                    url  = "$trimmedBase/v`$version/DeskBox_Setup_`$version_x64.exe"
+                    url  = "$trimmedBase/v`$version/FeatherDesk_Setup_`$version_x64.exe"
                     hash = [ordered]@{
-                        url = "$trimmedBase/v`$version/DeskBox_Setup_`$version_x64.exe.sha256"
+                        url = "$trimmedBase/v`$version/FeatherDesk_Setup_`$version_x64.exe.sha256"
                     }
                 }
                 "arm64" = [ordered]@{
-                    url  = "$trimmedBase/v`$version/DeskBox_Setup_`$version_arm64.exe"
+                    url  = "$trimmedBase/v`$version/FeatherDesk_Setup_`$version_arm64.exe"
                     hash = [ordered]@{
-                        url = "$trimmedBase/v`$version/DeskBox_Setup_`$version_arm64.exe.sha256"
+                        url = "$trimmedBase/v`$version/FeatherDesk_Setup_`$version_arm64.exe.sha256"
                     }
                 }
             }

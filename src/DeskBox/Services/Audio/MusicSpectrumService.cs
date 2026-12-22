@@ -160,7 +160,7 @@ internal sealed unsafe class MusicSpectrumService
         var thread = new Thread(() => RunCaptureLoop(generation, stopSignal))
         {
             IsBackground = true,
-            Name = "DeskBox.MusicSpectrumCapture",
+            Name = "FeatherDesk.MusicSpectrumCapture",
             Priority = ThreadPriority.Normal
         };
         _captureThread = thread;

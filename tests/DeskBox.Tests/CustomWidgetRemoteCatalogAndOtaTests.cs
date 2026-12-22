@@ -157,7 +157,7 @@ public sealed class CustomWidgetRemoteCatalogAndOtaTests
                     "ar-SA": "مزامنة الصوت"
                   },
                   "version": "2.1.0",
-                  "bundleUrl": "https://deskbox.fun/widgets/bundles/music-pulse.deskbox-widget"
+                  "bundleUrl": "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/bundles/music-pulse.deskbox-widget"
                 },
                 {
                   "id": "todo-radar",
@@ -165,8 +165,8 @@ public sealed class CustomWidgetRemoteCatalogAndOtaTests
                   "name": "待办雷达",
                   "nameEn": "Todo Radar",
                   "version": "1.4.0",
-                  "manifestUrl": "https://deskbox.fun/widgets/manifests/todo-radar.json",
-                  "logicUrl": "https://deskbox.fun/widgets/manifests/todo-radar.logic.js",
+                  "manifestUrl": "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/manifests/todo-radar.json",
+                  "logicUrl": "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/manifests/todo-radar.logic.js",
                   "baseLocale": "zh-CN",
                   "locales": {
                     "zh-CN": { "meta.name": "待办雷达", "meta.desc": "原生待办进度概览" },
@@ -197,7 +197,7 @@ public sealed class CustomWidgetRemoteCatalogAndOtaTests
                     return resp;
                 }
 
-                if (url == "https://deskbox.fun/widgets/bundles/music-pulse.deskbox-widget")
+                if (url == "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/bundles/music-pulse.deskbox-widget")
                 {
                     var resp = new HttpResponseMessage(HttpStatusCode.OK)
                     {
@@ -207,7 +207,7 @@ public sealed class CustomWidgetRemoteCatalogAndOtaTests
                     return resp;
                 }
 
-                if (url == "https://deskbox.fun/widgets/manifests/todo-radar.json")
+                if (url == "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/manifests/todo-radar.json")
                 {
                     return new HttpResponseMessage(HttpStatusCode.OK)
                     {
@@ -215,7 +215,7 @@ public sealed class CustomWidgetRemoteCatalogAndOtaTests
                     };
                 }
 
-                if (url == "https://deskbox.fun/widgets/manifests/todo-radar.logic.js")
+                if (url == "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/manifests/todo-radar.logic.js")
                 {
                     return new HttpResponseMessage(HttpStatusCode.OK)
                     {

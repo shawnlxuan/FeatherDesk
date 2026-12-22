@@ -171,15 +171,7 @@ public sealed partial class SettingsWindow
             return;
         }
 
-#if !DESKBOX_STORE
-        if (AboutWechatQrContainer.Child is Image aboutQrImage && aboutQrImage.Source is null)
-        {
-            aboutQrImage.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
-                new Uri("ms-appx:///Assets/wechat-qrcode.jpg"));
-        }
-#endif
-
-        AboutMeDialog.XamlRoot = SettingsRoot.XamlRoot;
+AboutMeDialog.XamlRoot = SettingsRoot.XamlRoot;
         AboutMeDialog.RequestedTheme = NeutralInteractionBrush.ResolveEffectiveElementTheme(SettingsRoot);
         AboutMeDialog.CloseButtonText = _localizationService.T("Settings.Dialog.AboutMeClose");
         try

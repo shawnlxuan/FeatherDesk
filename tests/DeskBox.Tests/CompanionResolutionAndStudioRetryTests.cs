@@ -14,7 +14,7 @@ public sealed class CompanionResolutionAndStudioRetryTests
     public void AppExecutablePath_ResolvesMainDeskBoxExe_FromSettingsAndUpdaterCompanions()
     {
         const string installDir = @"C:\Program Files\DeskBox";
-        string mainExe = Path.Combine(installDir, "DeskBox.exe");
+        string mainExe = Path.Combine(installDir, "FeatherDesk.exe");
         string settingsExe = Path.Combine(installDir, "DeskBox.Settings.exe");
         string updaterExe = Path.Combine(installDir, "DeskBox.Updater.exe");
 
@@ -59,14 +59,14 @@ public sealed class CompanionResolutionAndStudioRetryTests
 
         try
         {
-            string mainExe = Path.Combine(tempInstallDir, "DeskBox.exe");
+            string mainExe = Path.Combine(tempInstallDir, "FeatherDesk.exe");
             string settingsExe = Path.Combine(tempInstallDir, "DeskBox.Settings.exe");
-            string foreignExe = Path.Combine(otherInstallDir, "DeskBox.exe");
+            string foreignExe = Path.Combine(otherInstallDir, "FeatherDesk.exe");
             File.WriteAllText(mainExe, "stub");
             File.WriteAllText(settingsExe, "stub");
             File.WriteAllText(foreignExe, "stub");
 
-            // 1. Existing task registered by main DeskBox.exe is recognized as Enabled inside DeskBox.Settings.exe
+            // 1. Existing task registered by main FeatherDesk.exe is recognized as Enabled inside DeskBox.Settings.exe
             var backend = new StubTaskBackend
             {
                 Registration = CreateTask(mainExe)
@@ -89,7 +89,7 @@ public sealed class CompanionResolutionAndStudioRetryTests
             Assert.Equal(mainExe, backend.Registration?.ExecutablePath);
 
             // 2. Self-heal: if an earlier buggy companion run registered DeskBox.Settings.exe in the same directory,
-            // it does NOT lock out with PathMismatch and cleanly repairs to DeskBox.exe on Enable or Migration.
+            // it does NOT lock out with PathMismatch and cleanly repairs to FeatherDesk.exe on Enable or Migration.
             backend.Registration = CreateTask(settingsExe);
             Assert.Equal(StartupRegistrationState.NotRegistered, settingsHostStartup.GetState());
 

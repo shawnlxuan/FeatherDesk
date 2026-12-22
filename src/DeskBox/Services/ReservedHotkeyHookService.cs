@@ -200,7 +200,7 @@ internal sealed class ReservedHotkeyHookService : IDisposable
             thread = new Thread(() => HookThreadMain(ready, generation))
             {
                 IsBackground = true,
-                Name = "DeskBox.ReservedHotkeyHook"
+                Name = "FeatherDesk.ReservedHotkeyHook"
             };
             _thread = thread;
         }

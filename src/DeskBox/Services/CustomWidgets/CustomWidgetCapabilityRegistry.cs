@@ -680,8 +680,8 @@ public static partial class CustomWidgetCapabilityRegistry
 
         var sb = new StringBuilder(4096);
         sb.AppendLine(isChinese
-            ? "## 会话已加载的 DeskBox 能力域契约（KV 缓存稳定前缀，严格遵循以下精确签名，勿重复调用 `inspect_capabilities` 查阅这些包）"
-            : "## Session-Loaded DeskBox Domain Capability Contracts (KV-Cache Stable Prefix — follow exact signatures; do NOT re-query these packs via `inspect_capabilities`)");
+            ? "## 会话已加载的 FeatherDesk 能力域契约（KV 缓存稳定前缀，严格遵循以下精确签名，勿重复调用 `inspect_capabilities` 查阅这些包）"
+            : "## Session-Loaded FeatherDesk Domain Capability Contracts (KV-Cache Stable Prefix — follow exact signatures; do NOT re-query these packs via `inspect_capabilities`)");
         sb.Append(isChinese ? "已加载能力包: " : "Loaded packs: ")
           .AppendLine(string.Join(", ", sortedPackIds.Select(static p => $"`{p}`")));
 
@@ -941,7 +941,7 @@ public static partial class CustomWidgetCapabilityRegistry
         var sb = new StringBuilder(4096);
         if (isChinese)
         {
-            sb.AppendLine("## DeskBox 原生能力与组件总目录 (Schema v1 扁平元素图)");
+            sb.AppendLine("## FeatherDesk 原生能力与组件总目录 (Schema v1 扁平元素图)");
             sb.AppendLine("- Grid 和横向 Stack 用 collapseBelow 在窄容器里转为单列。查询 design 获取 WinUI 设计规范。");
             sb.AppendLine("- 操作列表优先用 DropDownButton + menuItems，选择用 Select。轻量表单可以用带标题的 popovers + 纵向 Stack，不必重复标题或外边距。带标题和 bind 的 Slider 支持精确输入。提交操作放在表单末尾，用 accent 标记主按钮，校验通过再调用 popover.close。");
             sb.AppendLine("- 根字段: `schemaVersion: 1`, `id` (`custom.<slug>`), `name`（多语言包可用 `${$i18n.widgetName}`）, `icon`（优先用表达主题的 Emoji，如 `🌤️`；节点 `icon` 统一用语义名如 `add`/`edit`/`delete`/`export`/`folder`/`play`/`pause`/`refresh`/`save`/`copy`/`search`/`check`/`close`/`settings`/`download`/`upload`/`volume`/`mute`/`pin`/`sparkles`，禁手写 PUA 码）, `defaultSize: { width, height }`（仅控制初始尺寸；最小尺寸由宿主统一接管，禁写 `minSize`）, `autoSize`（可选：`\"height\"` 或 `{ \"mode\": \"height\", \"minHeight\": 80, \"maxHeight\": 680 }`，用于一言/日签/短笺等动态高度卡片自动随内容伸缩窗口高度）, `\"settings\"`, `state`（原生支持布尔/数字/数组/对象）, `collections`, `sources`, `script`, `popovers`（`{ \"popId\": { \"title\", \"width\", \"root\": \"pop_body\" } }`）, `onDrop`, `capsule`, `root`（根元素 ID，如 `\"main\"`）, `elements`（扁平字典 `{ \"<elemId>\": { \"type\": \"...\", \"children\": [\"child_id\"] } }`，容器存子元素 ID 字符串数组，`itemTemplate`/`pane`/`actionButton` 存元素 ID 字符串）。");
@@ -978,7 +978,7 @@ public static partial class CustomWidgetCapabilityRegistry
             return sb.ToString().TrimEnd();
         }
 
-        sb.AppendLine("## DeskBox Native Capability & Component Directory (Schema v1 Flat Element Graph)");
+        sb.AppendLine("## FeatherDesk Native Capability & Component Directory (Schema v1 Flat Element Graph)");
         sb.AppendLine("- Grid and horizontal Stack reflow below collapseBelow (DIP). Query design for WinUI tokens.");
         sb.AppendLine("- Root Keys: `schemaVersion: 1`, `id` (`custom.<slug>`), `name` (supports `${$i18n.widgetName}`), `icon` (prefer expressive Emoji e.g. `🌤️`; on UI nodes use semantic icon names like `add`/`edit`/`delete`/`export`/`folder`/`play`/`pause`/`refresh`/`save`/`copy`/`search`/`check`/`close`/`settings`/`download`/`upload`/`volume`/`mute`/`pin`/`sparkles` — never guess PUA hex), `defaultSize: { width, height }` (initial size only; minimum resize bounds are host-unified — never emit `minSize`), `autoSize` (optional `\"height\"` or `{ \"mode\": \"height\", \"minHeight\": 80, \"maxHeight\": 680 }` for variable-length quote/calendar/note cards whose window height auto-fits content), `\"settings\"`, `state` (native booleans/numbers/arrays/objects), `collections`, `sources`, `script`, `popovers` (`{ \"popId\": { \"title\", \"width\", \"root\": \"pop_body\" } }`), `onDrop`, `capsule`, `root` (root element ID e.g. `\"main\"`), `elements` (flat dictionary `{ \"<elemId>\": { \"type\": \"...\", \"children\": [\"child_id\"] } }` where containers store string ID arrays and `itemTemplate`/`pane`/`actionButton` store element ID strings).");
         sb.AppendLine("- Prefer DropDownButton with menuItems for commands and Select for choices. For a form, consider a titled popover with a vertical Stack, no duplicate heading or outer padding. A titled bound Slider offers numeric entry. Put the primary action last (accent) and close only after validation succeeds.");
@@ -1003,7 +1003,7 @@ public static partial class CustomWidgetCapabilityRegistry
         if (includeHostStyleRules)
         {
             sb.AppendLine("- Layout, Sandbox & Interaction Standards:");
-            sb.AppendLine("  1. **Host-Managed Window Chrome, Minimum Size & No Duplicate Header**: DeskBox unifies title-bar mode (Standard / Compact / Overlay), corner radius, material, dragging, and minimum window size from host settings — NEVER emit root `\"chrome\"` or `\"minSize\"` (set initial dimensions via `\"defaultSize\"`, and add root `\"autoSize\": \"height\"` when variable-length quote/calendar/note content should auto-fit window height), and never add a duplicate inner title bar or custom drag handle.");
+            sb.AppendLine("  1. **Host-Managed Window Chrome, Minimum Size & No Duplicate Header**: FeatherDesk unifies title-bar mode (Standard / Compact / Overlay), corner radius, material, dragging, and minimum window size from host settings — NEVER emit root `\"chrome\"` or `\"minSize\"` (set initial dimensions via `\"defaultSize\"`, and add root `\"autoSize\": \"height\"` when variable-length quote/calendar/note content should auto-fit window height), and never add a duplicate inner title bar or custom drag handle.");
             sb.AppendLine("  2. **Root Viewport Inset, Live Controls & Settings Separation**: Multi-section card layouts use `\"padding\": \"12,10,12,12\"` on the root element (`elements[root]`); full-bleed stages use root `Grid` (`\"rows\": \"*,Auto\"`) + `\"padding\": \"0\"`. Live controls (`Slider`, `Toggle`, `Segmented`, `RadioGroup`, `Rating`, `DatePicker`, `TimePicker`, `ColorPicker`) fire `onChange` (`${$value}`) immediately without apply buttons. Put low-frequency options/paths/secrets in root `\"settings\"` and bind every declared setting key.");
             sb.AppendLine("  3. **First-Class `logic.js` Full Sandbox Surface & Dry-Run Null Safety**: `ctx.state` natively persists booleans/numbers/arrays/objects (never stringify booleans as `\"false\"`!); `ctx.collections` exposes `get(key)`, `add/append(key, item)`, `prepend(key, item)`, `update(key, id, patch)`, `remove(key, id)`, `clear(key)`, `set(key, items)`; `ctx.ui` exposes `toast(msg)`, `copy(text)`, `notify(title, msg)`, `refreshSource(id)`, `resize({ width, height, fit: 'height' })`; `ctx.env` exposes `locale` (active host UI culture e.g. `fr-FR`), `windowWidth`, `windowHeight`, `sys`, `device`, `weather`, `clipboard`, `idleSeconds`, `dayType`, `isHoliday`, `isWorkday`, `holidayName`, `transform`, `clockZones` (`ctx.sources` does NOT exist). Because exported `script.run` handlers are dry-run validated with empty event context at compile time, ALWAYS guard `ctx.args?.foo` and `ctx.event?.item` with optional chaining, initialize all `${$computed.*}` keys in `export function onInit(ctx)`, and include a high-density `\"capsule\"`.");
             sb.AppendLine("  4. **External API Clarification & Anti-Facade Rule**: NEVER invent fake buttons/switches that only mutate unread dummy `state` strings. Return `\"kind\": \"clarify\"` in Turn 1 when a 3rd-party endpoint URL/auth/schema is unknown (or use `probeHttp` when a public URL is given).");

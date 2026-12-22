@@ -17,13 +17,13 @@ public sealed class SettingsPersonalizationTests
         XDocument.Load(TestPaths.FromRepository("src/DeskBox/Views/SettingsSections/" + file + ".xaml"));
 
     [Fact]
-    public void OneSettingsTree_KeepsSupportAndSilentStartupDirectlyAccessible()
+    public void OneSettingsTree_KeepsSilentStartupDirectlyAccessible()
     {
         var doc = XDocument.Load(TestPaths.FromRepository("src/DeskBox/Views/SettingsWindow.xaml"));
         var general = Element(doc, "GeneralSection");
         var rows = general.Elements().SelectMany(e => e.Elements()).Where(e => e.Attribute(Header) != null).ToList();
         Assert.Equal(new[] { "Settings.Language.Title", "Settings.AutoStart.Title", "Settings.SilentStartup.Title",
-            "Settings.Performance.Mode.Title", "Settings.Onboarding.Title", "Settings.About.StoreSupportTitle" },
+            "Settings.Performance.Mode.Title", "Settings.Onboarding.Title" },
             rows.Select(e => e.Attribute(Header)!.Value));
         Assert.DoesNotContain(doc.Descendants(), e => (string?)e.Attribute(Name) is "AdvancedSettingsToggle" or "PageDetailsButton");
         Assert.DoesNotContain(SettingsSearchCatalog.Entries, e => e.HeaderKey == "Settings.Advanced.Title");

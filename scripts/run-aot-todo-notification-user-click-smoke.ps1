@@ -34,7 +34,7 @@ $evidenceRoot = Join-Path `
     $repoRoot `
     ".artifacts\aot-todo-notification-user-click-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-todo-notification-user-click-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.TodoNotificationUserClickSmoke.v1"
 $requiredAuditProfileVersion = 59
@@ -106,7 +106,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -495,7 +495,7 @@ New-Item -ItemType Directory -Path $dataDirectory -Force | Out-Null
 
 $productionBefore = Get-DirectoryStateFingerprint -Path $productionDataRoot
 $previewExecutablePath = [System.IO.Path]::GetFullPath(
-    (Join-Path ([string]$auditSummary.publishDirectory) "DeskBox.exe"))
+    (Join-Path ([string]$auditSummary.publishDirectory) "FeatherDesk.exe"))
 $userEnvironmentBefore = @{}
 $userEnvironmentChanged = $false
 $runSucceeded = $false
@@ -583,8 +583,8 @@ try {
         -Destination (Join-Path $archiveRoot "results") `
         -Recurse
     Copy-Item `
-        -LiteralPath (Join-Path $DataRoot "DeskBox.log") `
-        -Destination (Join-Path $archiveRoot "DeskBox.log")
+        -LiteralPath (Join-Path $DataRoot "FeatherDesk.log") `
+        -Destination (Join-Path $archiveRoot "FeatherDesk.log")
 
     Assert-OwnedRootAndRemove -Root $DataRoot
     $previewRootCleaned = -not (Test-Path -LiteralPath $DataRoot)

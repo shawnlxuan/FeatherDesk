@@ -216,7 +216,7 @@ internal static class WidgetStyleBackupProjection
         if (liveSettingsSchema > SettingsMigrationPipeline.CurrentSchemaVersion)
         {
             throw new InvalidDataException(
-                $"Live settings.json uses schema version {liveSettingsSchema}, which is newer than this DeskBox build ({SettingsMigrationPipeline.CurrentSchemaVersion}).");
+                $"Live settings.json uses schema version {liveSettingsSchema}, which is newer than this FeatherDesk build ({SettingsMigrationPipeline.CurrentSchemaVersion}).");
         }
 
         int shellPatched = 0;

@@ -461,12 +461,12 @@ $installManifestEntries = @($installManifestEntries | Sort-Object -Unique)
     [System.Text.UTF8Encoding]::new($false))
 
 $requiredFiles = @(
-    "DeskBox.exe",
+    "FeatherDesk.exe",
     "DeskBox.Updater.exe",
     "DeskBox.ThumbnailProxy.exe",
     "DeskBox.UIAccess.exe",
     "DeskBox.Shell.msix",
-    "DeskBox.pri",
+    "FeatherDesk.pri",
     "deskbox_native.dll",
     "deskbox_shell_ext.dll",
     "deskbox_qjs.dll",
@@ -513,7 +513,7 @@ foreach ($requiredFile in $requiredFiles) {
 
 $symbolFiles = @(Get-ChildItem -LiteralPath $symbolsDir -File -Recurse)
 foreach ($requiredSymbolFile in @(
-        "DeskBox.pdb",
+        "FeatherDesk.pdb",
         "DeskBox.Updater.pdb",
         "DeskBox.ThumbnailProxy.pdb",
         "DeskBox.UIAccess.pdb",
@@ -532,10 +532,10 @@ $forbiddenNames = @(
     "hostfxr.dll",
     "hostpolicy.dll",
     "System.Private.CoreLib.dll",
-    "DeskBox.dll",
-    "DeskBox.deps.json",
-    "DeskBox.runtimeconfig.json",
-    # The settings host is DeskBox.exe --settings; a separate settings image
+    "FeatherDesk.dll",
+    "FeatherDesk.deps.json",
+    "FeatherDesk.runtimeconfig.json",
+    # The settings host is FeatherDesk.exe --settings; a separate settings image
     # would statically duplicate the whole Native AOT app.
     "DeskBox.Settings.exe",
     "DeskBox.Settings.pri",
@@ -588,7 +588,7 @@ if (-not [string]::IsNullOrWhiteSpace($SignThumbprint)) {
 
 $peResults = @(
     foreach ($fileName in @(
-            "DeskBox.exe",
+            "FeatherDesk.exe",
             "DeskBox.Updater.exe",
             "DeskBox.ThumbnailProxy.exe",
             "DeskBox.UIAccess.exe",
@@ -632,7 +632,7 @@ $smokeHarnessTokens = @(
 )
 $smokeHarnessMatches = @(
     Find-BinaryTextTokens `
-        -Path (Join-Path $publishDir "DeskBox.exe") `
+        -Path (Join-Path $publishDir "FeatherDesk.exe") `
         -Tokens $smokeHarnessTokens
 )
 if ($smokeHarnessMatches.Count -gt 0) {

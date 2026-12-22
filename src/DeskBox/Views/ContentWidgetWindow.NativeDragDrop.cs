@@ -464,7 +464,7 @@ public sealed partial class ContentWidgetWindow
             ItemDropBehaviorPolicy.Resolve(folder) == ItemDropBehavior.FolderImport
                 ? folder.Name
                 : string.IsNullOrWhiteSpace(_config.Name)
-                    ? "DeskBox"
+                    ? "FeatherDesk"
                     : _config.Name.Trim();
         return new NativeDropDescriptionText(message, targetName);
     }
@@ -1789,7 +1789,7 @@ public sealed partial class ContentWidgetWindow
                      StringComparison.OrdinalIgnoreCase)))
             {
                 App.LogVerbose(
-                    $"[DropTarget] Native import skipped: DeskBox self-drag " +
+                    $"[DropTarget] Native import skipped: FeatherDesk self-drag " +
                     $"widget={selfDragWidget}");
                 _nativeFileDropItemTarget = null;
                 _nativeFileDropLaunchTarget = null;

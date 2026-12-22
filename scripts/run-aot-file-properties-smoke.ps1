@@ -28,7 +28,7 @@ $evidenceRoot = Join-Path `
     $repoRoot `
     ".artifacts\aot-managed-ui-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-managed-ui-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.FilePropertiesSmoke.v1"
 $targetName = "properties-$runId.txt"
@@ -99,7 +99,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace(
                     [string]$_.ExecutablePath) -and
@@ -381,7 +381,7 @@ Assert-OwnedFixtureState -State $initialFixture -Name "initial-fixture"
 $productionDataFingerprintBefore =
     Get-DirectoryStateFingerprint -Path $productionDataRoot
 $previewExecutablePath = [System.IO.Path]::GetFullPath(
-    (Join-Path ([string]$auditSummary.publishDirectory) "DeskBox.exe"))
+    (Join-Path ([string]$auditSummary.publishDirectory) "FeatherDesk.exe"))
 $runSucceeded = $false
 $rootCleaned = $false
 $recoveryRootCleaned = $false
@@ -616,7 +616,7 @@ try {
         throw "The read-only Properties run changed the owned target content."
     }
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     if (-not (Test-Path -LiteralPath $runtimeLogPath -PathType Leaf)) {
         throw "File Properties smoke did not produce a runtime log."
     }
@@ -651,7 +651,7 @@ try {
     Copy-Item -LiteralPath $settingsPath -Destination (
         Join-Path $archiveRoot "settings.json")
     Copy-Item -LiteralPath $runtimeLogPath -Destination (
-        Join-Path $archiveRoot "DeskBox.log")
+        Join-Path $archiveRoot "FeatherDesk.log")
     $fixtureEvidence = [ordered]@{
         runId = $runId
         initial = $initialFixture

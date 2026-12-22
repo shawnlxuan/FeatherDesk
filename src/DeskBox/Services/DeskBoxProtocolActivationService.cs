@@ -30,12 +30,12 @@ public sealed record DeskBoxProtocolResolvedBundle(
     string? ErrorMessage);
 
 /// <summary>
-/// Parses, validates, forwards, and resolves <c>deskbox://</c> deep-link protocol activations
-/// (<c>deskbox://studio</c> and <c>deskbox://install-widget</c>).
+/// Parses, validates, forwards, and resolves <c>featherdesk://</c> deep-link protocol activations
+/// (<c>featherdesk://studio</c> and <c>featherdesk://install-widget</c>).
 /// </summary>
 public static class DeskBoxProtocolActivationService
 {
-    public const string Scheme = "deskbox";
+    public const string Scheme = "featherdesk";
     private const int MaxRemoteManifestBytes = 512 * 1024;
     private const int MaxRemotePackageBytes = 4 * 1024 * 1024;
     private static readonly Lazy<HttpClient> DefaultHttpClient = new(CreateDefaultHttpClient);
@@ -57,7 +57,7 @@ public static class DeskBoxProtocolActivationService
         {
             Timeout = TimeSpan.FromSeconds(10)
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk", "1.0"));
         return client;
     }
 
@@ -70,7 +70,7 @@ public static class DeskBoxProtocolActivationService
             for (int i = 1; i < commandLineArgs.Count; i++)
             {
                 string candidate = commandLineArgs[i].Trim().Trim('"');
-                if (candidate.StartsWith("deskbox://", StringComparison.OrdinalIgnoreCase))
+                if (candidate.StartsWith("featherdesk://", StringComparison.OrdinalIgnoreCase))
                 {
                     return candidate;
                 }
@@ -85,7 +85,7 @@ public static class DeskBoxProtocolActivationService
         if (!string.IsNullOrWhiteSpace(packagedLaunchArgs))
         {
             string wholePackaged = packagedLaunchArgs.Trim().Trim('"');
-            if (wholePackaged.StartsWith("deskbox://", StringComparison.OrdinalIgnoreCase) &&
+            if (wholePackaged.StartsWith("featherdesk://", StringComparison.OrdinalIgnoreCase) &&
                 !wholePackaged.Any(char.IsWhiteSpace))
             {
                 return wholePackaged;
@@ -98,7 +98,7 @@ public static class DeskBoxProtocolActivationService
 
             foreach (string token in SplitLooseCommandLine(packagedLaunchArgs))
             {
-                if (token.StartsWith("deskbox://", StringComparison.OrdinalIgnoreCase))
+                if (token.StartsWith("featherdesk://", StringComparison.OrdinalIgnoreCase))
                 {
                     return token;
                 }
@@ -124,7 +124,7 @@ public static class DeskBoxProtocolActivationService
             return null;
         }
 
-        return $"deskbox://import-widget-file?path={Uri.EscapeDataString(fullPath)}";
+        return $"featherdesk://import-widget-file?path={Uri.EscapeDataString(fullPath)}";
     }
 
     private static bool IsSupportedLocalPackageExtension(string path)
@@ -181,7 +181,7 @@ public static class DeskBoxProtocolActivationService
             return false;
         }
 
-        protocolUri = $"deskbox://install-widget?file={Uri.EscapeDataString(fullPath)}";
+        protocolUri = $"featherdesk://install-widget?file={Uri.EscapeDataString(fullPath)}";
         return true;
     }
 
@@ -255,7 +255,7 @@ public static class DeskBoxProtocolActivationService
 
                     if (!CustomWidgetNetworkSecurity.IsTrustedOfficialRemoteHost(httpsUri))
                     {
-                        errorMessage = $"Manifest URL host '{httpsUri.DnsSafeHost}' is not in the trusted DeskBox official allowlist.";
+                        errorMessage = $"Manifest URL host '{httpsUri.DnsSafeHost}' is not in the trusted FeatherDesk official allowlist.";
                         return false;
                     }
 
@@ -290,13 +290,13 @@ public static class DeskBoxProtocolActivationService
                     return true;
                 }
 
-                errorMessage = "Missing 'template', 'url', 'file', or 'path' query parameter in deskbox://install-widget.";
+                errorMessage = "Missing 'template', 'url', 'file', or 'path' query parameter in featherdesk://install-widget.";
                 return false;
             }
 
             default:
             {
-                errorMessage = $"Unknown deskbox:// action '{route}'.";
+                errorMessage = $"Unknown featherdesk:// action '{route}'.";
                 return false;
             }
         }

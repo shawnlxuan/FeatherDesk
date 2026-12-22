@@ -9,7 +9,7 @@ namespace DeskBox.Services.Studio;
 
 /// <summary>
 /// Wire method names and AOT source-generated DTO payloads for the out-of-process
-/// Custom Widget Studio companion host (<c>DeskBox.exe --studio &lt;mainPid&gt;</c>).
+/// Custom Widget Studio companion host (<c>FeatherDesk.exe --studio &lt;mainPid&gt;</c>).
 /// Intentionally free of global application or service-locator references.
 /// </summary>
 internal static class StudioIpcMethods

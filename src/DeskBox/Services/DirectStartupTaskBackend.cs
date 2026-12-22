@@ -71,7 +71,7 @@ internal interface IDirectStartupTaskBackend
 /// </summary>
 internal sealed partial class DirectStartupTaskBackend : IDirectStartupTaskBackend
 {
-    internal const string LegacyTaskName = "DeskBox User Startup";
+    internal const string LegacyTaskName = "FeatherDesk User Startup";
     internal const string TaskNamePrefix = LegacyTaskName + "-";
     internal const string StartupArguments =
         "--startup --startup-source=scheduled-task";
@@ -655,11 +655,11 @@ internal sealed partial class DirectStartupTaskBackend : IDirectStartupTaskBacke
                 new XAttribute("version", "1.4"),
                 new XElement(
                     TaskNamespace + "RegistrationInfo",
-                    new XElement(TaskNamespace + "Source", "DeskBox"),
-                    new XElement(TaskNamespace + "Author", "DeskBox"),
+                    new XElement(TaskNamespace + "Source", "FeatherDesk"),
+                    new XElement(TaskNamespace + "Author", "FeatherDesk"),
                     new XElement(
                         TaskNamespace + "Description",
-                        "Starts DeskBox promptly after this user signs in."),
+                        "Starts FeatherDesk promptly after this user signs in."),
                     new XElement(TaskNamespace + "URI", $"\\{taskName}")),
                 new XElement(
                     TaskNamespace + "Triggers",

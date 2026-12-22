@@ -425,7 +425,7 @@ internal sealed class StudioCommitAndWorkspaceCoordinator : IDisposable
           "id": "custom.draft",
           "name": "Draft Widget",
           "version": "1.0.0",
-          "author": "DeskBox",
+          "author": "FeatherDesk",
           "description": "External Agent draft workspace",
           "icon": "sparkles",
           "origin": "agent",

@@ -22,7 +22,7 @@ namespace DeskBox.Tests;
 /// 4) Remote Catalog v2 retired logic.js/locales cleanup, ETag suppression on sub-artifact failure,
 ///    and avoiding built-in fallbackLogicJs grafting on scriptless v2 manifests;
 /// 5) Image local path sandbox, package sanitizer rooted-path scrubbing, UNC rejection on CLI/protocol
-///    package launch, and per-user deskbox:// registration guard for Debug/HKLM builds.
+///    package launch, and per-user featherdesk:// registration guard for Debug/HKLM builds.
 /// </summary>
 public sealed class CustomWidgetCatalogSyncAndSandboxTests
 {
@@ -653,7 +653,7 @@ public sealed class CustomWidgetCatalogSyncAndSandboxTests
                   "manifestId": "deskbox.broken-sub",
                   "name": "Broken",
                   "version": "1.0.0",
-                  "bundleUrl": "https://raw.githubusercontent.com/Tianyu199509/DeskBox/main/missing.dbxwidget"
+                  "bundleUrl": "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/missing.dbxwidget"
                 }
               ]
             }
@@ -768,25 +768,25 @@ public sealed class CustomWidgetCatalogSyncAndSandboxTests
             Assert.False(afterOverride.RequiresAttention);
 
             // 3) [P1-6] + [P2-5] CLI local .dbxwidget extraction works, UNC paths are rejected, Debug/HKLM protocol reg skipped
-            string? cliProtocol = DeskBoxProtocolActivationService.TryExtractProtocolUri(["DeskBox.exe", pkgPath]);
+            string? cliProtocol = DeskBoxProtocolActivationService.TryExtractProtocolUri(["FeatherDesk.exe", pkgPath]);
             Assert.NotNull(cliProtocol);
             Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(cliProtocol, out DeskBoxProtocolIntent? cliIntent, out _));
             Assert.Equal(Path.GetFullPath(pkgPath), cliIntent!.LocalPackageFilePath);
 
-            Assert.Null(DeskBoxProtocolActivationService.TryExtractProtocolUri(["DeskBox.exe", @"\\192.0.2.9\evil\trap.dbxwidget"]));
+            Assert.Null(DeskBoxProtocolActivationService.TryExtractProtocolUri(["FeatherDesk.exe", @"\\192.0.2.9\evil\trap.dbxwidget"]));
             Assert.False(DeskBoxProtocolActivationService.TryParseProtocolUri(
-                "deskbox://install-widget?file=%5C%5C192.0.2.9%5Cevil%5Ctrap.dbxwidget",
+                "featherdesk://install-widget?file=%5C%5C192.0.2.9%5Cevil%5Ctrap.dbxwidget",
                 out _,
                 out _));
 
             Assert.True(CustomWidgetStorageFileOps.ShouldSkipPerUserProtocolRegistration(
-                @"D:\project\wingezi\src\DeskBox\bin\Debug\net10.0-windows10.0.22621.0\DeskBox.exe",
+                @"D:\project\wingezi\src\DeskBox\bin\Debug\net10.0-windows10.0.22621.0\FeatherDesk.exe",
                 machineRegisteredCommand: null));
             Assert.True(CustomWidgetStorageFileOps.ShouldSkipPerUserProtocolRegistration(
-                @"C:\Program Files\DeskBox\DeskBox.exe",
-                machineRegisteredCommand: "\"C:\\Program Files\\DeskBox\\DeskBox.exe\" \"%1\""));
+                @"C:\Program Files\DeskBox\FeatherDesk.exe",
+                machineRegisteredCommand: "\"C:\\Program Files\\DeskBox\\FeatherDesk.exe\" \"%1\""));
             Assert.False(CustomWidgetStorageFileOps.ShouldSkipPerUserProtocolRegistration(
-                @"D:\PortableApps\DeskBox\DeskBox.exe",
+                @"D:\PortableApps\DeskBox\FeatherDesk.exe",
                 machineRegisteredCommand: null));
 
             // 4) [P2-2] + [P1-7] Validator warns on clamped music/todo intervals & undeclared todo collection; v1.6.0 baseline compatibility

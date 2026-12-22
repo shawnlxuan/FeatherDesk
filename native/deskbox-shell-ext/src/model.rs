@@ -2,7 +2,7 @@ use crate::json::{JsonValue, escape_json_string, parse_json};
 
 pub const MAX_DIRECT_WIDGET_SUBCOMMANDS: usize = 12;
 pub const MAX_MAP_FOLDER_SELECTION: u32 = 10;
-pub const PRODUCTION_INSTANCE_SCOPE: &str = "7F3A9B2E";
+pub const PRODUCTION_INSTANCE_SCOPE: &str = "BC78CF6D";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DistributionChannel {
@@ -57,8 +57,8 @@ impl MenuStrings {
         if primary_lang == 0x04 {
             if matches!(sub_lang, 0x01 | 0x03 | 0x05) {
                 return Self {
-                    root_send_to_deskbox: "傳送到 DeskBox".to_string(),
-                    root_background: "DeskBox".to_string(),
+                    root_send_to_deskbox: "傳送到 FeatherDesk".to_string(),
+                    root_background: "FeatherDesk".to_string(),
                     more_widgets: "更多格子…".to_string(),
                     create_widget_and_import: "新增格子並匯入".to_string(),
                     map_folder_as_widget: "映射為格子".to_string(),
@@ -70,8 +70,8 @@ impl MenuStrings {
                 };
             }
             return Self {
-                root_send_to_deskbox: "发送到 DeskBox".to_string(),
-                root_background: "DeskBox".to_string(),
+                root_send_to_deskbox: "发送到 FeatherDesk".to_string(),
+                root_background: "FeatherDesk".to_string(),
                 more_widgets: "更多格子…".to_string(),
                 create_widget_and_import: "新建格子并导入".to_string(),
                 map_folder_as_widget: "映射为格子".to_string(),
@@ -84,8 +84,8 @@ impl MenuStrings {
         }
 
         Self {
-            root_send_to_deskbox: "Send to DeskBox".to_string(),
-            root_background: "DeskBox".to_string(),
+            root_send_to_deskbox: "Send to FeatherDesk".to_string(),
+            root_background: "FeatherDesk".to_string(),
             more_widgets: "More widgets…".to_string(),
             create_widget_and_import: "New widget & import".to_string(),
             map_folder_as_widget: "Map as widget".to_string(),
@@ -166,7 +166,7 @@ impl ShellMenuState {
         let activation_event_name = root
             .get("activationEventName")
             .and_then(JsonValue::as_str)
-            .filter(|s| is_safe_kernel_name(s, "DeskBox_Activate_Event_"))
+            .filter(|s| is_safe_kernel_name(s, "FeatherDesk_Activate_Event_"))
             .map(str::to_string);
         let pending_imports_dir = root
             .get("pendingImportsDir")
@@ -472,7 +472,7 @@ pub fn is_safe_scope_token(value: &str) -> bool {
 }
 
 pub fn is_safe_pipe_name(value: &str) -> bool {
-    is_safe_kernel_name(value, "DeskBox_Shell_Ipc_")
+    is_safe_kernel_name(value, "FeatherDesk_Shell_Ipc_")
 }
 
 pub fn is_safe_kernel_name(value: &str, required_prefix: &str) -> bool {

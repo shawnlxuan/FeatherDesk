@@ -8,11 +8,11 @@ public sealed class DeskBoxDataPathService
 {
     public const string DevelopmentRootEnvironmentVariable = "DESKBOX_DEV_DATA_ROOT";
     public const string AotPreviewRootEnvironmentVariable = "DESKBOX_AOT_PREVIEW_DATA_ROOT";
-    internal const string StoreDurableRootDirectoryName = ".deskbox";
-    internal const string StoreDurableRecoveryDirectoryName = ".deskbox-recovery";
+    internal const string StoreDurableRootDirectoryName = ".featherdesk";
+    internal const string StoreDurableRecoveryDirectoryName = ".featherdesk-recovery";
     internal const string LegacyStoreDurableSubdirectoryName = ".appdata";
     internal const string LegacyStoreDurableRecoverySubdirectoryName = ".appdata-recovery";
-    private const string ProductionInstanceScope = "7F3A9B2E";
+    private const string ProductionInstanceScope = "BC78CF6D";
 
     private static readonly object s_currentGate = new();
     private static string? s_testRootOverride;
@@ -110,16 +110,16 @@ public sealed class DeskBoxDataPathService
         _isMicrosoftStore = isMicrosoftStore;
         string legacyLocalAppDataRoot = Path.GetFullPath(Path.Combine(
             localAppDataPath,
-            "DeskBox"));
+            "FeatherDesk"));
         _legacyLocalAppDataRoot = legacyLocalAppDataRoot;
         _legacyRecoveryRoot = Path.Combine(
             Path.GetDirectoryName(legacyLocalAppDataRoot) ?? legacyLocalAppDataRoot,
-            "DeskBox-Recovery");
+            "FeatherDesk-Recovery");
         _legacyStoreAppDataRoot = !string.IsNullOrWhiteSpace(userProfilePath)
-            ? Path.GetFullPath(Path.Combine(userProfilePath, "DeskBox", LegacyStoreDurableSubdirectoryName))
+            ? Path.GetFullPath(Path.Combine(userProfilePath, "FeatherDesk", LegacyStoreDurableSubdirectoryName))
             : string.Empty;
         _legacyStoreRecoveryRoot = !string.IsNullOrWhiteSpace(userProfilePath)
-            ? Path.GetFullPath(Path.Combine(userProfilePath, "DeskBox", LegacyStoreDurableRecoverySubdirectoryName))
+            ? Path.GetFullPath(Path.Combine(userProfilePath, "FeatherDesk", LegacyStoreDurableRecoverySubdirectoryName))
             : string.Empty;
 
         string storeDurableRoot = !string.IsNullOrWhiteSpace(userProfilePath)
@@ -166,15 +166,15 @@ public sealed class DeskBoxDataPathService
             : ProductionInstanceScope;
         int sessionId = System.Diagnostics.Process.GetCurrentProcess().SessionId;
         SettingsIpcPipeName =
-            $"DeskBox_Settings_Ipc_{InstanceScope}_S{sessionId}";
+            $"FeatherDesk_Settings_Ipc_{InstanceScope}_S{sessionId}";
         StudioIpcPipeName =
-            $"DeskBox_Studio_Ipc_{InstanceScope}_S{sessionId}";
+            $"FeatherDesk_Studio_Ipc_{InstanceScope}_S{sessionId}";
         AgentBridgePipeName =
-            $"DeskBox_Agent_Ipc_{InstanceScope}_S{sessionId}";
+            $"FeatherDesk_Agent_Ipc_{InstanceScope}_S{sessionId}";
         ShellIpcPipeName =
-            $"DeskBox_Shell_Ipc_{InstanceScope}_S{sessionId}";
+            $"FeatherDesk_Shell_Ipc_{InstanceScope}_S{sessionId}";
         PrimaryOwnerMappingName =
-            $"DeskBox_PrimaryOwner_{InstanceScope}_S{sessionId}";
+            $"FeatherDesk_PrimaryOwner_{InstanceScope}_S{sessionId}";
 
         if (IsDevelopmentRoot)
         {
@@ -201,7 +201,7 @@ public sealed class DeskBoxDataPathService
             // -Recovery folder on another volume or diverges from DeskBox.Updater.exe's log path.
             _recoveryDirectory = Path.Combine(
                 Path.GetDirectoryName(productionRoot) ?? productionRoot,
-                "DeskBox-Recovery");
+                "FeatherDesk-Recovery");
             _updatesDirectory = Path.Combine(productionRoot, "updates");
             _updaterLogFilePath = Path.Combine(productionRoot, "DeskBox.Updater.log");
         }
@@ -237,10 +237,10 @@ public sealed class DeskBoxDataPathService
     public string? UnavailableCustomRootPath { get; }
     public string? LegacyDataCopyRootPath { get; }
     public string InstanceScope { get; }
-    public string ActivationEventName => $"DeskBox_Activate_Event_{InstanceScope}";
-    public string SingleInstanceMutexName => $"DeskBox_SingleInstance_Mutex_{InstanceScope}";
+    public string ActivationEventName => $"FeatherDesk_Activate_Event_{InstanceScope}";
+    public string SingleInstanceMutexName => $"FeatherDesk_SingleInstance_Mutex_{InstanceScope}";
     public string PrimaryOwnerMappingName { get; }
-    public string BuildGracefulExitEventName(int processId) => $"DeskBox_GracefulExit_{InstanceScope}_{processId}";
+    public string BuildGracefulExitEventName(int processId) => $"FeatherDesk_GracefulExit_{InstanceScope}_{processId}";
     /// <summary>Duplex pipe carrying settings-host IPC (batch 3b of the
     /// settings-process split); same user only, per instance scope.
     /// Named pipes live in a MACHINE-GLOBAL namespace (unlike the mutex and
@@ -263,7 +263,7 @@ public sealed class DeskBoxDataPathService
     // automatic snapshots or user-owned attachments, and %USERPROFILE%\DeskBox
     // stays 100% clean for user file widgets.
     public string RecoveryDirectory => _recoveryDirectory;
-    public string LogFilePath => Path.Combine(RootPath, "DeskBox.log");
+    public string LogFilePath => Path.Combine(RootPath, "FeatherDesk.log");
 
     /// <summary>
     /// The settings-host process's own log (batch 3c-3b): same directory and

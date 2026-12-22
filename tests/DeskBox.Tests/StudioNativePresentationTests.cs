@@ -20,7 +20,7 @@ public sealed class StudioNativePresentationTests
             .Select(c => c.Id).ToArray());
         foreach (var client in ordered)
         {
-            string snippet = McpClientCatalog.Snippet(client, @"C:\Desk Box\DeskBox.exe", false);
+            string snippet = McpClientCatalog.Snippet(client, @"C:\Desk Box\FeatherDesk.exe", false);
             if (client.Id == "chatgpt")
             {
                 Assert.Equal(McpSetupAction.Guide, client.Action);
@@ -37,7 +37,7 @@ public sealed class StudioNativePresentationTests
             {
                 using var json = JsonDocument.Parse(snippet);
                 string key = client.Id == "vscode" ? "servers" : "mcpServers";
-                Assert.Equal(@"C:\Desk Box\DeskBox.exe",
+                Assert.Equal(@"C:\Desk Box\FeatherDesk.exe",
                     json.RootElement.GetProperty(key).GetProperty("deskbox").GetProperty("command").GetString());
             }
         }

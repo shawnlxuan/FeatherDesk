@@ -18,7 +18,7 @@ public partial class App
         if (!DeskBoxProtocolActivationService.TryParseProtocolUri(rawUri, out DeskBoxProtocolIntent? intent, out string? error) ||
             intent is null)
         {
-            Log($"[Protocol] Rejected deskbox:// URI '{rawUri}': {error}");
+            Log($"[Protocol] Rejected featherdesk:// URI '{rawUri}': {error}");
             return;
         }
 

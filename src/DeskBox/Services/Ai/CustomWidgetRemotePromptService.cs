@@ -99,8 +99,8 @@ public sealed class CustomWidgetRemotePromptService
     public const int CurrentPromptSchemaVersion = 1;
     public const int BuiltInPromptVersion = 3;
 
-    public const string PrimaryPromptUrl = "https://deskbox.fun/widgets/prompts.v1.json";
-    public const string MirrorPromptUrl = "https://raw.githubusercontent.com/Tianyu199509/DeskBox/main/catalog/prompts.v1.json";
+    public const string PrimaryPromptUrl = "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/prompts.v1.json";
+    public const string MirrorPromptUrl = "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/refs/heads/main/catalog/prompts.v1.json";
 
     private static readonly TimeSpan RefreshMinInterval = TimeSpan.FromHours(6);
     private static readonly TimeSpan OfflineRetryBackoff = TimeSpan.FromSeconds(60);
@@ -168,7 +168,7 @@ public sealed class CustomWidgetRemotePromptService
         {
             Timeout = RequestTimeout
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk", "1.0"));
         return client;
     }
 

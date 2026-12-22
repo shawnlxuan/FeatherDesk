@@ -12,7 +12,7 @@ namespace DeskBox.Helpers;
 internal static class ZoneIdentifierWriter
 {
     internal const int InternetZone = 3;
-    internal const string VirtualDropSource = "deskbox://drag-drop/virtual";
+    internal const string VirtualDropSource = "featherdesk://drag-drop/virtual";
     private static readonly System.Text.UTF8Encoding s_utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
     /// <summary>

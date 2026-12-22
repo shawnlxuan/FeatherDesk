@@ -140,7 +140,7 @@ public sealed class ShellContextMenuCommandServer : IAsyncDisposable
                     : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
                 if (!string.IsNullOrWhiteSpace(localAppData))
                 {
-                    AddUnique(Path.Combine(localAppData, "DeskBox"));
+                    AddUnique(Path.Combine(localAppData, "FeatherDesk"));
                 }
             }
         }

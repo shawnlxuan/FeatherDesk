@@ -22,7 +22,7 @@ $launcher = Join-Path $PSScriptRoot "start-aot-preview.ps1"
 $previewSessionPath = Join-Path $repoRoot ".artifacts\aot-preview\win-x64\session.json"
 $evidenceRoot = Join-Path $repoRoot ".artifacts\aot-managed-ui-smoke\win-x64"
 $productionDataRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $env:LOCALAPPDATA "DeskBox"))
+    (Join-Path $env:LOCALAPPDATA "FeatherDesk"))
 $ownedMarkerName = ".deskbox-aot-managed-ui-owned.json"
 $ownedMarkerKind = "DeskBox.Aot.ShellMoveSmoke.v1"
 
@@ -88,7 +88,7 @@ function Get-DirectoryStateFingerprint {
 function Get-ExactPreviewProcesses {
     param([string]$ExecutablePath)
     return @(
-        Get-CimInstance Win32_Process -Filter "Name='DeskBox.exe'" |
+        Get-CimInstance Win32_Process -Filter "Name='FeatherDesk.exe'" |
             Where-Object {
                 -not [string]::IsNullOrWhiteSpace([string]$_.ExecutablePath) -and
                 (Test-PathEqual -Left $_.ExecutablePath -Right $ExecutablePath)
@@ -650,7 +650,7 @@ try {
         throw "Shell move matrix left an audited preview process running."
     }
 
-    $runtimeLogPath = Join-Path $DataRoot "DeskBox.log"
+    $runtimeLogPath = Join-Path $DataRoot "FeatherDesk.log"
     if (-not (Test-Path -LiteralPath $runtimeLogPath -PathType Leaf)) {
         throw "Shell move matrix did not produce its runtime log."
     }
@@ -690,7 +690,7 @@ try {
     $archivedMutatePath = Join-Path $archiveRoot "mutate-result.json"
     $archivedVerifyPath = Join-Path $archiveRoot "verify-restore-result.json"
     $archivedPostflightPath = Join-Path $archiveRoot "postflight-result.json"
-    $archivedRuntimeLogPath = Join-Path $archiveRoot "DeskBox.log"
+    $archivedRuntimeLogPath = Join-Path $archiveRoot "FeatherDesk.log"
     $archivedSettingsPath = Join-Path $archiveRoot "final-settings.json"
     $archivedFixtureRoot = Join-Path $archiveRoot "final-fixture"
     $archivedDiskStatesPath = Join-Path $archiveRoot "disk-states.json"

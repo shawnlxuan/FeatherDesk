@@ -327,7 +327,7 @@ public sealed class Win10PlatformCompatibilityTests : IDisposable
             resolveFinalPath: path =>
                 path.EndsWith("settings.json", StringComparison.OrdinalIgnoreCase)
                     ? directSettings
-                    : @"C:\Users\alice\AppData\Local\Packages\D1FC332A.DeskBoxWidgets_abc\LocalCache\Local\DeskBox\data",
+                    : @"C:\Users\alice\AppData\Local\Packages\shawnlxuan.FeatherDesk_abc\LocalCache\Local\DeskBox\data",
             maxSupportedSchemaVersion: 18);
 
         Assert.Equal(ChannelMigrationOutcomeKind.SkippedNewerSchema, outcome.Kind);

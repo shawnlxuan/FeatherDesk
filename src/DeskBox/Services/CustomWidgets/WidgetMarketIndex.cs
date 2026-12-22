@@ -21,7 +21,7 @@ internal sealed record WidgetMarketIndex(long Revision, IReadOnlyList<WidgetMark
     internal static readonly WidgetMarketIndex Empty = new(0,[],new HashSet<string>());
 
     internal static byte[] SigningBytes(JsonElement signed) =>
-        Encoding.UTF8.GetBytes("DeskBox.WidgetMarket.v2\n"+signed.GetRawText());
+        Encoding.UTF8.GetBytes("FeatherDesk.WidgetMarket.v2\n"+signed.GetRawText());
 
     internal static WidgetMarketIndex Parse(string raw, string? publicKey = null)
     {

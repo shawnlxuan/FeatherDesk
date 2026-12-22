@@ -90,7 +90,7 @@ public partial class App
         })
         {
             IsBackground = true,
-            Name = "DeskBox startup watchdog"
+            Name = "FeatherDesk startup watchdog"
         };
 
         watchdog.Start();
@@ -143,14 +143,14 @@ public partial class App
         })
         {
             IsBackground = true,
-            Name = "DeskBox fatal startup exit"
+            Name = "FeatherDesk fatal startup exit"
         };
 
         exitThread.Start();
 
         try
         {
-            Win32Helper.ShowFatalError(BuildFatalStartupMessage(), "DeskBox");
+            Win32Helper.ShowFatalError(BuildFatalStartupMessage(), "FeatherDesk");
         }
         catch (Exception dialogFailure)
         {
@@ -173,9 +173,9 @@ public partial class App
         LocalizationService? localization = Current?.LocalizationService;
         if (localization is null)
         {
-            return "DeskBox could not finish starting and is about to close.\n\n" +
+            return "FeatherDesk could not finish starting and is about to close.\n\n" +
                 $"Details were written to the log:\n{LogPath}\n\n" +
-                "You can start DeskBox again in a moment.";
+                "You can start FeatherDesk again in a moment.";
         }
 
         string message = localization.Format("Startup.Fatal.Body", LogPath);

@@ -53,7 +53,7 @@ public sealed class IconAndShortcutIntegrityRegressionTests : IDisposable
     public void TrayIcon_KeepsUsableHandleWhenNewAssetCannotLoad()
     {
         using var host = new NativeTrayIconHost("DeskBox tray icon regression");
-        host.SetIconPath(TestPaths.FromRepository("src/DeskBox/Assets/deskbox.ico"));
+        host.SetIconPath(TestPaths.FromRepository("src/DeskBox/Assets/featherdesk.ico"));
         var handleField = typeof(NativeTrayIconHost).GetField("_iconHandle", BindingFlags.NonPublic | BindingFlags.Instance)!;
         var original = Assert.IsType<IntPtr>(handleField.GetValue(host));
         Assert.NotEqual(IntPtr.Zero, original);

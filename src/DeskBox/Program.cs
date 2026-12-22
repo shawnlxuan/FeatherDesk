@@ -128,7 +128,7 @@ internal static class DeskBoxMainProgram
         string? exePath = Environment.ProcessPath;
         if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
         {
-            exePath = Path.Combine(AppContext.BaseDirectory, "DeskBox.exe");
+            exePath = Path.Combine(AppContext.BaseDirectory, "FeatherDesk.exe");
         }
 
         if (!File.Exists(exePath))

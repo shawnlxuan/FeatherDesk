@@ -37,7 +37,7 @@ public sealed record CustomWidgetForkBundleResult(
 
 /// <summary>
 /// Pure AOT-safe helper for:
-/// 1) Inspecting imported widget bundles (<c>.dbxwidget</c> / <c>.deskbox-widget</c> / <c>.dbbox</c> / <c>deskbox://install-widget</c>)
+/// 1) Inspecting imported widget bundles (<c>.dbxwidget</c> / <c>.deskbox-widget</c> / <c>.dbbox</c> / <c>featherdesk://install-widget</c>)
 ///    to detect unconfigured DPAPI secrets and sanitized <c>%USERPROFILE%</c> / path settings for First-Run Setup;
 /// 2) Producing clean, non-colliding One-Click Fork bundles with full <c>logic.js</c> + 13-locale preservation
 ///    and <c>forkedFromId</c> / <c>forkedFromVersion</c> lineage metadata.

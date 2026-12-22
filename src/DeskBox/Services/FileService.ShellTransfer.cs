@@ -49,7 +49,7 @@ public sealed partial class FileService
             maxConcurrency: 4,
             maxQueued: 8,
             queueTimeout: TimeSpan.FromSeconds(10),
-            threadName: "DeskBox Windows File Operation",
+            threadName: "FeatherDesk Windows File Operation",
             coInitializationFlags: BoundedStaOperationRunner.DefaultCoInitializationFlags,
             idleKeepAlive: TimeSpan.Zero);
 

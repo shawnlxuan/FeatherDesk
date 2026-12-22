@@ -195,10 +195,10 @@ public static class DeskBoxShellExtComProbe
     private static readonly Guid IClassFactoryGuid = new Guid("00000001-0000-0000-C000-000000000046");
     private static readonly Guid[] SupportedClsids = new[]
     {
-        new Guid("8A7E4C10-5B92-4D3E-9A11-2F6C8B40E101"),
-        new Guid("8A7E4C11-5B92-4D3E-9A11-2F6C8B40E102"),
-        new Guid("8A7E4C20-5B92-4D3E-9A11-2F6C8B40E201"),
-        new Guid("8A7E4C21-5B92-4D3E-9A11-2F6C8B40E202")
+        new Guid("3465C710-5B92-4D3E-9A11-2F6C8B40E101"),
+        new Guid("3465C711-5B92-4D3E-9A11-2F6C8B40E102"),
+        new Guid("3465C720-5B92-4D3E-9A11-2F6C8B40E201"),
+        new Guid("3465C721-5B92-4D3E-9A11-2F6C8B40E202")
     };
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]

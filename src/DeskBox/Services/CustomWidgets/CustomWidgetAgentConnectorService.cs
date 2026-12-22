@@ -52,8 +52,8 @@ public sealed record AgentBridgeSelfTestResult(
 /// </summary>
 public static class CustomWidgetAgentConnectorService
 {
-    public const string StoreExecutionAlias = "deskbox.exe";
-    public const string PublicGuideUrl = "https://github.com/Tianyu199509/deskbox-agent";
+    public const string StoreExecutionAlias = "featherdesk.exe";
+    public const string PublicGuideUrl = "https://github.com/shawnlxuan/FeatherDesk";
 
     public static string ResolveDeskBoxExecutablePath(
         string? overrideExePath = null,
@@ -133,7 +133,7 @@ public static class CustomWidgetAgentConnectorService
                 }
             }
 
-            // Never fall back to C:\Program Files\WindowsApps\<PFN>\DeskBox.exe:
+            // Never fall back to C:\Program Files\WindowsApps\<PFN>\FeatherDesk.exe:
             // external unpackaged processes cannot execute inside WindowsApps directly.
             return null;
         }
@@ -779,11 +779,11 @@ public static class CustomWidgetAgentConnectorService
                 string targetDesc = !string.IsNullOrEmpty(wid)
                     ? $"「{wName}」（widgetId: `{wid}`）"
                     : (!string.IsNullOrWhiteSpace(wName) ? $"「{wName}」" : "当前预览中的桌面格子");
-                sb.AppendLine($"请使用 `deskbox` MCP 工具帮我升级改造 DeskBox 桌面自定义格子 {targetDesc}：");
+                sb.AppendLine($"请使用 `deskbox` MCP 工具帮我升级改造 FeatherDesk 桌面自定义格子 {targetDesc}：");
             }
             else
             {
-                sb.AppendLine("请使用 `deskbox` MCP 工具帮我设计并创建一个原生 Windows 11 Fluent 风格的 DeskBox 桌面自定义格子：");
+                sb.AppendLine("请使用 `deskbox` MCP 工具帮我设计并创建一个原生 Windows 11 Fluent 风格的 FeatherDesk 桌面自定义格子：");
             }
 
             sb.AppendLine($"需求：{goal}");
@@ -883,11 +883,11 @@ public static class CustomWidgetAgentConnectorService
             string targetDesc = !string.IsNullOrEmpty(wid)
                 ? $"\"{wName}\" (widgetId: `{wid}`)"
                 : (!string.IsNullOrWhiteSpace(wName) ? $"\"{wName}\"" : "the active studio widget");
-            sb.AppendLine($"Please use the `deskbox` MCP tools to update my DeskBox desktop widget {targetDesc}:");
+            sb.AppendLine($"Please use the `deskbox` MCP tools to update my FeatherDesk desktop widget {targetDesc}:");
         }
         else
         {
-            sb.AppendLine("Please use the `deskbox` MCP tools to design and create a native Windows 11 Fluent DeskBox desktop widget:");
+            sb.AppendLine("Please use the `deskbox` MCP tools to design and create a native Windows 11 Fluent FeatherDesk desktop widget:");
         }
 
         sb.AppendLine($"Goal: {goal}");

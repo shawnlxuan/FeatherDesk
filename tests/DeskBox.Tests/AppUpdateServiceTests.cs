@@ -27,24 +27,24 @@ public sealed class AppUpdateServiceTests : IDisposable
     {
         Assert.Equal("x64", AppUpdateService.GetInstallerArchitectureSuffix(Architecture.X64));
         Assert.Equal("arm64", AppUpdateService.GetInstallerArchitectureSuffix(Architecture.Arm64));
-        Assert.True(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.2.4_x64.exe", "x64"));
-        Assert.False(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.2.4_arm64.exe", "x64"));
-        Assert.True(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.2.4_arm64.exe", "arm64"));
-        Assert.True(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.4.8_x64.exe", "x64"));
-        Assert.True(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.4.8_arm64.exe", "arm64"));
-        Assert.False(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.4.3_x64_Full.exe", "x64"));
-        Assert.False(AppUpdateService.IsInstallerAssetName("DeskBox_Setup_1.4.3_arm64_Full.exe", "arm64"));
+        Assert.True(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.2.4_x64.exe", "x64"));
+        Assert.False(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.2.4_arm64.exe", "x64"));
+        Assert.True(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.2.4_arm64.exe", "arm64"));
+        Assert.True(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.4.8_x64.exe", "x64"));
+        Assert.True(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.4.8_arm64.exe", "arm64"));
+        Assert.False(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.4.3_x64_Full.exe", "x64"));
+        Assert.False(AppUpdateService.IsInstallerAssetName("FeatherDesk_Setup_1.4.3_arm64_Full.exe", "arm64"));
         Assert.True(AppUpdateService.IsInstallerDownloadCompatibleWithArchitecture(
-            "https://deskbox.fun/DeskBox_Setup_1.2.4_arm64.exe",
+            "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_arm64.exe",
             "arm64"));
         Assert.False(AppUpdateService.IsInstallerDownloadCompatibleWithArchitecture(
-            "https://deskbox.fun/DeskBox_Setup_1.2.4_x64.exe",
+            "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_x64.exe",
             "arm64"));
         Assert.True(AppUpdateService.IsInstallerDownloadCompatibleWithArchitecture(
             "https://example.com/download/latest",
             "arm64"));
         Assert.Equal(
-            $"DeskBox_Setup_1.2.4_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
+            $"FeatherDesk_Setup_1.2.4_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
             AppUpdateService.GetInstallerFileName(new Uri("https://example.com/download/latest"), "1.2.4"));
     }
 
@@ -54,10 +54,10 @@ public sealed class AppUpdateServiceTests : IDisposable
         var manifest = new AppUpdateManifest
         {
             Version = "1.3.8",
-            DownloadUrl = "https://deskbox.fun/DeskBox_Setup_1.3.8_x64.exe",
+            DownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.3.8/FeatherDesk_Setup_1.3.8_x64.exe",
             Sha256 = new string('A', 64),
             Size = 101,
-            Arm64DownloadUrl = "https://deskbox.fun/DeskBox_Setup_1.3.8_arm64.exe",
+            Arm64DownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.3.8/FeatherDesk_Setup_1.3.8_arm64.exe",
             Arm64Sha256 = new string('B', 64),
             Arm64Size = 202
         };
@@ -74,10 +74,10 @@ public sealed class AppUpdateServiceTests : IDisposable
         var manifest = new AppUpdateManifest
         {
             Version = "1.3.8",
-            DownloadUrl = "https://deskbox.fun/DeskBox_Setup_1.3.8_x64.exe",
+            DownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.3.8/FeatherDesk_Setup_1.3.8_x64.exe",
             Sha256 = new string('A', 64),
             Size = 101,
-            Arm64DownloadUrl = "https://deskbox.fun/DeskBox_Setup_1.3.8_arm64.exe",
+            Arm64DownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.3.8/FeatherDesk_Setup_1.3.8_arm64.exe",
             Arm64Sha256 = new string('B', 64),
             Arm64Size = 202
         };
@@ -111,7 +111,7 @@ public sealed class AppUpdateServiceTests : IDisposable
     [InlineData("https://pan.quark.cn/s/version-specific", "https://mirror.example.com/deskbox")]
     [InlineData("javascript:alert('unsafe')", "http://mirror.example.com/deskbox")]
     [InlineData("", "")]
-    public void ManualUpdateDownloadUrl_AlwaysOpensOfficialDownloadPage(string manualUrl, string mirrorUrl)
+    public void ManualUpdateDownloadUrl_AlwaysOpensForkReleasesPage(string manualUrl, string mirrorUrl)
     {
         var manifest = new AppUpdateManifest
         {
@@ -120,9 +120,9 @@ public sealed class AppUpdateServiceTests : IDisposable
         };
 
         Assert.Equal(
-            "https://deskbox.fun/download/",
+            "https://github.com/shawnlxuan/FeatherDesk/releases",
             SettingsViewModel.GetManualUpdateDownloadUrl(manifest));
-        Assert.Equal("https://deskbox.fun/download/", SettingsViewModel.GetManualUpdateDownloadUrl(null));
+        Assert.Equal("https://github.com/shawnlxuan/FeatherDesk/releases", SettingsViewModel.GetManualUpdateDownloadUrl(null));
     }
 
     [Theory]
@@ -150,7 +150,7 @@ public sealed class AppUpdateServiceTests : IDisposable
                 {
                   "ScHeMaVeRsIoN": "1",
                   "version": "1.2.2",
-                  "downloadUrl": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.2.2/DeskBox_Setup_1.2.2_x64.exe",
+                  "downloadUrl": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.2/FeatherDesk_Setup_1.2.2_x64.exe",
                   "manualDownloadUrl": "https://pan.quark.cn/s/version-specific",
                   "sha256": "abc",
                   "SiZe": "1234",
@@ -164,7 +164,7 @@ public sealed class AppUpdateServiceTests : IDisposable
                 "application/json")
         });
 
-        var service = new AppUpdateService(httpClient, "https://deskbox.fun/update/stable.json", _tempRoot);
+        var service = new AppUpdateService(httpClient, "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json", _tempRoot);
 
         var result = await service.CheckForUpdatesAsync("1.2.1");
 
@@ -194,12 +194,12 @@ public sealed class AppUpdateServiceTests : IDisposable
                     """
                     {
                       "tag_name": "v1.2.4",
-                      "html_url": "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.2.4",
+                      "html_url": "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.2.4",
                       "body": "## Highlights\n- Improved update flow",
                       "assets": [
                         {
-                          "name": "DeskBox_Setup_1.2.4_x64.exe",
-                          "browser_download_url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.2.4/DeskBox_Setup_1.2.4_x64.exe",
+                          "name": "FeatherDesk_Setup_1.2.4_x64.exe",
+                          "browser_download_url": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_x64.exe",
                           "size": 23423211,
                           "digest": "sha256:8ecb3092ae5bd6883f8a75bbea03d9800251e0c23fdbe1bf4d91fd3a62565561"
                         }
@@ -213,7 +213,7 @@ public sealed class AppUpdateServiceTests : IDisposable
 
         var service = new AppUpdateService(
             httpClient,
-            "https://deskbox.fun/update/stable.json",
+            "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json",
             _tempRoot,
             AppUpdateService.DefaultGitHubLatestReleaseApiUrl);
 
@@ -222,10 +222,10 @@ public sealed class AppUpdateServiceTests : IDisposable
         Assert.Equal(AppUpdateCheckStatus.UpdateAvailable, result.Status);
         Assert.NotNull(result.Manifest);
         Assert.Equal("1.2.4", result.Manifest.Version);
-        Assert.Equal("https://github.com/Tianyu199509/DeskBox/releases/download/v1.2.4/DeskBox_Setup_1.2.4_x64.exe", result.Manifest.DownloadUrl);
+        Assert.Equal("https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_x64.exe", result.Manifest.DownloadUrl);
         Assert.Equal("8ECB3092AE5BD6883F8A75BBEA03D9800251E0C23FDBE1BF4D91FD3A62565561", result.Manifest.Sha256);
         Assert.Equal(23423211, result.Manifest.Size);
-        Assert.Equal("https://github.com/Tianyu199509/DeskBox/releases/tag/v1.2.4", result.Manifest.ReleaseNotesUrl);
+        Assert.Equal("https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.2.4", result.Manifest.ReleaseNotesUrl);
         Assert.Equal("## Highlights\n- Improved update flow", result.Manifest.GetReleaseNotesForLocale("en-US"));
     }
 
@@ -245,7 +245,7 @@ public sealed class AppUpdateServiceTests : IDisposable
                 return new HttpResponseMessage(HttpStatusCode.OK)
                 {
                     Content = new StringContent(
-                        "8ECB3092AE5BD6883F8A75BBEA03D9800251E0C23FDBE1BF4D91FD3A62565561  DeskBox_Setup_1.2.4_x64.exe",
+                        "8ECB3092AE5BD6883F8A75BBEA03D9800251E0C23FDBE1BF4D91FD3A62565561  FeatherDesk_Setup_1.2.4_x64.exe",
                         Encoding.UTF8,
                         "text/plain")
                 };
@@ -257,16 +257,16 @@ public sealed class AppUpdateServiceTests : IDisposable
                     """
                     {
                       "tag_name": "v1.2.4",
-                      "html_url": "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.2.4",
+                      "html_url": "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.2.4",
                       "assets": [
                         {
-                          "name": "DeskBox_Setup_1.2.4_x64.exe",
-                          "browser_download_url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.2.4/DeskBox_Setup_1.2.4_x64.exe",
+                          "name": "FeatherDesk_Setup_1.2.4_x64.exe",
+                          "browser_download_url": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_x64.exe",
                           "size": 23423211
                         },
                         {
-                          "name": "DeskBox_Setup_1.2.4_x64.exe.sha256",
-                          "browser_download_url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.2.4/DeskBox_Setup_1.2.4_x64.exe.sha256",
+                          "name": "FeatherDesk_Setup_1.2.4_x64.exe.sha256",
+                          "browser_download_url": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.4/FeatherDesk_Setup_1.2.4_x64.exe.sha256",
                           "size": 95
                         }
                       ]
@@ -279,7 +279,7 @@ public sealed class AppUpdateServiceTests : IDisposable
 
         var service = new AppUpdateService(
             httpClient,
-            "https://deskbox.fun/update/stable.json",
+            "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json",
             _tempRoot,
             AppUpdateService.DefaultGitHubLatestReleaseApiUrl);
 
@@ -302,7 +302,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var result = await service.DownloadUpdateAsync(new AppUpdateManifest
         {
             Version = "1.2.2",
-            DownloadUrl = "https://deskbox.fun/DeskBox_Setup_1.2.2_x64.exe"
+            DownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.2/FeatherDesk_Setup_1.2.2_x64.exe"
         });
 
         Assert.False(result.Success);
@@ -328,7 +328,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var result = await service.DownloadUpdateAsync(new AppUpdateManifest
         {
             Version = "1.2.2",
-            DownloadUrl = $"https://deskbox.fun/DeskBox_Setup_1.2.2_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.2/FeatherDesk_Setup_1.2.2_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
             Sha256 = sha256,
             Size = payload.Length
         });
@@ -355,7 +355,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var result = await service.DownloadUpdateAsync(new AppUpdateManifest
         {
             Version = "1.2.2",
-            DownloadUrl = $"https://deskbox.fun/DeskBox_Setup_1.2.2_{otherArchitecture}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.2/FeatherDesk_Setup_1.2.2_{otherArchitecture}.exe",
             Sha256 = sha256,
             Size = payload.Length
         });
@@ -378,7 +378,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var result = await service.DownloadUpdateAsync(new AppUpdateManifest
         {
             Version = "1.2.2",
-            DownloadUrl = $"https://deskbox.fun/DeskBox_Setup_1.2.2_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.2.2/FeatherDesk_Setup_1.2.2_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
             Sha256 = "00"
         }, cancellationToken: cancellation.Token);
 
@@ -414,7 +414,7 @@ public sealed class AppUpdateServiceTests : IDisposable
     public void TryGetInstallDirectory_ReturnsCurrentDeskBoxExecutableDirectory()
     {
         string installDirectory = Directory.CreateDirectory(Path.Combine(_tempRoot, "D-drive", "DeskBox")).FullName;
-        string appPath = Path.Combine(installDirectory, "DeskBox.exe");
+        string appPath = Path.Combine(installDirectory, "FeatherDesk.exe");
         File.WriteAllText(appPath, "exe");
 
         bool resolved = AppUpdateService.TryGetInstallDirectory(appPath, out string actualDirectory);
@@ -433,16 +433,16 @@ public sealed class AppUpdateServiceTests : IDisposable
         // ms-windowsstore:// download target; the display path must accept a
         // manifest that has notes but no installer link at all.
         string notesOnlyJson =
-            """{"schemaVersion":1,"channel":"stable","version":"1.5.9","releaseNotesUrl":"https://github.com/Tianyu199509/DeskBox/releases/tag/v1.5.9"}""";
+            """{"schemaVersion":1,"channel":"stable","version":"1.5.9","releaseNotesUrl":"https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.5.9"}""";
         string installerOnlyJson =
-            """{"schemaVersion":1,"channel":"stable","version":"1.5.9","downloadUrl":"https://deskbox.fun/DeskBox_Setup.exe","sha256":"aa"}""";
+            """{"schemaVersion":1,"channel":"stable","version":"1.5.9","downloadUrl":"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/FeatherDesk_Setup.exe","sha256":"aa"}""";
 
         var notesClient = CreateHttpClient(_ => new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = new StringContent(notesOnlyJson, Encoding.UTF8, "application/json")
         });
         AppUpdateManifest? accepted = await AppUpdateService.FetchContentManifestAsync(
-            "https://deskbox.fun/update/stable.json", notesClient, CancellationToken.None);
+            "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json", notesClient, CancellationToken.None);
         Assert.NotNull(accepted);
         Assert.Equal("1.5.9", accepted!.Version);
         Assert.True(AppUpdateManifest.IsSafeReleaseNotesUrl(accepted.ReleaseNotesUrl));
@@ -452,7 +452,7 @@ public sealed class AppUpdateServiceTests : IDisposable
             Content = new StringContent(installerOnlyJson, Encoding.UTF8, "application/json")
         });
         AppUpdateManifest? rejected = await AppUpdateService.FetchContentManifestAsync(
-            "https://deskbox.fun/update/stable.json", installerClient, CancellationToken.None);
+            "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json", installerClient, CancellationToken.None);
         Assert.Null(rejected);
     }
 
@@ -464,7 +464,7 @@ public sealed class AppUpdateServiceTests : IDisposable
 
         Assert.Equal("1.5.9", manifest.Version);
         Assert.Equal(
-            "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.5.9",
+            "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.5.9",
             manifest.ReleaseNotesUrl);
         Assert.True(AppUpdateManifest.IsSafeReleaseNotesUrl(manifest.ReleaseNotesUrl));
         Assert.True(manifest.HasReleaseNotesOrUrl);
@@ -473,7 +473,7 @@ public sealed class AppUpdateServiceTests : IDisposable
 
     [Theory]
     [InlineData(AppDistributionChannel.Direct, "Other.Package_1.0.0.0_x64__example", false)]
-    [InlineData(AppDistributionChannel.Direct, "D1FC332A.DeskBoxWidgets_1.0.0.0_x64__example", true)]
+    [InlineData(AppDistributionChannel.Direct, "shawnlxuan.FeatherDesk_1.0.0.0_x64__example", true)]
     [InlineData(AppDistributionChannel.MicrosoftStore, null, true)]
     public void ReleaseNotesFallbackRespectsDeskBoxDeliveryChannel(
         AppDistributionChannel channel, string? packageName, bool store)
@@ -481,7 +481,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var distribution = new AppDistributionService(channel, packageName is not null, packageName);
         var manifest = AppUpdateService.CreateReleaseNotesOnlyManifest("1.6.3", distribution);
         Assert.Equal(store ? "store" : "direct", manifest.Channel);
-        Assert.Equal(store ? "" : "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.6.3", manifest.ReleaseNotesUrl);
+        Assert.Equal(store ? "" : "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.6.3", manifest.ReleaseNotesUrl);
     }
 
     public void Dispose()
@@ -513,15 +513,15 @@ public sealed class AppUpdateServiceTests : IDisposable
     }
 
     [Theory]
-    [InlineData("https://deskbox.fun/update/DeskBox_Setup.exe", true)]
-    [InlineData("https://cdn.deskbox.fun/DeskBox_Setup.exe", true)]
-    [InlineData("https://github.com/Tianyu199509/DeskBox/releases/download/v1.5.2/DeskBox_Setup.exe", true)]
-    [InlineData("http://deskbox.fun/update/DeskBox_Setup.exe", false)]
-    [InlineData("https://evil.example.com/DeskBox_Setup.exe", false)]
-    [InlineData("https://deskbox.fun.evil.example.com/DeskBox_Setup.exe", false)]
-    [InlineData("https://github.evil.example.com/DeskBox_Setup.exe", false)]
-    [InlineData("https://github.com/attacker/evil/releases/download/v1.0.0/DeskBox_Setup.exe", false)]
-    [InlineData("https://github.com/Tianyu199509/DeskBox/blob/main/DeskBox_Setup.exe", false)]
+    [InlineData("https://deskbox.fun/update/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://cdn.deskbox.fun/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.5.2/FeatherDesk_Setup.exe", true)]
+    [InlineData("http://github.com/shawnlxuan/FeatherDesk/releases/download/v1.5.2/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://evil.example.com/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://deskbox.fun.evil.example.com/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://github.evil.example.com/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://github.com/attacker/evil/releases/download/v1.0.0/FeatherDesk_Setup.exe", false)]
+    [InlineData("https://github.com/shawnlxuan/FeatherDesk/blob/main/FeatherDesk_Setup.exe", false)]
     [InlineData("https://objects.githubusercontent.com/some-asset-path", false)]
     public void IsManifestUsable_PinsTheInstallerOriginToTrustedHttpsHosts(
         string downloadUrl,
@@ -542,8 +542,8 @@ public sealed class AppUpdateServiceTests : IDisposable
         var manifest = new AppUpdateManifest
         {
             Version = "1.5.2.0",
-            DownloadUrl = "https://deskbox.fun/update/DeskBox_Setup_x64.exe",
-            Arm64DownloadUrl = "http://evil.example.com/DeskBox_Setup_arm64.exe"
+            DownloadUrl = "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/FeatherDesk_Setup_x64.exe",
+            Arm64DownloadUrl = "http://evil.example.com/FeatherDesk_Setup_arm64.exe"
         };
 
         Assert.False(AppUpdateService.IsManifestUsable(manifest));
@@ -655,7 +655,7 @@ public sealed class AppUpdateServiceTests : IDisposable
                       "publicVersion": "1.5.2",
                       "pushPaused": true,
                       "serverControlled": true,
-                      "downloadUrl": "https://deskbox.fun/update/DeskBox_Setup_1.5.2_{{arch}}.exe",
+                      "downloadUrl": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.5.2/FeatherDesk_Setup_1.5.2_{{arch}}.exe",
                       "sha256": "8ECB3092AE5BD6883F8A75BBEA03D9800251E0C23FDBE1BF4D91FD3A62565561",
                       "size": 1024
                     }
@@ -669,7 +669,7 @@ public sealed class AppUpdateServiceTests : IDisposable
             httpClient,
             "https://example.test/update/stable.json",
             _tempRoot,
-            "https://api.github.com/repos/Tianyu199509/DeskBox/releases/latest");
+            "https://api.github.com/repos/shawnlxuan/FeatherDesk/releases/latest");
 
         var result = await service.CheckForUpdatesAsync("1.5.2");
         Assert.Equal(AppUpdateCheckStatus.UpToDate, result.Status);
@@ -711,7 +711,7 @@ public sealed class AppUpdateServiceTests : IDisposable
                           "channel": "stable",
                           "version": "1.5.2",
                           "blockedVersions": ["1.6.0"],
-                          "downloadUrl": "https://deskbox.fun/update/DeskBox_Setup_1.5.2_{{arch}}.exe",
+                          "downloadUrl": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.5.2/FeatherDesk_Setup_1.5.2_{{arch}}.exe",
                           "sha256": "{{sha256}}",
                           "size": {{installerBytes.Length}}
                         }
@@ -727,11 +727,11 @@ public sealed class AppUpdateServiceTests : IDisposable
                     $$"""
                     {
                       "tag_name": "v1.6.0",
-                      "html_url": "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.6.0",
+                      "html_url": "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.6.0",
                       "assets": [
                         {
-                          "name": "DeskBox_Setup_1.6.0_{{arch}}.exe",
-                          "browser_download_url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.6.0/DeskBox_Setup_1.6.0_{{arch}}.exe",
+                          "name": "FeatherDesk_Setup_1.6.0_{{arch}}.exe",
+                          "browser_download_url": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/FeatherDesk_Setup_1.6.0_{{arch}}.exe",
                           "size": {{installerBytes.Length}},
                           "digest": "sha256:{{sha256}}"
                         }
@@ -748,14 +748,14 @@ public sealed class AppUpdateServiceTests : IDisposable
             httpClient,
             "https://example.test/update/stable.json",
             _tempRoot,
-            "https://api.github.com/repos/Tianyu199509/DeskBox/releases/latest",
+            "https://api.github.com/repos/shawnlxuan/FeatherDesk/releases/latest",
             TrustedSyntheticSignatureVerifier);
 
         // Pre-download 1.6.0 before it gets withdrawn by the admin.
         var preDownload = await service.DownloadUpdateAsync(new AppUpdateManifest
         {
             Version = "1.6.0",
-            DownloadUrl = $"https://deskbox.fun/update/DeskBox_Setup_1.6.0_{arch}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/FeatherDesk_Setup_1.6.0_{arch}.exe",
             Sha256 = sha256,
             Size = installerBytes.Length
         });
@@ -776,7 +776,7 @@ public sealed class AppUpdateServiceTests : IDisposable
             restartedHttpClient,
             "https://example.test/update/stable.json",
             _tempRoot,
-            "https://api.github.com/repos/Tianyu199509/DeskBox/releases/latest");
+            "https://api.github.com/repos/shawnlxuan/FeatherDesk/releases/latest");
         var offlineManifestCheck = await restartedService.CheckForUpdatesAsync("1.5.1");
         Assert.Equal(AppUpdateCheckStatus.Failed, offlineManifestCheck.Status);
     }
@@ -843,7 +843,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         string arch = AppUpdateService.CurrentInstallerArchitectureSuffix;
 
         string versionDir = Directory.CreateDirectory(Path.Combine(_tempRoot, "1.6.1")).FullName;
-        string fileName = $"DeskBox_Setup_1.6.1_{arch}.exe";
+        string fileName = $"FeatherDesk_Setup_1.6.1_{arch}.exe";
         string existingPath = Path.Combine(versionDir, fileName);
         await File.WriteAllBytesAsync(existingPath, installerBytes);
 
@@ -863,7 +863,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         {
             SchemaVersion = 1,
             Version = "1.6.1",
-            DownloadUrl = $"https://deskbox.fun/update/{fileName}",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/{fileName}",
             Sha256 = sha256,
             Size = installerBytes.Length
         };
@@ -910,7 +910,7 @@ public sealed class AppUpdateServiceTests : IDisposable
             httpClient,
             "https://example.test/update/stable.json",
             _tempRoot,
-            "https://api.github.com/repos/Tianyu199509/DeskBox/releases/latest");
+            "https://api.github.com/repos/shawnlxuan/FeatherDesk/releases/latest");
 
         var result = await service.CheckForUpdatesAsync("1.6.0");
 
@@ -986,7 +986,7 @@ public sealed class AppUpdateServiceTests : IDisposable
                 var manifest = new AppUpdateManifest
                 {
                     Version = $"1.6.{iteration}",
-                    DownloadUrl = $"https://deskbox.fun/update/DeskBox_Setup_1.6.{iteration}_{arch}.exe",
+                    DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/FeatherDesk_Setup_1.6.{iteration}_{arch}.exe",
                     Sha256 = sha256,
                     Size = payload.Length
                 };
@@ -1027,7 +1027,7 @@ public sealed class AppUpdateServiceTests : IDisposable
     public void StartInstallerHelper_MissingInstaller_ReturnsFailureWithoutThrowing()
     {
         var service = new AppUpdateService(updateRootPath: _tempRoot);
-        string missingPath = Path.Combine(_tempRoot, "1.6.0", "DeskBox_Setup_1.6.0_x64.exe");
+        string missingPath = Path.Combine(_tempRoot, "1.6.0", "FeatherDesk_Setup_1.6.0_x64.exe");
 
         AppUpdateInstallResult result = service.StartInstallerHelper(missingPath);
 
@@ -1042,7 +1042,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         string sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(payload)).ToLowerInvariant();
         string arch = AppUpdateService.CurrentInstallerArchitectureSuffix;
         string installerDir = Path.Combine(_tempRoot, "1.6.3");
-        string installerPath = Path.Combine(installerDir, $"DeskBox_Setup_1.6.3_{arch}.exe");
+        string installerPath = Path.Combine(installerDir, $"FeatherDesk_Setup_1.6.3_{arch}.exe");
 
         using var httpClient = CreateHttpClient(_ => new HttpResponseMessage(HttpStatusCode.OK)
         {
@@ -1060,7 +1060,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var manifest = new DeskBox.Models.AppUpdateManifest
         {
             Version = "1.6.3",
-            DownloadUrl = $"https://deskbox.fun/update/DeskBox_Setup_1.6.3_{arch}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.3/FeatherDesk_Setup_1.6.3_{arch}.exe",
             Sha256 = sha256,
             Size = payload.Length
         };
@@ -1091,7 +1091,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         AppUpdateDownloadResult result = await service.DownloadUpdateAsync(new AppUpdateManifest
         {
             Version = "1.6.3",
-            DownloadUrl = $"https://deskbox.fun/update/DeskBox_Setup_1.6.3_{arch}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.3/FeatherDesk_Setup_1.6.3_{arch}.exe",
             Sha256 = sha256,
             Size = unsignedPayload.Length
         });
@@ -1110,7 +1110,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         byte[] payload = "signed-rehydrated-installer"u8.ToArray();
         string sha256 = Convert.ToHexString(SHA256.HashData(payload));
         string arch = AppUpdateService.CurrentInstallerArchitectureSuffix;
-        string fileName = $"DeskBox_Setup_1.6.3_{arch}.exe";
+        string fileName = $"FeatherDesk_Setup_1.6.3_{arch}.exe";
         string versionDir = Directory.CreateDirectory(Path.Combine(_tempRoot, "1.6.3")).FullName;
         string targetPath = Path.Combine(versionDir, fileName);
         await File.WriteAllBytesAsync(targetPath, payload);
@@ -1139,7 +1139,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         {
             SchemaVersion = 1,
             Version = "1.6.3",
-            DownloadUrl = $"https://deskbox.fun/update/{fileName}",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.0/{fileName}",
             Sha256 = sha256,
             Size = payload.Length
         });
@@ -1154,7 +1154,7 @@ public sealed class AppUpdateServiceTests : IDisposable
     {
         byte[] bytes = "initial payload"u8.ToArray();
         string hash = Convert.ToHexString(SHA256.HashData(bytes));
-        string url = $"https://deskbox.fun/update/DeskBox_Setup_1.6.4_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe";
+        string url = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.4/FeatherDesk_Setup_1.6.4_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe";
         using var http = CreateHttpClient(request => new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = request.RequestUri!.AbsolutePath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
@@ -1188,7 +1188,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         var offer = new AppUpdateManifest
         {
             SchemaVersion = 1, Version = "1.0.0",
-            DownloadUrl = $"https://deskbox.fun/update/DeskBox_Setup_1.0.0_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.0.0/FeatherDesk_Setup_1.0.0_{AppUpdateService.CurrentInstallerArchitectureSuffix}.exe",
             Sha256 = Convert.ToHexString(SHA256.HashData(bytes)),
             Size = bytes.Length
         };
@@ -1206,7 +1206,7 @@ public sealed class AppUpdateServiceTests : IDisposable
     {
         string arch = AppUpdateService.CurrentInstallerArchitectureSuffix;
         string versionDir = Directory.CreateDirectory(Path.Combine(_tempRoot, "1.6.3")).FullName;
-        string rogueInstaller = Path.Combine(versionDir, $"DeskBox_Setup_1.6.3_{arch}.exe");
+        string rogueInstaller = Path.Combine(versionDir, $"FeatherDesk_Setup_1.6.3_{arch}.exe");
         await File.WriteAllBytesAsync(rogueInstaller, "MZ-rogue"u8.ToArray());
 
         // 1) Refuses an installer placed inside updates/ that has no verified download:
@@ -1235,7 +1235,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         {
             SchemaVersion = 1,
             Version = "1.6.3",
-            DownloadUrl = $"https://deskbox.fun/update/DeskBox_Setup_1.6.3_{arch}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.3/FeatherDesk_Setup_1.6.3_{arch}.exe",
             Sha256 = sha256,
             Size = payload.Length
         });
@@ -1276,16 +1276,16 @@ public sealed class AppUpdateServiceTests : IDisposable
                     $$"""
                     {
                       "tag_name": "v1.6.3",
-                      "html_url": "https://github.com/Tianyu199509/DeskBox/releases/tag/v1.6.3",
+                      "html_url": "https://github.com/shawnlxuan/FeatherDesk/releases/tag/v1.6.3",
                       "assets": [
                         {
-                          "name": "DeskBox_Setup_1.6.3_{{arch}}.exe",
-                          "browser_download_url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.6.3/DeskBox_Setup_1.6.3_{{arch}}.exe",
+                          "name": "FeatherDesk_Setup_1.6.3_{{arch}}.exe",
+                          "browser_download_url": "https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.3/FeatherDesk_Setup_1.6.3_{{arch}}.exe",
                           "size": 1024
                         },
                         {
-                          "name": "DeskBox_Setup_1.6.3_{{arch}}.exe.sha256",
-                          "browser_download_url": "https://evil.example.com/DeskBox_Setup_1.6.3_{{arch}}.exe.sha256",
+                          "name": "FeatherDesk_Setup_1.6.3_{{arch}}.exe.sha256",
+                          "browser_download_url": "https://evil.example.com/FeatherDesk_Setup_1.6.3_{{arch}}.exe.sha256",
                           "size": 95
                         }
                       ]
@@ -1298,7 +1298,7 @@ public sealed class AppUpdateServiceTests : IDisposable
 
         var service = new AppUpdateService(
             httpClient,
-            "https://deskbox.fun/update/stable.json",
+            "https://github.com/shawnlxuan/FeatherDesk/releases/latest/download/stable.json",
             _tempRoot,
             AppUpdateService.DefaultGitHubLatestReleaseApiUrl);
 
@@ -1372,7 +1372,7 @@ public sealed class AppUpdateServiceTests : IDisposable
         return new AppUpdateManifest
         {
             Version = "1.6.2",
-            DownloadUrl = $"https://github.com/Tianyu199509/DeskBox/releases/download/v1.6.2/DeskBox_Setup_1.6.2_{arch}.exe",
+            DownloadUrl = $"https://github.com/shawnlxuan/FeatherDesk/releases/download/v1.6.2/FeatherDesk_Setup_1.6.2_{arch}.exe",
             Size = bytes.Length,
             Sha256 = Convert.ToHexString(SHA256.HashData(bytes))
         };
@@ -1471,13 +1471,13 @@ public sealed class AppUpdateServiceTests : IDisposable
     }
 
     [Fact]
-    public void FeedCanOrderOrDisablePublicRoutesAndDeclareAnArchitectureSpecificOfficialCopy()
+    public void FeedCanOrderPublicMirrorsButCannotRestoreAnUpstreamDownloadRoute()
     {
         var manifest = CreateRoutedManifest([1]);
         var origin = new Uri(manifest.DownloadUrl);
         manifest.Arm64ChinaDownloadUrl = "https://cn.deskbox.fun/releases/" + origin.Segments.Last();
         manifest.ChinaMirrorHosts = ["unknown.example", "ghfast.top", "ghfast.top", "gh-proxy.org"];
-        Assert.Equal(new[] { "github.com", "cn.deskbox.fun", "ghfast.top", "gh-proxy.org" },
+        Assert.Equal(new[] { "github.com", "ghfast.top", "gh-proxy.org" },
             UpdateDownloadRoutes.ForInstaller(manifest, origin, true, "arm64").Select(route => route.Host));
         manifest.ChinaMirrorHosts.Clear();
         Assert.Equal(new[] { origin }, UpdateDownloadRoutes.ForInstaller(manifest, origin, true, "x64"));

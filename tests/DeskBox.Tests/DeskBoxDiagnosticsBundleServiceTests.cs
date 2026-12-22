@@ -16,12 +16,12 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     {
         string dir = Directory.CreateDirectory(Path.Combine(_temporaryRoot, "CrashDumps")).FullName;
         for (int i = 100; i < 107; i++)
-            await File.WriteAllTextAsync(Path.Combine(dir, $"DeskBox.exe.{i}.dmp"), "PRIVATE-DATA");
-        await File.WriteAllTextAsync(Path.Combine(dir, "DeskBox.exe.customer-name.dmp"), "OTHER");
+            await File.WriteAllTextAsync(Path.Combine(dir, $"FeatherDesk.exe.{i}.dmp"), "PRIVATE-DATA");
+        await File.WriteAllTextAsync(Path.Combine(dir, "FeatherDesk.exe.customer-name.dmp"), "OTHER");
         await File.WriteAllTextAsync(Path.Combine(dir, "Other.exe.123.dmp"), "OTHER");
         await File.WriteAllTextAsync(Path.Combine(_temporaryRoot, "DeskBox.Crash.log"),
             "pid=105 exit=0xC000027B recovery=started\nstep=Write hr=0x800401D0");
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         await File.WriteAllTextAsync(logPath, "startup");
         string archivePath = await new DeskBoxDiagnosticsBundleService().ExportAsync(_temporaryRoot, CreateSnapshot(), logPath);
         using var archive = ZipFile.OpenRead(archivePath);
@@ -39,7 +39,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     public async Task ExportAsync_CreatesNarrowSanitizedSupportArchive()
     {
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         string userName = Environment.UserName;
         string privatePath = $@"C:\Users\{userName}\Private Folder\secret-file.txt";
         await File.WriteAllTextAsync(
@@ -105,10 +105,10 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     public async Task ExportAsync_IncludesSanitizedUpdaterLogWhenPresent()
     {
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         string updaterLogPath = Path.Combine(_temporaryRoot, "DeskBox.Updater.log");
         string userName = Environment.UserName;
-        string privatePath = $@"C:\Users\{userName}\AppData\Local\DeskBox\updates\1.6.0\DeskBox_Setup_1.6.0_x64.exe";
+        string privatePath = $@"C:\Users\{userName}\AppData\Local\DeskBox\updates\1.6.0\FeatherDesk_Setup_1.6.0_x64.exe";
         await File.WriteAllTextAsync(logPath, "[Startup] ready=True\n");
         await File.WriteAllTextAsync(
             updaterLogPath,
@@ -129,7 +129,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
 
         string updaterLog = await ReadEntryAsync(archive, "DeskBox.Updater-sanitized.log");
         Assert.DoesNotContain(userName, updaterLog, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("DeskBox_Setup_1.6.0_x64.exe", updaterLog, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("FeatherDesk_Setup_1.6.0_x64.exe", updaterLog, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("<PATH>", updaterLog, StringComparison.Ordinal);
         Assert.Contains("validateAdminCodeSignatures=True", updaterLog, StringComparison.Ordinal);
     }
@@ -137,13 +137,13 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     [Fact]
     public void SanitizeDiagnosticsValue_KeepsImageNameButRedactsDirectories()
     {
-        string value = $@"C:\Users\{Environment.UserName}\AppData\Local\DeskBox\DeskBox.exe";
+        string value = $@"C:\Users\{Environment.UserName}\AppData\Local\DeskBox\FeatherDesk.exe";
 
         string sanitized = DeskBoxDiagnosticsBundleService.SanitizeDiagnosticsValue(value);
 
         Assert.DoesNotContain(Environment.UserName, sanitized, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("AppData", sanitized, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("<PATH>\\DeskBox.exe", sanitized, StringComparison.Ordinal);
+        Assert.Contains("<PATH>\\FeatherDesk.exe", sanitized, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -179,8 +179,8 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
         string executionLimitCheck)
     {
         string source =
-            "expectedPath='C:\\Private Folder\\DeskBox.exe' " +
-            "actualPath='C:\\Other Private Folder\\DeskBox.exe' " +
+            "expectedPath='C:\\Private Folder\\FeatherDesk.exe' " +
+            "actualPath='C:\\Other Private Folder\\FeatherDesk.exe' " +
             $"checks=taskName=True path={pathCheck} arguments=True " +
             $"executionLimit={executionLimitCheck} restart=True";
 
@@ -316,7 +316,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     public async Task ExportAsync_RespectsIncludeStudioRecentContextFlag_AndUpdatesReadme()
     {
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         string studioCacheDir = Path.Combine(_temporaryRoot, "data", "cache");
         Directory.CreateDirectory(studioCacheDir);
         string studioArchivePath = Path.Combine(studioCacheDir, "studio-ai-recent.json");
@@ -351,7 +351,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     public async Task ExportAsync_IncludesUpToTwoMostRecentSanitizedInnoInstallerLogs()
     {
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         string updatesDir = Path.Combine(_temporaryRoot, "updates");
         Directory.CreateDirectory(updatesDir);
         string userName = Environment.UserName;
@@ -366,7 +366,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
 
         await File.WriteAllTextAsync(
             prevLog,
-            $"2026-11-28 12:00:00.000   Dest filename: C:\\Users\\{userName}\\AppData\\Local\\Programs\\DeskBox\\DeskBox.exe\n");
+            $"2026-11-28 12:00:00.000   Dest filename: C:\\Users\\{userName}\\AppData\\Local\\Programs\\DeskBox\\FeatherDesk.exe\n");
         File.SetLastWriteTimeUtc(prevLog, new DateTime(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc));
 
         await File.WriteAllTextAsync(
@@ -396,9 +396,9 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     public void SanitizeLog_RedactsInnoSetupSpacedPathsAndPreservesProtocolDeepLinkOverShellQueueWakeup()
     {
         string innoSample =
-            "2026-12-01 15:00:00.000   Original Setup EXE: C:\\Users\\John Smith\\Downloads\\DeskBox_Setup_1.6.3_x64.exe\r\n" +
+            "2026-12-01 15:00:00.000   Original Setup EXE: C:\\Users\\John Smith\\Downloads\\FeatherDesk_Setup_1.6.3_x64.exe\r\n" +
             "2026-12-01 15:00:01.000   Creating directory: C:\\Users\\张三\\AppData\\Local\\Programs\\DeskBox\r\n" +
-            "2026-12-01 15:00:02.000   Dest filename: D:\\Private Projects\\Client Alpha\\DeskBox\\DeskBox.exe\r\n";
+            "2026-12-01 15:00:02.000   Dest filename: D:\\Private Projects\\Client Alpha\\DeskBox\\FeatherDesk.exe\r\n";
 
         string sanitized = DeskBoxDiagnosticsBundleService.SanitizeLog(innoSample);
         Assert.DoesNotContain("John Smith", sanitized, StringComparison.OrdinalIgnoreCase);
@@ -408,13 +408,13 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
         Assert.Contains("Dest filename: <PATH>", sanitized, StringComparison.Ordinal);
 
         Assert.True(DeskBoxProtocolActivationService.TryParseProtocolUri(
-            "deskbox://shell-queue",
+            "featherdesk://shell-queue",
             out DeskBoxProtocolIntent? shellQueueIntent,
             out _));
         Assert.NotNull(shellQueueIntent);
         Assert.Equal(DeskBoxProtocolAction.BackgroundStartup, shellQueueIntent.Action);
-        Assert.False(StartupLaunchPolicy.IsStartupLaunch(["deskbox://shell-queue"]));
-        Assert.True(StartupLaunchPolicy.IsStartupLaunch(["deskbox://startup"]));
+        Assert.False(StartupLaunchPolicy.IsStartupLaunch(["featherdesk://shell-queue"]));
+        Assert.True(StartupLaunchPolicy.IsStartupLaunch(["featherdesk://startup"]));
     }
 
     [Fact]
@@ -440,14 +440,14 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
         Assert.Contains("SmartAppControl=", uacReport, StringComparison.Ordinal);
         Assert.Contains("ExecutableSignature=", uacReport, StringComparison.Ordinal);
 
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         await File.WriteAllTextAsync(logPath, "[Startup] ready=True\n");
         var snapshotWithCodeIntegrity = CreateSnapshot() with
         {
             CodeIntegrity = new DeskBoxCodeIntegrityDiagnostic(
                 ExecutableSignatureStatus: "Valid",
                 IsTrustedOfficialRelease: true,
-                SignerCommonName: "Tianyu Zhu",
+                SignerCommonName: "shawnlxuan",
                 SmartAppControlState: "Enforcement")
         };
 
@@ -457,7 +457,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
         string diagnosticsJson = await ReadEntryAsync(archive, "diagnostics.json");
         Assert.Contains("\"codeIntegrity\":", diagnosticsJson, StringComparison.Ordinal);
         Assert.Contains("\"executableSignatureStatus\": \"Valid\"", diagnosticsJson, StringComparison.Ordinal);
-        Assert.Contains("\"signerCommonName\": \"Tianyu Zhu\"", diagnosticsJson, StringComparison.Ordinal);
+        Assert.Contains("\"signerCommonName\": \"shawnlxuan\"", diagnosticsJson, StringComparison.Ordinal);
         Assert.Contains("\"smartAppControlState\": \"Enforcement\"", diagnosticsJson, StringComparison.Ordinal);
     }
 
@@ -465,7 +465,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
     public async Task HotkeyDiagnostics_CarryUIAccessRelayFields()
     {
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         await File.WriteAllTextAsync(logPath, "[Startup] ready=True\n");
         var snapshot = CreateSnapshot() with
         {
@@ -500,7 +500,7 @@ public sealed class DeskBoxDiagnosticsBundleServiceTests : IDisposable
         Assert.Equal(16, DeskBoxDiagnosticsBundleService.CurrentSchemaVersion);
 
         Directory.CreateDirectory(_temporaryRoot);
-        string logPath = Path.Combine(_temporaryRoot, "DeskBox.log");
+        string logPath = Path.Combine(_temporaryRoot, "FeatherDesk.log");
         await File.WriteAllTextAsync(logPath, "[Startup] ready=True\n");
         DeskBoxWidgetManagerDiagnostic manager = DeskBoxWidgetManagerDiagnostic.Empty with
         {

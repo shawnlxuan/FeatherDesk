@@ -215,7 +215,7 @@ public static class ExplorerQuickAccessHelper
         })
         {
             IsBackground = true,
-            Name = $"DeskBox QuickAccess {operationName}"
+            Name = $"FeatherDesk QuickAccess {operationName}"
         };
 
         thread.SetApartmentState(ApartmentState.STA);

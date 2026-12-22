@@ -556,7 +556,7 @@ internal static partial class AiChatTransportClient
         if (endpoint.Contains("openrouter.ai", StringComparison.OrdinalIgnoreCase))
         {
             req.Headers.TryAddWithoutValidation("HTTP-Referer", "https://deskbox.app");
-            req.Headers.TryAddWithoutValidation("X-Title", "DeskBox");
+            req.Headers.TryAddWithoutValidation("X-Title", "FeatherDesk");
         }
     }
 

@@ -321,7 +321,7 @@ public sealed class ManagedStorageAndDropStagingSafetyTests
             string expectedRecovery = Path.Combine(fakeUserProfile, ".deskbox-recovery");
 
             Assert.False(storePaths.IsDevelopmentRoot);
-            Assert.Equal("DeskBox_SingleInstance_Mutex_7F3A9B2E", storePaths.SingleInstanceMutexName);
+            Assert.Equal("DeskBox_SingleInstance_Mutex_BC78CF6D", storePaths.SingleInstanceMutexName);
             Assert.Equal(expectedRoot, storePaths.RootPath);
             Assert.Equal(expectedRecovery, storePaths.RecoveryDirectory);
 
@@ -360,7 +360,7 @@ public sealed class ManagedStorageAndDropStagingSafetyTests
         {
             string physicalDir = Path.Combine(sandbox, "LocalCache", "Local", "DeskBox");
             Directory.CreateDirectory(physicalDir);
-            string physicalFile = Path.Combine(physicalDir, "DeskBox.log");
+            string physicalFile = Path.Combine(physicalDir, "FeatherDesk.log");
             File.WriteAllText(physicalFile, "log-entry", Encoding.UTF8);
 
             string virtualParent = Path.Combine(sandbox, "Virtualized");
@@ -369,7 +369,7 @@ public sealed class ManagedStorageAndDropStagingSafetyTests
 
             Assert.True(TestJunction.TryCreate(junctionDir, physicalDir));
 
-            string virtualFile = Path.Combine(junctionDir, "DeskBox.log");
+            string virtualFile = Path.Combine(junctionDir, "FeatherDesk.log");
             (string resolvedFile, bool selectFile) = Win32Helper.ResolveExplorerTarget(virtualFile);
             Assert.True(selectFile);
             Assert.Equal(Path.GetFullPath(physicalFile), Path.GetFullPath(resolvedFile), ignoreCase: true);

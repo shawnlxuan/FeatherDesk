@@ -4,7 +4,7 @@ Reads DeskBox startup checkpoints. By default this is a read-only analysis.
 .EXAMPLE
 .\measure-startup.ps1 -LogPath .\DeskBox-sanitized.log -Summary
 .EXAMPLE
-.\measure-startup.ps1 -ExePath .\DeskBox.exe -DataRoot .\test-profile -SimulateLogin
+.\measure-startup.ps1 -ExePath .\FeatherDesk.exe -DataRoot .\test-profile -SimulateLogin
 .DESCRIPTION
 -ExePath launches one process for an interactive smoke test. It never terminates
 another session. Use a development build that supports the supplied test root.
@@ -20,9 +20,9 @@ param(
     [switch]$Summary
 )
 $ErrorActionPreference = 'Stop'
-if (!$DataRoot) { $DataRoot = Join-Path $env:LOCALAPPDATA 'DeskBox' }
+if (!$DataRoot) { $DataRoot = Join-Path $env:LOCALAPPDATA 'FeatherDesk' }
 $DataRoot = [IO.Path]::GetFullPath($DataRoot)
-if (!$LogPath) { $LogPath = Join-Path $DataRoot 'DeskBox.log' }
+if (!$LogPath) { $LogPath = Join-Path $DataRoot 'FeatherDesk.log' }
 
 function Read-StartupCheckpoints {
     param([string]$FilePath, [int]$OnlyProcess, [long]$Offset)

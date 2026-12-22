@@ -30,8 +30,8 @@ public sealed record AgentCommitApprovalRequest(
 }
 
 /// <summary>
-/// Per-user, session-scoped Named Pipe bridge allowing external AI Agents (<c>DeskBox.exe --mcp</c>
-/// and <c>DeskBox.exe widget ...</c> CLI) to inspect, validate, stage-then-commit, visually capture
+/// Per-user, session-scoped Named Pipe bridge allowing external AI Agents (<c>FeatherDesk.exe --mcp</c>
+/// and <c>FeatherDesk.exe widget ...</c> CLI) to inspect, validate, stage-then-commit, visually capture
 /// PNG previews, and push live telemetry to DeskBox Custom Widgets. External writes are staged by
 /// default; only an explicit commit (or the Workshop's user confirmation) changes the desktop.
 /// </summary>
@@ -815,7 +815,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
         WidgetManager? manager = _widgetManagerProvider();
         if (manager is null)
         {
-            return BuildErrorJson("DeskBox WidgetManager is still initializing.");
+            return BuildErrorJson("FeatherDesk WidgetManager is still initializing.");
         }
 
         string widgetId = root.TryGetProperty("widgetId", out JsonElement idEl) && idEl.ValueKind == JsonValueKind.String
@@ -891,7 +891,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
         WidgetManager? manager = _widgetManagerProvider();
         if (manager is null)
         {
-            return BuildErrorJson("DeskBox WidgetManager is still initializing.");
+            return BuildErrorJson("FeatherDesk WidgetManager is still initializing.");
         }
 
         IReadOnlyList<GlanceWidgetInstanceInfo> instances = manager.GetCustomWidgetInstances();
@@ -945,7 +945,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
         WidgetManager? manager = _widgetManagerProvider();
         if (manager is null)
         {
-            return BuildErrorJson("DeskBox WidgetManager is still initializing.");
+            return BuildErrorJson("FeatherDesk WidgetManager is still initializing.");
         }
 
         string widgetId = root.TryGetProperty("widgetId", out JsonElement idEl) && idEl.ValueKind == JsonValueKind.String
@@ -1170,7 +1170,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
         WidgetManager? manager = _widgetManagerProvider();
         if (manager is null)
         {
-            return BuildErrorJson("DeskBox WidgetManager is still initializing.");
+            return BuildErrorJson("FeatherDesk WidgetManager is still initializing.");
         }
 
         string activeCulture = manager.ActiveCultureName;
@@ -1683,7 +1683,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
                 {
                     WriteDataSafetyRiskProperty(writer, dataSafetyReport);
                     writer.WriteString("next",
-                        "Validated and staged in DeskBox Workshop (desktop unchanged), but committing would drop existing user data (see dataSafetyRisk). Confirm with the user, then call deskbox_upsert_widget again with commit=true, confirmDataLoss=true, and the same stageId.");
+                        "Validated and staged in FeatherDesk Workshop (desktop unchanged), but committing would drop existing user data (see dataSafetyRisk). Confirm with the user, then call deskbox_upsert_widget again with commit=true, confirmDataLoss=true, and the same stageId.");
                 }
                 else
                 {
@@ -1804,7 +1804,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
                         writer.WriteString("stageId", stageId);
                         writer.WriteString("widgetId", approvalWidgetId);
                         writer.WriteString("next",
-                            "The user declined this commit in DeskBox (or the approval prompt timed out). The staged bundle is preserved; do not retry without a fresh explicit user request.");
+                            "The user declined this commit in FeatherDesk (or the approval prompt timed out). The staged bundle is preserved; do not retry without a fresh explicit user request.");
                     });
                 }
 
@@ -1945,7 +1945,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
         WidgetManager? manager = _widgetManagerProvider();
         if (manager is null)
         {
-            return BuildErrorJson("DeskBox WidgetManager is still initializing.");
+            return BuildErrorJson("FeatherDesk WidgetManager is still initializing.");
         }
 
         string widgetId = root.TryGetProperty("widgetId", out JsonElement idEl) && idEl.ValueKind == JsonValueKind.String
@@ -2041,7 +2041,7 @@ public sealed partial class DeskBoxAgentBridgeServer : IAsyncDisposable
         WidgetManager? manager = _widgetManagerProvider();
         if (manager is null)
         {
-            return BuildErrorJson("DeskBox WidgetManager is still initializing.");
+            return BuildErrorJson("FeatherDesk WidgetManager is still initializing.");
         }
 
         string widgetId = root.TryGetProperty("widgetId", out JsonElement idEl) && idEl.ValueKind == JsonValueKind.String

@@ -36,10 +36,10 @@ public sealed partial class DeskBoxDataBackupService
     /// <see cref="Exception.Data"/> key stamped on the InvalidDataException
     /// for an unsupported schema version so the UI can localize the
     /// failure. Carries the unsupported version number.</summary>
-    public const string BackupSchemaVersionDataKey = "DeskBox.BackupSchemaVersion";
+    public const string BackupSchemaVersionDataKey = "FeatherDesk.BackupSchemaVersion";
     /// <summary>Stamped on InvalidDataException when the archive lacks a usable
     /// manifest — i.e. the picked file is not a DeskBox backup at all.</summary>
-    public const string BackupManifestInvalidDataKey = "DeskBox.BackupManifestInvalid";
+    public const string BackupManifestInvalidDataKey = "FeatherDesk.BackupManifestInvalid";
     private static readonly SettingsJsonContext s_settingsDataJsonContext =
         new(CreateDataJsonOptions());
     private static readonly QuickCaptureJsonContext s_quickCaptureDataJsonContext =
@@ -102,7 +102,7 @@ public sealed partial class DeskBoxDataBackupService
         _rootPath = Path.GetFullPath(rootPath);
         _recoveryRootPath = Path.GetFullPath(
             string.IsNullOrWhiteSpace(recoveryRootPath)
-                ? Path.Combine(Path.GetDirectoryName(_rootPath) ?? _rootPath, "DeskBox-Recovery")
+                ? Path.Combine(Path.GetDirectoryName(_rootPath) ?? _rootPath, "FeatherDesk-Recovery")
                 : recoveryRootPath);
     }
 
@@ -218,7 +218,7 @@ public sealed partial class DeskBoxDataBackupService
             if (IsPathInsideDirectory(fullPath, _rootPath))
             {
                 App.Log(
-                    $"[DataBackup] Custom backup directory '{fullPath}' is inside the DeskBox data root; " +
+                    $"[DataBackup] Custom backup directory '{fullPath}' is inside the FeatherDesk data root; " +
                     "using the default recovery directory instead.");
                 return new AutomaticSnapshotTarget(AutomaticSnapshotDirectory, UsedFallback: true);
             }
@@ -331,7 +331,7 @@ public sealed partial class DeskBoxDataBackupService
 
             string snapshotPath = GetAvailableArchivePath(
                 target.Directory,
-                FormattableString.Invariant($"DeskBox-Auto-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
+                FormattableString.Invariant($"FeatherDesk-Auto-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
             await CreateArchiveCoreAsync(snapshotPath, "automatic", cancellationToken);
             _cachedLatestAutoSnapshotPathByDir[target.Directory] = snapshotPath;
             // Deep review R15 (F7 audit): the archive is durable at this
@@ -400,13 +400,13 @@ public sealed partial class DeskBoxDataBackupService
         {
             if (!HasBackupSourceData())
             {
-                throw new InvalidOperationException("DeskBox data directory is empty.");
+                throw new InvalidOperationException("FeatherDesk data directory is empty.");
             }
 
             Directory.CreateDirectory(destinationDirectory);
             string backupPath = GetAvailableArchivePath(
                 destinationDirectory,
-                FormattableString.Invariant($"DeskBox-Backup-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
+                FormattableString.Invariant($"FeatherDesk-Backup-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
             await CreateArchiveCoreAsync(backupPath, "manual", cancellationToken, includeClipboard: includeClipboard);
             App.Log($"[DataBackup] Exported backup '{backupPath}'.");
             return backupPath;
@@ -467,7 +467,7 @@ public sealed partial class DeskBoxDataBackupService
 
             string backupPath = GetAvailableArchivePath(
                 destinationDirectory,
-                FormattableString.Invariant($"DeskBox-CloudBackup-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
+                FormattableString.Invariant($"FeatherDesk-CloudBackup-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
             // The manifest must only claim domains that actually shipped —
             // WidgetStyle without a produced document does not count.
             CloudBackupDomain shippedScope = rootEntries is null
@@ -573,7 +573,7 @@ public sealed partial class DeskBoxDataBackupService
         archivePath = Path.GetFullPath(archivePath);
         if (!File.Exists(archivePath))
         {
-            throw new FileNotFoundException("The selected DeskBox backup does not exist.", archivePath);
+            throw new FileNotFoundException("The selected FeatherDesk backup does not exist.", archivePath);
         }
 
         await _gate.WaitAsync(cancellationToken);
@@ -670,7 +670,7 @@ public sealed partial class DeskBoxDataBackupService
         archivePath = Path.GetFullPath(archivePath);
         if (!File.Exists(archivePath))
         {
-            throw new FileNotFoundException("The selected DeskBox backup does not exist.", archivePath);
+            throw new FileNotFoundException("The selected FeatherDesk backup does not exist.", archivePath);
         }
 
         await _gate.WaitAsync(cancellationToken);
@@ -2529,7 +2529,7 @@ public sealed partial class DeskBoxDataBackupService
             manifest.SchemaVersion > CurrentBackupSchemaVersion)
         {
             throw new InvalidDataException(
-                $"Unsupported DeskBox backup schema version {manifest.SchemaVersion}.")
+                $"Unsupported FeatherDesk backup schema version {manifest.SchemaVersion}.")
             {
                 Data = { [BackupSchemaVersionDataKey] = manifest.SchemaVersion }
             };
@@ -2675,7 +2675,7 @@ public sealed partial class DeskBoxDataBackupService
         bool isScopedArchive = manifest.Domains is { Count: > 0 };
         if (fileCount == 0 && !isScopedArchive)
         {
-            throw new InvalidDataException("The backup contains no DeskBox data files.");
+            throw new InvalidDataException("The backup contains no FeatherDesk data files.");
         }
 
         if (manifest.SchemaVersion >= 2 &&
@@ -3574,7 +3574,7 @@ public sealed partial class DeskBoxDataBackupService
         Interlocked.Increment(ref _automaticSnapshotDirectoryScanCount);
         string? newestPath = null;
         DateTime newestWriteUtc = DateTime.MinValue;
-        foreach (string candidatePath in Directory.EnumerateFiles(directory, "DeskBox-Auto-*.zip"))
+        foreach (string candidatePath in Directory.EnumerateFiles(directory, "FeatherDesk-Auto-*.zip"))
         {
             DateTime candidateWriteUtc = File.GetLastWriteTimeUtc(candidatePath);
             if (newestPath is null || candidateWriteUtc > newestWriteUtc)
@@ -3700,7 +3700,7 @@ public sealed partial class DeskBoxDataBackupService
             }
 
             foreach (string path in Directory
-                         .EnumerateFiles(AutomaticSnapshotDirectory, "DeskBox-Auto-*.zip")
+                         .EnumerateFiles(AutomaticSnapshotDirectory, "FeatherDesk-Auto-*.zip")
                          .OrderByDescending(File.GetLastWriteTimeUtc))
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -3807,7 +3807,7 @@ public sealed partial class DeskBoxDataBackupService
                      .Distinct(StringComparer.OrdinalIgnoreCase)
                      .Where(Directory.Exists))
         {
-            foreach (string path in Directory.EnumerateFiles(directory, "DeskBox-Auto-*.zip"))
+            foreach (string path in Directory.EnumerateFiles(directory, "FeatherDesk-Auto-*.zip"))
             {
                 yield return path;
             }
@@ -3849,7 +3849,7 @@ public sealed partial class DeskBoxDataBackupService
              !IsPathInsideDirectory(snapshotPath, LegacyAutomaticSnapshotDirectory) &&
              !IsPathInsideDirectory(snapshotPath, PreRestoreBackupDirectory)))
         {
-            throw new InvalidOperationException("The selected backup snapshot is not managed by DeskBox.");
+            throw new InvalidOperationException("The selected backup snapshot is not managed by FeatherDesk.");
         }
 
         await _gate.WaitAsync(cancellationToken);
@@ -3937,7 +3937,7 @@ public sealed partial class DeskBoxDataBackupService
         string settingsPath = Path.Combine(DataDirectory, "settings.json");
         if (requireSettings && !File.Exists(settingsPath))
         {
-            throw new InvalidOperationException("DeskBox settings are not available for backup.");
+            throw new InvalidOperationException("FeatherDesk settings are not available for backup.");
         }
 
         (string SourcePath, string RelativePath)[] sourceFiles = Directory
@@ -4152,7 +4152,7 @@ public sealed partial class DeskBoxDataBackupService
         }
 
         TryDeleteFile(destinationPath);
-        throw new IOException($"DeskBox data file changed while creating a backup snapshot: '{sourcePath}'.");
+        throw new IOException($"FeatherDesk data file changed while creating a backup snapshot: '{sourcePath}'.");
     }
 
     private void PruneAutomaticSnapshots(
@@ -4167,7 +4167,7 @@ public sealed partial class DeskBoxDataBackupService
 
         int kept = 0;
         foreach (string candidatePath in Directory
-                     .EnumerateFiles(directory, "DeskBox-Auto-*.zip")
+                     .EnumerateFiles(directory, "FeatherDesk-Auto-*.zip")
                      .OrderByDescending(File.GetLastWriteTimeUtc))
         {
             if (pinnedPath is not null &&
@@ -4210,7 +4210,7 @@ public sealed partial class DeskBoxDataBackupService
         Directory.CreateDirectory(PreRestoreBackupDirectory);
         string preRestorePath = GetAvailableArchivePath(
             PreRestoreBackupDirectory,
-            FormattableString.Invariant($"DeskBox-PreRestore-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
+            FormattableString.Invariant($"FeatherDesk-PreRestore-{DateTime.Now:yyyyMMdd-HHmmss}.zip"));
         await WritePendingRestoreMarkerAtomicallyAsync(
             PendingRestoreMarkerPath,
             marker with { SafetyBackupPath = preRestorePath },
@@ -4231,7 +4231,7 @@ public sealed partial class DeskBoxDataBackupService
     {
         int kept = 0;
         foreach (string candidatePath in Directory
-                     .EnumerateFiles(PreRestoreBackupDirectory, "DeskBox-PreRestore-*.zip")
+                     .EnumerateFiles(PreRestoreBackupDirectory, "FeatherDesk-PreRestore-*.zip")
                      .OrderByDescending(File.GetLastWriteTimeUtc))
         {
             if (pinnedPath is not null &&

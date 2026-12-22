@@ -21,7 +21,7 @@ namespace DeskBox.Controls;
 public sealed partial class WidgetGroupTitleSwitcher : UserControl
 {
     private const string DetachDragFormat =
-        "DeskBox.WidgetGroup.MemberDetach.v1";
+        "FeatherDesk.WidgetGroup.MemberDetach.v1";
     private const int DetachLongPressMilliseconds = 460;
     private const double DetachLongPressMovementTolerance = 12;
     private const double MaximumTitleWidth = 132;

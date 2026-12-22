@@ -182,7 +182,7 @@ public sealed partial class CustomWidgetNetworkSourceEngine
         {
             Timeout = RequestTimeout
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox-WidgetEngine", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk-WidgetEngine", "1.0"));
         return client;
     }
 
@@ -202,7 +202,7 @@ public sealed partial class CustomWidgetNetworkSourceEngine
         {
             Timeout = TimeSpan.FromSeconds(30)
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox-WidgetEngine", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk-WidgetEngine", "1.0"));
         return client;
     }
 
@@ -223,7 +223,7 @@ public sealed partial class CustomWidgetNetworkSourceEngine
         {
             Timeout = RequestTimeout
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox-WidgetEngine", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk-WidgetEngine", "1.0"));
         return client;
     }
 

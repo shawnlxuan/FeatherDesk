@@ -248,7 +248,7 @@ public sealed class StorageRebaseAndAttachmentLifecycleTests : IDisposable
             out string target));
         Assert.Equal(@"shell:AppsFolder\Simon.DeskBox_8wekyb3d8bbwe!App", target);
 
-        Assert.False(PackagedUnelevatedRelaunch.TryFormatAppsFolderTarget("DeskBox.DeskBox", out _));
+        Assert.False(PackagedUnelevatedRelaunch.TryFormatAppsFolderTarget("FeatherDesk.FeatherDesk", out _));
         Assert.False(PackagedUnelevatedRelaunch.TryFormatAppsFolderTarget(@"Bad\Aumid!App", out _));
 
         string normalized = InProcessSettingsAppActions.NormalizeAwaitParentExitArguments(

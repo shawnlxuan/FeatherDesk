@@ -229,7 +229,7 @@ public static partial class CustomWidgetManifestParser
                 ? parsedMinSchema
                 : null;
             string? minAppVersion = TryGetString(root, "minAppVersion");
-            string author = GetString(root, "author", "DeskBox");
+            string author = GetString(root, "author", "FeatherDesk");
             string description = GetString(root, "description", string.Empty);
             string icon = NormalizeGlyphWithDiagnostics(TryGetString(root, "icon"), "$.icon", diagnostics, "\uE71D");
             string origin = CustomWidgetOriginKinds.Normalize(TryGetString(root, "origin"));
@@ -245,7 +245,7 @@ public static partial class CustomWidgetManifestParser
             {
                 diagnostics.Add(new(
                     "$.schemaVersion",
-                    $"Unsupported schemaVersion {schemaVersion}. DeskBox Custom Widgets require \"schemaVersion\": {CurrentSchemaVersion} with the canonical Flat Element Graph (top-level \"root\" and \"elements\" map).",
+                    $"Unsupported schemaVersion {schemaVersion}. FeatherDesk Custom Widgets require \"schemaVersion\": {CurrentSchemaVersion} with the canonical Flat Element Graph (top-level \"root\" and \"elements\" map).",
                     IsError: true,
                     Code: "UnsupportedSchemaVersion"));
             }
@@ -2229,7 +2229,7 @@ public static partial class CustomWidgetManifestParser
 #if DESKBOX_STORE
                     diagnostics.Add(new(
                         $"$.sources[{index}]",
-                        "Source 'command' is not available in the Microsoft Store edition of DeskBox.",
+                        "Source 'command' is not available in the Microsoft Store edition of FeatherDesk.",
                         IsError: true));
 #else
                     int rawInterval = GetInt(item, "intervalMs", 30_000);

@@ -82,7 +82,7 @@ public sealed class ShellContextMenuStateWriter
                 : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             if (!string.IsNullOrWhiteSpace(localAppData))
             {
-                AddUnique(Path.Combine(localAppData, "DeskBox"));
+                AddUnique(Path.Combine(localAppData, "FeatherDesk"));
             }
         }
 

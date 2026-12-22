@@ -7,7 +7,7 @@ internal static class AgentSkillPackage
 {
     internal static readonly UTF8Encoding Utf8NoBom = new(false, true);
 
-    internal const string McpInstructions = "For DeskBox widget work, call deskbox_get_widget_spec first to read the current runtime contract, and call deskbox_get_studio_context when collaborating with an open Widget Workshop session. A local skill is optional. deskbox_upsert_widget stages by default and leaves the desktop unchanged. Commit only after user confirmation by calling deskbox_upsert_widget with { \"commit\": true, \"stageId\": \"<stageId>\" } (omit manifestJson on stageId-only commits).";
+    internal const string McpInstructions = "For FeatherDesk widget work, call deskbox_get_widget_spec first to read the current runtime contract, and call deskbox_get_studio_context when collaborating with an open Widget Workshop session. A local skill is optional. deskbox_upsert_widget stages by default and leaves the desktop unchanged. Commit only after user confirmation by calling deskbox_upsert_widget with { \"commit\": true, \"stageId\": \"<stageId>\" } (omit manifestJson on stageId-only commits).";
     internal const string Markdown = """
 ---
 name: deskbox-widget

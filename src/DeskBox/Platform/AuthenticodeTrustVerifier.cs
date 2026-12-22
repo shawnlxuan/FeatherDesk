@@ -34,13 +34,13 @@ internal readonly record struct AuthenticodeChainInspection(
 /// <summary>
 /// Verifies PE Authenticode signatures via Win32 <c>wintrust.dll</c> and
 /// <c>crypt32.dll</c>, enforcing DeskBox's official publisher identity
-/// (<c>CN=Tianyu Zhu, C=CN</c>, Code Signing EKU <c>1.3.6.1.5.5.7.3.3</c>) and
+/// (<c>CN=shawnlxuan, C=CN</c>, Code Signing EKU <c>1.3.6.1.5.5.7.3.3</c>) and
 /// pinning the validated chain root to Certum's Microsoft-trusted root CAs
 /// without pinning the annually rotating leaf certificate thumbprint.
 /// </summary>
 internal static partial class AuthenticodeTrustVerifier
 {
-    internal const string ExpectedSignerCommonName = "Tianyu Zhu";
+    internal const string ExpectedSignerCommonName = "shawnlxuan";
     internal const string ExpectedSignerCountry = "CN";
     internal const string CodeSigningEkuOid = "1.3.6.1.5.5.7.3.3";
 

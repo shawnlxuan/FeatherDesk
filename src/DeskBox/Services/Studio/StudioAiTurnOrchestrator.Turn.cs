@@ -299,7 +299,7 @@ internal sealed partial class StudioAiTurnOrchestrator
                 string ids = string.Join(", ", turnDiscoveredPackIds.Select(id => $"`{id}`"));
                 tier2PrefixMessages =
                 [
-                    new AiChatTurnMessage("user", $"Previously consulted DeskBox capability packs (index only): {ids}"),
+                    new AiChatTurnMessage("user", $"Previously consulted FeatherDesk capability packs (index only): {ids}"),
                     new AiChatTurnMessage("assistant", "I will use this turn's selected contracts and inspect a pack if details are needed.")
                 ];
             }

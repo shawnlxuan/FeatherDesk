@@ -436,7 +436,7 @@ public partial class App : Application
         WaitForRelaunchParentExit(effectiveCommandLineArgs);
 
         // Settings host (batch 3c-3b): a second-process settings launch
-        // (DeskBox.exe --settings <mainPid>) skips every primary-instance
+        // (FeatherDesk.exe --settings <mainPid>) skips every primary-instance
         // responsibility below (AUMID, activation event, single-instance
         // mutex, watchdog, elevation gate, DI container) — see
         // App.SettingsHost.cs. One executable serves both roles on every
@@ -639,7 +639,7 @@ public partial class App : Application
                 if (!string.IsNullOrWhiteSpace(protocolUri))
                 {
                     DeskBoxProtocolActivationService.StorePendingProtocolUri(protocolUri);
-                    Log($"[Protocol] Forwarded deskbox:// URI to running instance uri={protocolUri}");
+                    Log($"[Protocol] Forwarded featherdesk:// URI to running instance uri={protocolUri}");
                 }
                 else if (commandLineArgs.Any(static a => string.Equals(
                              a.Trim().Trim('"'),
@@ -1155,7 +1155,7 @@ public partial class App : Application
             {
                 hasStartupFlag = true;
             }
-            else if (trimmed.StartsWith("deskbox://", StringComparison.OrdinalIgnoreCase))
+            else if (trimmed.StartsWith("featherdesk://", StringComparison.OrdinalIgnoreCase))
             {
                 hasProtocolUri = true;
             }
@@ -1169,7 +1169,7 @@ public partial class App : Application
                 ? packagedProtocolUri.Trim()
                 : SingleInstanceAndActivationInterop.TryGetPackagedProtocolUri();
             if (!string.IsNullOrWhiteSpace(resolvedProtocol) &&
-                resolvedProtocol.StartsWith("deskbox://", StringComparison.OrdinalIgnoreCase))
+                resolvedProtocol.StartsWith("featherdesk://", StringComparison.OrdinalIgnoreCase))
             {
                 tokens.Add(QuoteCommandLineTokenIfNeeded(resolvedProtocol));
             }
@@ -7081,7 +7081,7 @@ public partial class App : Application
         })
         {
             IsBackground = true,
-            Name = "DeskBox shutdown hard stop"
+            Name = "FeatherDesk shutdown hard stop"
         };
         hardStop.Start();
 
@@ -7506,7 +7506,7 @@ public partial class App : Application
 
             _searchSettings?.OnRuntimeChanged();
 
-            Log("[Search] Everything IPC provider initialized without a DeskBox file index");
+            Log("[Search] Everything IPC provider initialized without a FeatherDesk file index");
         }
         catch (Exception ex)
         {

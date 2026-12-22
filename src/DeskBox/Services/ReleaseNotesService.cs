@@ -336,7 +336,7 @@ public sealed partial class ReleaseNotesService
         {
             Timeout = TimeSpan.FromSeconds(10)
         };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("DeskBox-ReleaseNotes/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherDesk-ReleaseNotes/1.0");
         return client;
     }
 

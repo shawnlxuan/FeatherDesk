@@ -53,7 +53,7 @@ function Test-IsMicrosoftSignedFrameworkFile {
 
 $requiredRelativeNames = [System.Collections.Generic.List[string]]::new()
 foreach ($coreName in @(
-        "DeskBox.exe",
+        "FeatherDesk.exe",
         "DeskBox.Updater.exe",
         "DeskBox.ThumbnailProxy.exe",
         "deskbox_native.dll",

@@ -598,7 +598,7 @@ mod tests {
             ReservedHotkeyDisposition::TriggerAndPassThrough
         );
 
-        // Win+D chord must pass through without triggering DeskBox.
+        // Win+D chord must pass through without triggering FeatherDesk.
         assert_eq!(
             engine.process(VK_LWIN, true, 300),
             ReservedHotkeyDisposition::PrepareMaskAndPassThrough

@@ -26,7 +26,7 @@ internal static class PgoProfileSeedRunner
             string.IsNullOrWhiteSpace(args[1]) ||
             string.IsNullOrWhiteSpace(args[2]))
         {
-            Console.Error.WriteLine("Usage: DeskBox.exe --pgo-seed-data <dataRoot> <sampleFilesDir>");
+            Console.Error.WriteLine("Usage: FeatherDesk.exe --pgo-seed-data <dataRoot> <sampleFilesDir>");
             exitCode = 2;
             return true;
         }

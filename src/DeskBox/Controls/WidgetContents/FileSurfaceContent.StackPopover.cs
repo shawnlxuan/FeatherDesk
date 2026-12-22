@@ -4618,7 +4618,7 @@ public sealed partial class FileSurfaceContent
         string stackName = _stackPopoverKey is { } key &&
             ViewModel.FindStackByKey(key) is { } stack
                 ? stack.Name
-                : (string.IsNullOrWhiteSpace(ViewModel.Name) ? "DeskBox" : ViewModel.Name);
+                : (string.IsNullOrWhiteSpace(ViewModel.Name) ? "FeatherDesk" : ViewModel.Name);
 
         if (effect == NativeDropEffectPolicy.Link)
         {

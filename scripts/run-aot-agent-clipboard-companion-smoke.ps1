@@ -11,17 +11,17 @@ if ([string]::IsNullOrWhiteSpace($PublishDir)) {
     $PublishDir = Join-Path $repoRoot ".artifacts\aot-preview\win-x64\publish"
 }
 
-$deskBoxExe = Join-Path $PublishDir "DeskBox.exe"
-# The settings host is the same image relaunched as DeskBox.exe --settings;
+$deskBoxExe = Join-Path $PublishDir "FeatherDesk.exe"
+# The settings host is the same image relaunched as FeatherDesk.exe --settings;
 # a separate settings executable would statically duplicate the whole app.
 $legacyCompanionExe = Join-Path $PublishDir "DeskBox.Settings.exe"
 
 if (-not (Test-Path -LiteralPath $deskBoxExe -PathType Leaf)) {
-    throw "NativeAOT DeskBox.exe not found at '$deskBoxExe'."
+    throw "NativeAOT FeatherDesk.exe not found at '$deskBoxExe'."
 }
 
 if (Test-Path -LiteralPath $legacyCompanionExe -PathType Leaf) {
-    throw "Unexpected legacy companion '$legacyCompanionExe': the settings host must be DeskBox.exe --settings."
+    throw "Unexpected legacy companion '$legacyCompanionExe': the settings host must be FeatherDesk.exe --settings."
 }
 
 function Assert-NativeAotExecutable {
@@ -106,13 +106,13 @@ try {
     $proc.StandardInput.Close()
     if (-not $proc.WaitForExit(15000)) {
         $proc.Kill($true)
-        throw "DeskBox.exe --mcp timed out after 15s."
+        throw "FeatherDesk.exe --mcp timed out after 15s."
     }
 
     $stdout = $stdoutTask.GetAwaiter().GetResult()
     $stderr = $stderrTask.GetAwaiter().GetResult()
     if ($proc.ExitCode -ne 0) {
-        throw "DeskBox.exe --mcp exited with code $($proc.ExitCode): $stderr"
+        throw "FeatherDesk.exe --mcp exited with code $($proc.ExitCode): $stderr"
     }
     $lines = @($stdout -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
     if ($lines.Count -lt 3) {
@@ -148,7 +148,7 @@ if ([Environment]::UserInteractive) {
     $mainProc = $null
     try {
         $mainProc = [System.Diagnostics.Process]::Start($mainPsi)
-        $mainLogPath = Join-Path $smokeDataRoot "DeskBox.log"
+        $mainLogPath = Join-Path $smokeDataRoot "FeatherDesk.log"
         $settingsLogPath = Join-Path $smokeDataRoot "DeskBox.Settings.log"
 
         $launchDeadline = [DateTime]::UtcNow.AddSeconds(20)
@@ -159,9 +159,9 @@ if ([Environment]::UserInteractive) {
                     (Get-Content -LiteralPath $mainLogPath -Tail 40) -join "`n"
                 }
                 else {
-                    "<no DeskBox.log>"
+                    "<no FeatherDesk.log>"
                 }
-                throw "Primary NativeAOT DeskBox.exe exited prematurely (code $($mainProc.ExitCode)):`n$mainLogTail"
+                throw "Primary NativeAOT FeatherDesk.exe exited prematurely (code $($mainProc.ExitCode)):`n$mainLogTail"
             }
 
             if (Test-Path -LiteralPath $mainLogPath -PathType Leaf) {
@@ -175,7 +175,7 @@ if ([Environment]::UserInteractive) {
         }
 
         if (-not $mainReady) {
-            throw "Timed out waiting for primary NativeAOT DeskBox.exe OnLaunched completion."
+            throw "Timed out waiting for primary NativeAOT FeatherDesk.exe OnLaunched completion."
         }
 
         $openPsi = [System.Diagnostics.ProcessStartInfo]::new($deskBoxExe)
@@ -187,7 +187,7 @@ if ([Environment]::UserInteractive) {
         try {
             if (-not $openProc.WaitForExit(15000)) {
                 $openProc.Kill($true)
-                throw "DeskBox.exe --open-settings timed out after 15s."
+                throw "FeatherDesk.exe --open-settings timed out after 15s."
             }
         }
         finally {
@@ -226,7 +226,7 @@ if ([Environment]::UserInteractive) {
     }
     finally {
         $resolvedTargetExe = [System.IO.Path]::GetFullPath($deskBoxExe)
-        foreach ($running in @(Get-Process -Name "DeskBox" -ErrorAction SilentlyContinue)) {
+        foreach ($running in @(Get-Process -Name "FeatherDesk" -ErrorAction SilentlyContinue)) {
             try {
                 if ($null -ne $running.Path -and
                     [string]::Equals(
@@ -259,4 +259,4 @@ if ([Environment]::UserInteractive) {
     }
 }
 
-Write-Host "[AOT-SMOKE] DeskBox.exe --mcp JSON-RPC and live --settings host window boot verified."
+Write-Host "[AOT-SMOKE] FeatherDesk.exe --mcp JSON-RPC and live --settings host window boot verified."

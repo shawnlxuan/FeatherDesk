@@ -1063,7 +1063,7 @@ public static partial class StudioToolTransport
             writer,
             "ids",
             $"Domain Pack IDs to inspect (pass all needed packs together in one call; legacy 37 atomic IDs also resolve). Domain Packs: {validPackIds}.");
-        WriteStringProperty(writer, "query", "Free-text keyword query across DeskBox capabilities and node types.");
+        WriteStringProperty(writer, "query", "Free-text keyword query across FeatherDesk capabilities and node types.");
         writer.WriteEndObject();
         WriteRequiredArray(writer, []);
         WriteToolFunctionFooter(writer);
@@ -1106,7 +1106,7 @@ public static partial class StudioToolTransport
         WriteEnumStringProperty(
             writer,
             "kind",
-            "Turn outcome kind: 'edit' after mutating workspace; 'clarify' for Turn-0 multi-dimension confirmation; 'answer' for pure Q&A/consultation without editing; 'unsupported' when the request exceeds DeskBox capabilities (always explain why and provide 1-3 feasible alternatives in suggestions).",
+            "Turn outcome kind: 'edit' after mutating workspace; 'clarify' for Turn-0 multi-dimension confirmation; 'answer' for pure Q&A/consultation without editing; 'unsupported' when the request exceeds FeatherDesk capabilities (always explain why and provide 1-3 feasible alternatives in suggestions).",
             readOnly ? ["clarify", "answer", "unsupported"] : ["edit", "clarify", "answer", "unsupported"]);
         WriteStringProperty(writer, "reply", readOnly ? "Complete user-visible answer in the requested language. Include the content itself. For design alternatives use questions.options for fully described, selectable cards."
             : "Friendly 1-2 sentence explanation in the user's language.");

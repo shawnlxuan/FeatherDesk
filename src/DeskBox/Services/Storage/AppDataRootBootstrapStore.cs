@@ -50,8 +50,8 @@ internal readonly record struct AppDataRootBootstrapResolution(
 internal static class AppDataRootBootstrapStore
 {
     public const string BootstrapFileName = "data-root.json";
-    public const string DefaultCustomFolderName = "DeskBoxData";
-    internal const string RegistrySubKeyPath = @"Software\DeskBox";
+    public const string DefaultCustomFolderName = "FeatherDeskData";
+    internal const string RegistrySubKeyPath = @"Software\FeatherDesk";
     internal const string DirectCustomRootRegistryValue = "DirectCustomDataRoot";
     internal const string StoreCustomRootRegistryValue = "StoreCustomDataRoot";
     internal const string DirectLegacyCopyRegistryValue = "DirectLegacyDataCopyRoot";
@@ -69,7 +69,7 @@ internal static class AppDataRootBootstrapStore
                 DeskBoxDataPathService.StoreDurableRootDirectoryName));
         }
 
-        return Path.GetFullPath(Path.Combine(localAppDataPath, "DeskBox"));
+        return Path.GetFullPath(Path.Combine(localAppDataPath, "FeatherDesk"));
     }
 
     public static string GetBootstrapFilePath(string anchorRootPath) =>
@@ -351,11 +351,11 @@ internal static class AppDataRootBootstrapStore
 
             string legacyStoreAppData = Path.Combine(
                 userProfilePath,
-                "DeskBox",
+                "FeatherDesk",
                 DeskBoxDataPathService.LegacyStoreDurableSubdirectoryName);
             string legacyStoreRecovery = Path.Combine(
                 userProfilePath,
-                "DeskBox",
+                "FeatherDesk",
                 DeskBoxDataPathService.LegacyStoreDurableRecoverySubdirectoryName);
             if (PathsOverlap(normalizedPath, legacyStoreAppData) ||
                 PathsOverlap(normalizedPath, legacyStoreRecovery))

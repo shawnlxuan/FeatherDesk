@@ -4,7 +4,7 @@ namespace DeskBox.Services;
 
 /// <summary>
 /// Bounds how much undo receipt data
-/// <see cref="DeskBox.FileSafety.DesktopOrganizationHistoryStore.Entries"/>
+/// <see cref="FeatherDesk.FileSafety.DesktopOrganizationHistoryStore.Entries"/>
 /// may retain. The history lives in its own FileSafety-domain file, so a
 /// single unbounded multi-thousand-file batch would permanently bloat the
 /// store on disk and the object graph rebuilt at every startup. Oversized

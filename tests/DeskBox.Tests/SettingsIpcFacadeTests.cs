@@ -1352,7 +1352,7 @@ public sealed class SettingsIpcFacadeTests : IDisposable
             StartupOperationResult reenabledAutoStart = await remote.SetAutoStartEnabledAsync(true);
             Assert.Equal(StartupRegistrationState.Enabled, reenabledAutoStart.State);
             Assert.True(loop.AppActions.LastSetAutoStartEnabled);
-            const string oldPath = @"C:\旧版本\DeskBox.exe";
+            const string oldPath = @"C:\旧版本\FeatherDesk.exe";
             loop.AppActions.AutoStartStatus = new(StartupRegistrationState.PathMismatch)
                 { ConflictingExecutable = oldPath, CanSwitchInstallation = true };
             var conflict = await remote.GetAutoStartStatusAsync();

@@ -10,8 +10,8 @@ namespace DeskBox.Services;
 
 public sealed partial class CustomWidgetRemoteCatalogService
 {
-    internal const string PrimaryMarketUrl = "https://deskbox.fun/widgets/catalog.v2.json";
-    internal const string MirrorMarketUrl = "https://raw.githubusercontent.com/Tianyu199509/DeskBox/main/catalog/widgets.v2.json";
+    internal const string PrimaryMarketUrl = "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/widgets.v2.json";
+    internal const string MirrorMarketUrl = "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/refs/heads/main/catalog/widgets.v2.json";
     private readonly string? _marketPublicKey;
     private readonly SemaphoreSlim _packageGate = new(1,1);
     private readonly ConcurrentDictionary<string,CustomWidgetTemplateBundle> _openedPackages = new();

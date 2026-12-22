@@ -7,7 +7,7 @@ pub const HEADER_SIZE: usize = 8;
 pub const SESSION_TOKEN_LEN: usize = 32;
 pub const MAX_HOTKEY_SLOTS: usize = 3;
 
-// Outbound commands: DeskBox.exe -> DeskBox.UIAccess.exe
+// Outbound commands: FeatherDesk.exe -> DeskBox.UIAccess.exe
 // Anti-EoP Law 1: Only fixed, non-arbitrary primitives exist on the wire.
 // No arbitrary virtual-key injection or text injection command is defined.
 pub const CMD_SYNC_HOTKEYS: u8 = 0x01;
@@ -20,12 +20,12 @@ pub const CMD_SHUTDOWN: u8 = 0x05;
 pub const MSG_HANDSHAKE_HELLO: u8 = 0x80;
 pub const MSG_HANDSHAKE_ACK: u8 = 0x81;
 
-// Command acknowledgements: DeskBox.UIAccess.exe -> DeskBox.exe
+// Command acknowledgements: DeskBox.UIAccess.exe -> FeatherDesk.exe
 pub const MSG_SYNC_HOTKEYS_ACK: u8 = 0x82;
 pub const MSG_SET_DESKTOP_DOUBLE_CLICK_ACK: u8 = 0x83;
 pub const MSG_BOOL_ACK: u8 = 0x84;
 
-// Asynchronous events: DeskBox.UIAccess.exe -> DeskBox.exe
+// Asynchronous events: DeskBox.UIAccess.exe -> FeatherDesk.exe
 pub const EVT_HOTKEY_FIRED: u8 = 0xA1;
 pub const EVT_DESKTOP_MOUSE_DOWN: u8 = 0xA2;
 

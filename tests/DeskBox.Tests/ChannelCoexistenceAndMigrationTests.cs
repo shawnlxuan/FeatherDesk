@@ -120,7 +120,7 @@ public sealed class ChannelCoexistenceAndMigrationTests : IDisposable
             cultureName: "en-US",
             confirmPrompt: (_, _) => throw new InvalidOperationException("Legacy LocalCache migration must not prompt."),
             otherChannelInstalledProbe: () => false,
-            resolveFinalPath: _ => @"C:\Users\alice\AppData\Local\Packages\D1FC332A.DeskBoxWidgets_abc\LocalCache\Local\DeskBox\data");
+            resolveFinalPath: _ => @"C:\Users\alice\AppData\Local\Packages\shawnlxuan.FeatherDesk_abc\LocalCache\Local\DeskBox\data");
 
         Assert.Equal(ChannelMigrationOutcomeKind.MigratedFromLegacyStoreLocalCache, outcome.Kind);
         Assert.True(File.Exists(Path.Combine(storeRoot, "data", "settings.json")));
@@ -308,7 +308,7 @@ public sealed class ChannelCoexistenceAndMigrationTests : IDisposable
             dataPaths,
             AppDistributionChannel.Direct,
             Environment.ProcessId,
-            @"C:\Program Files\DeskBox\DeskBox.exe");
+            @"C:\Program Files\DeskBox\FeatherDesk.exe");
         Assert.NotNull(ownerMapping);
 
         PrimaryInstanceOwnerInfo? parsed = ChannelCoexistenceService.TryReadPrimaryInstanceOwner(
@@ -436,7 +436,7 @@ public sealed class ChannelCoexistenceAndMigrationTests : IDisposable
                    selfPaths,
                    AppDistributionChannel.Direct,
                    Environment.ProcessId,
-                   @"C:\Program Files\DeskBox\DeskBox.exe"))
+                   @"C:\Program Files\DeskBox\FeatherDesk.exe"))
         {
             Assert.NotNull(selfMapping);
             Assert.Null(ChannelCoexistenceService.TryReadPrimaryInstanceOwner(
@@ -452,7 +452,7 @@ public sealed class ChannelCoexistenceAndMigrationTests : IDisposable
                    peerPaths,
                    AppDistributionChannel.MicrosoftStore,
                    peerPid,
-                   @"C:\Program Files\WindowsApps\D1FC332A.DeskBoxWidgets_1.6.0.0_x64__abc\DeskBox.exe"))
+                   @"C:\Program Files\WindowsApps\shawnlxuan.FeatherDesk_1.6.0.0_x64__abc\FeatherDesk.exe"))
         {
             Assert.NotNull(peerMapping);
             Assert.Null(ChannelCoexistenceService.TryReadPrimaryInstanceOwner(
@@ -474,22 +474,22 @@ public sealed class ChannelCoexistenceAndMigrationTests : IDisposable
         Assert.Equal(
             AppDistributionChannel.MicrosoftStore,
             ChannelCoexistenceService.ClassifyExecutableChannel(
-                @"C:\Program Files\WindowsApps\D1FC332A.DeskBoxWidgets_1.5.9.0_x64__abc\DeskBox.exe"));
+                @"C:\Program Files\WindowsApps\shawnlxuan.FeatherDesk_1.5.9.0_x64__abc\FeatherDesk.exe"));
         Assert.Equal(
             AppDistributionChannel.MicrosoftStore,
             ChannelCoexistenceService.ClassifyExecutableChannel(
-                @"D:\WindowsApps\D1FC332A.DeskBoxWidgets_1.5.9.0_arm64__abc\DeskBox.exe"));
+                @"D:\WindowsApps\shawnlxuan.FeatherDesk_1.5.9.0_arm64__abc\FeatherDesk.exe"));
         Assert.Equal(
             AppDistributionChannel.Direct,
-            ChannelCoexistenceService.ClassifyExecutableChannel(@"C:\Program Files\DeskBox\DeskBox.exe"));
+            ChannelCoexistenceService.ClassifyExecutableChannel(@"C:\Program Files\DeskBox\FeatherDesk.exe"));
         Assert.Null(ChannelCoexistenceService.ClassifyExecutableChannel("   "));
 
         int fakeSelf = 1001;
         var mixedProcesses = new (int Pid, string ExecutablePath)[]
         {
-            (fakeSelf, @"C:\Program Files\WindowsApps\D1FC332A.DeskBoxWidgets_1.6.0.0_x64__abc\DeskBox.exe"),
-            (2002, @"C:\Program Files\WindowsApps\D1FC332A.DeskBoxWidgets_1.6.0.0_x64__abc\DeskBox.exe"),
-            (3003, @"C:\Program Files\DeskBox\DeskBox.exe"),
+            (fakeSelf, @"C:\Program Files\WindowsApps\shawnlxuan.FeatherDesk_1.6.0.0_x64__abc\FeatherDesk.exe"),
+            (2002, @"C:\Program Files\WindowsApps\shawnlxuan.FeatherDesk_1.6.0.0_x64__abc\FeatherDesk.exe"),
+            (3003, @"C:\Program Files\DeskBox\FeatherDesk.exe"),
         };
 
         LegacyRunningChannelProcess? detectedDirect =
@@ -513,7 +513,7 @@ public sealed class ChannelCoexistenceAndMigrationTests : IDisposable
         LegacyRunningChannelProcess? noneFound =
             ChannelCoexistenceService.TryDetectLegacyRunningOppositeChannelProcess(
                 AppDistributionChannel.Direct,
-                processEnumerator: () => new[] { (3003, @"C:\Program Files\DeskBox\DeskBox.exe") },
+                processEnumerator: () => new[] { (3003, @"C:\Program Files\DeskBox\FeatherDesk.exe") },
                 currentProcessIdOverride: 4004);
         Assert.Null(noneFound);
     }

@@ -108,7 +108,7 @@ public static class CustomWidgetLocalFileEngine
 
         if (IsDeskBoxInternalProtectedPath(identityPath))
         {
-            error = "Accessing internal DeskBox application or configuration directories is forbidden.";
+            error = "Accessing internal FeatherDesk application or configuration directories is forbidden.";
             return false;
         }
 
@@ -198,7 +198,7 @@ public static class CustomWidgetLocalFileEngine
                 : Path.GetTempPath();
         }
 
-        return Path.GetFullPath(Path.Combine(docs, "DeskBox"));
+        return Path.GetFullPath(Path.Combine(docs, "FeatherDesk"));
     }
 
     public static string ResolveEffectiveExportRootPath(string? configuredRootOverride = null)

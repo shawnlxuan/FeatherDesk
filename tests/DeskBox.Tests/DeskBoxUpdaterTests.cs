@@ -262,7 +262,7 @@ public sealed class DeskBoxUpdaterTests
         Assert.Equal(
             expected,
             DeskBox.App.SettingsHostLaunch.TryGetInstallResultArgument(
-                ["DeskBox.exe", "--settings", "1234", "--settings-install-result", raw]));
+                ["FeatherDesk.exe", "--settings", "1234", "--settings-install-result", raw]));
     }
 
     [Fact]
@@ -327,7 +327,7 @@ public sealed class DeskBoxUpdaterTests
                     IsTrustedOfficialRelease: true,
                     HasAnyValidAuthenticodeSignature: true,
                     WinTrustStatus: 0,
-                    SignerCommonName: "Tianyu Zhu",
+                    SignerCommonName: "shawnlxuan",
                     RootThumbprint: "D3DD483E2BBF4C05E8AF10F5FA7626CFD3DC3092",
                     FailureReason: string.Empty);
 
@@ -428,7 +428,7 @@ public sealed class DeskBoxUpdaterTests
     {
         string outcome = DeskBox.Updater.Program.GetIncompleteUpdateOutcome(code);
         Assert.Equal("verification-failed", DeskBox.App.SettingsHostLaunch.TryGetInstallResultArgument(
-            ["DeskBox.exe", "--settings", "1234", "--settings-install-result", outcome]));
+            ["FeatherDesk.exe", "--settings", "1234", "--settings-install-result", outcome]));
         Assert.Equal("Settings.Update.InstallVerificationFailedBody",
             DeskBox.Views.SettingsWindow.ResolveUpdateInstallResultDialog(outcome).BodyKey);
     }
@@ -463,7 +463,7 @@ public sealed class DeskBoxUpdaterTests
             "--pid", "4242",
             "--installer", @"C:\Temp\DeskBoxSetup.exe",
             "--sha256", "ABCDEF",
-            "--app", @"C:\Apps\DeskBox\DeskBox.exe",
+            "--app", @"C:\Apps\DeskBox\FeatherDesk.exe",
             "--install-dir", @"C:\Apps\DeskBox",
             "--installer-lang", "chinesesimplified",
             "--silent",
@@ -474,7 +474,7 @@ public sealed class DeskBoxUpdaterTests
         Assert.Equal(4242, parsed.ParentProcessId);
         Assert.Equal(@"C:\Temp\DeskBoxSetup.exe", parsed.InstallerPath);
         Assert.Equal("ABCDEF", parsed.ExpectedSha256);
-        Assert.Equal(@"C:\Apps\DeskBox\DeskBox.exe", parsed.AppPath);
+        Assert.Equal(@"C:\Apps\DeskBox\FeatherDesk.exe", parsed.AppPath);
         Assert.Equal(@"C:\Apps\DeskBox", parsed.InstallDirectory);
         Assert.Equal("chinesesimplified", parsed.InstallerLanguage);
         Assert.True(parsed.Silent);

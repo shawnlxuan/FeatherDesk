@@ -168,7 +168,7 @@ public sealed class QuickLookPreviewService
     private static void LogIntegrityMismatchMessage()
     {
         App.Log("[QuickLook] Integrity mismatch detected: QuickLook is running as administrator " +
-                "but DeskBox is not. Windows blocks pipe access between different integrity levels. " +
+                "but FeatherDesk is not. Windows blocks pipe access between different integrity levels. " +
                 "To fix: run QuickLook as a normal user (not as administrator).");
     }
 

@@ -870,7 +870,7 @@ public sealed class CustomWidgetSystemMetricsSource
                 ["powershell"] = "PowerShell",
                 ["explorer"] = "Explorer",
                 ["qq"] = "QQ",
-                ["deskbox"] = "DeskBox"
+                ["deskbox"] = "FeatherDesk"
             },
             StringComparer.OrdinalIgnoreCase);
 

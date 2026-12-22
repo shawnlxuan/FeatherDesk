@@ -386,8 +386,8 @@ public sealed record CustomWidgetCatalogSyncResult(
 /// </summary>
 public sealed partial class CustomWidgetRemoteCatalogService
 {
-    public const string PrimaryCatalogUrl = "https://deskbox.fun/widgets/catalog.v1.json";
-    public const string MirrorCatalogUrl = "https://raw.githubusercontent.com/Tianyu199509/DeskBox/main/catalog/widgets.v1.json";
+    public const string PrimaryCatalogUrl = "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/main/catalog/widgets.v1.json";
+    public const string MirrorCatalogUrl = "https://raw.githubusercontent.com/shawnlxuan/FeatherDesk/refs/heads/main/catalog/widgets.v1.json";
     public const int SupportedCatalogSchemaVersion = 2;
 
     private static readonly TimeSpan RefreshMinInterval = TimeSpan.FromMinutes(30);
@@ -480,7 +480,7 @@ public sealed partial class CustomWidgetRemoteCatalogService
         {
             Timeout = RequestTimeout
         };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DeskBox", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("FeatherDesk", "1.0"));
         return client;
     }
 

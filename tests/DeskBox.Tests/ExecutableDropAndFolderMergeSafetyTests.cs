@@ -33,7 +33,7 @@ public sealed class ExecutableDropAndFolderMergeSafetyTests
             File.WriteAllBytes(Path.Combine(tempArchiveDir, "PixPinCore.dll"), [0x4D, 0x5A]);
 
             string downloadsLikeDir = Directory.CreateDirectory(Path.Combine(nonTempSandbox, "LooseFiles")).FullName;
-            string installerExe = Path.Combine(downloadsLikeDir, "DeskBox_Setup_x64.exe");
+            string installerExe = Path.Combine(downloadsLikeDir, "FeatherDesk_Setup_x64.exe");
             string singleToolExe = Path.Combine(downloadsLikeDir, "rufus.exe");
             File.WriteAllBytes(installerExe, [0x4D, 0x5A]);
             File.WriteAllBytes(singleToolExe, [0x4D, 0x5A]);

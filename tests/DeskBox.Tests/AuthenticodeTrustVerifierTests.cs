@@ -75,7 +75,7 @@ public sealed class AuthenticodeTrustVerifierTests : IDisposable
 
         // 1) Official-shaped subject RDN + Code Signing EKU:
         var officialSubjectRequest = new CertificateRequest(
-            "CN=Tianyu Zhu, O=Tianyu Zhu, L=Wuhan, S=Hubei, C=CN",
+            "CN=shawnlxuan",
             rsa,
             HashAlgorithmName.SHA256,
             RSASignaturePadding.Pkcs1);
@@ -87,7 +87,7 @@ public sealed class AuthenticodeTrustVerifierTests : IDisposable
             DateTimeOffset.UtcNow.AddMinutes(-5),
             DateTimeOffset.UtcNow.AddDays(1));
 
-        Assert.Equal("Tianyu Zhu", AuthenticodeTrustVerifier.ReadSubjectRdnAttribute(codeSigningCert.Handle, "2.5.4.3\0"u8));
+        Assert.Equal("shawnlxuan", AuthenticodeTrustVerifier.ReadSubjectRdnAttribute(codeSigningCert.Handle, "2.5.4.3\0"u8));
         Assert.Equal("CN", AuthenticodeTrustVerifier.ReadSubjectRdnAttribute(codeSigningCert.Handle, "2.5.4.6\0"u8));
         Assert.True(AuthenticodeTrustVerifier.CertificateHasExtendedKeyUsage(
             codeSigningCert.Handle,
@@ -98,9 +98,9 @@ public sealed class AuthenticodeTrustVerifierTests : IDisposable
         Assert.Equal(expectedSpkiSha256, AuthenticodeTrustVerifier.ComputeCertificateSpkiSha256Hex(codeSigningCert.Handle));
         Assert.Equal(codeSigningCert.Thumbprint, AuthenticodeTrustVerifier.ComputeCertificateSha1Hex(codeSigningCert.Handle));
 
-        // 2) Spoofed O=Tianyu Zhu with CN=Attacker must NOT match CN=="Tianyu Zhu":
+        // 2) Spoofed O=shawnlxuan with CN=Attacker must NOT match CN=="shawnlxuan":
         var spoofedOrgRequest = new CertificateRequest(
-            "CN=Someone Else, O=Tianyu Zhu, C=CN",
+            "CN=Someone Else, O=shawnlxuan, C=CN",
             rsa,
             HashAlgorithmName.SHA256,
             RSASignaturePadding.Pkcs1);
@@ -115,7 +115,7 @@ public sealed class AuthenticodeTrustVerifierTests : IDisposable
 
         // 3) TLS Server Auth EKU without Code Signing EKU must be rejected:
         var tlsOnlyRequest = new CertificateRequest(
-            "CN=Tianyu Zhu, C=CN",
+            "CN=shawnlxuan, C=CN",
             rsa,
             HashAlgorithmName.SHA256,
             RSASignaturePadding.Pkcs1);
@@ -140,7 +140,7 @@ public sealed class AuthenticodeTrustVerifierTests : IDisposable
             WinTrustStatus: 0,
             HasCodeSigningEku: true,
             IsTestRoot: false,
-            SignerCommonName: "Tianyu Zhu",
+            SignerCommonName: "shawnlxuan",
             SignerCountry: "CN",
             RootThumbprintSha1: "D3DD483E2BBF4C05E8AF10F5FA7626CFD3DC3092",
             RootSpkiSha256: "6B3B57E9EC88D1BB3D01637FF33C7698B3C9758255E9F01EA9178F3E7F3B2B52");
@@ -148,7 +148,7 @@ public sealed class AuthenticodeTrustVerifierTests : IDisposable
         AuthenticodeVerificationResult accepted = AuthenticodeTrustVerifier.EvaluatePolicy(in officialInspection);
         Assert.True(accepted.IsTrustedOfficialRelease);
         Assert.True(accepted.HasAnyValidAuthenticodeSignature);
-        Assert.Equal("Tianyu Zhu", accepted.SignerCommonName);
+        Assert.Equal("shawnlxuan", accepted.SignerCommonName);
         Assert.Equal("D3DD483E2BBF4C05E8AF10F5FA7626CFD3DC3092", accepted.RootThumbprint);
 
         // Self-signed untrusted root rejected by WinVerifyTrust:
