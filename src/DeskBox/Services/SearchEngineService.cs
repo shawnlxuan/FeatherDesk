@@ -2421,6 +2421,7 @@ public sealed class SearchEngineService : IDisposable
         "Interaction" or "InteractionWindowSettings" or "CapsuleMode" or "CapsuleOverridesSettings" =>
             SettingsPrefix + "Section.Interaction",
         "WidgetGroups" => SettingsPrefix + "Section.WidgetGroups",
+        "Workspace" => SettingsPrefix + "Nav.Workspace",
         "Displays" => SettingsPrefix + "Displays.Title",
         "AppearanceDetail" or "DesktopOrganizationSettings" or "FileStorageSettings" or "FileMenuSettings" or "FileDisplaySettings" or "ManagedStorage" =>
             SettingsPrefix + "Appearance.DetailTitle",

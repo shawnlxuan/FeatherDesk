@@ -103,6 +103,7 @@ public sealed partial class SettingsWindow : Window
             ["Appearance"] = new("Appearance", "Settings.Section.Appearance", null, "Appearance"),
             ["Interaction"] = new("Interaction", "Settings.Section.Interaction", null, "Interaction"),
             ["WidgetGroups"] = new("WidgetGroups", "Settings.Section.WidgetGroups", "Interaction", "Interaction"),
+            ["Workspace"] = new("Workspace", "Settings.Nav.Workspace", null, "Workspace"),
             ["Displays"] = new("Displays", "Settings.Displays.Title", "Interaction", "Interaction"),
             ["AppearanceDetail"] = new("AppearanceDetail", "Settings.Appearance.DetailTitle", null, "AppearanceDetail"),
             ["FileStackSettings"] = new("FileStackSettings", "Settings.FileStacks.PageTitle", "AppearanceDetail", "AppearanceDetail"),

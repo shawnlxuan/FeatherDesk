@@ -9,7 +9,7 @@ using DeskBox.Models;
 /// migration progress rides pushed events back into the caller's IProgress.
 /// The synchronous query members block on the pipe round-trip (rare paths).
 /// </summary>
-public sealed class RemoteSettingsWidgetActions : ISettingsWidgetActions
+public sealed class RemoteSettingsWidgetActions : ISettingsWidgetActions, IWorkspaceSettingsActions
 {
     private readonly SettingsIpcClient _client;
 
@@ -737,6 +737,18 @@ public sealed class RemoteSettingsWidgetActions : ISettingsWidgetActions
         }
 
         return ok;
+    }
+
+    async Task<WorkspaceReply> IWorkspaceSettingsActions.ExecuteWorkspaceAsync(WorkspaceRequest request)
+    {
+        var (ok, payload, error) = await _client.RequestAsync(SettingsIpcMethods.WidgetWorkspace,
+            SettingsIpcPayload.Encode(request, WorkspaceJson.Default.WorkspaceRequest));
+        if (!ok) throw new InvalidOperationException(error ?? "Workspace unavailable");
+        var reply = SettingsIpcPayload.Decode(payload, WorkspaceJson.Default.WorkspaceReply)
+            ?? throw new InvalidOperationException("Missing workspace response");
+        if (!string.IsNullOrEmpty(reply.LayoutJson))
+            _ = _settingsService.ApplyExternalLayout(reply.LayoutJson);
+        return reply with { LayoutJson = null };
     }
 
     public async Task<int> RecalibrateDisplayLayoutAsync()

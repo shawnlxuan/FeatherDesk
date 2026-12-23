@@ -10,7 +10,7 @@ using DeskBox.Models;
 /// inside the main process. The manager may be null in headless hosts; every
 /// member degrades exactly like the previous inline null checks.
 /// </summary>
-public sealed class InProcessSettingsWidgetActions : ISettingsWidgetActions
+public sealed class InProcessSettingsWidgetActions : ISettingsWidgetActions, IWorkspaceSettingsActions
 {
     private readonly WidgetManager? _widgetManager;
     private readonly SettingsService _settingsService;
@@ -616,6 +616,13 @@ public sealed class InProcessSettingsWidgetActions : ISettingsWidgetActions
         _widgetManager is { } manager
             ? DeskBox.Platform.UiDispatch.RunAsync(() => manager.UndoMoveAllWidgetSurfacesAsync(token))
             : Task.FromResult(false);
+
+    internal Func<WorkspaceRequest, Task<WorkspaceReply>>? WorkspaceHandler { get; init; }
+
+    Task<WorkspaceReply> IWorkspaceSettingsActions.ExecuteWorkspaceAsync(WorkspaceRequest request) =>
+        WorkspaceHandler is { } handler
+            ? DeskBox.Platform.UiDispatch.RunAsync(() => handler(request))
+            : throw new InvalidOperationException("Workspace unavailable");
 
     public Task<int> RecalibrateDisplayLayoutAsync() =>
         _widgetManager is { } manager

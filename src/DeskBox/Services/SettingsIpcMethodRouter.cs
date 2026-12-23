@@ -813,6 +813,18 @@ public sealed class SettingsIpcMethodRouter
                 bool undone = await _widget.UndoMoveAllWidgetSurfacesAsync(undoToken);
                 return (undone, undone ? SerializeLayout(_settings) : null, null);
 
+            case SettingsIpcMethods.WidgetWorkspace:
+            {
+                if (_widget is not IWorkspaceSettingsActions workspace) return unavailable(method);
+                var request = SettingsIpcPayload.Decode(payload, WorkspaceJson.Default.WorkspaceRequest);
+                if (request is null) return (false, null, "missing workspace request");
+                var reply = await workspace.ExecuteWorkspaceAsync(request);
+                if (request.Operation is not (WorkspaceOperation.RefreshFiles or WorkspaceOperation.AssignCategory
+                    or WorkspaceOperation.CreateCategory))
+                    reply = reply with { LayoutJson = SerializeLayout(_settings) };
+                return (true, SettingsIpcPayload.Encode(reply, WorkspaceJson.Default.WorkspaceReply), null);
+            }
+
             case SettingsIpcMethods.WidgetRecalibrateDisplayLayout:
                 if (_widget is null) return unavailable(method);
                 int recalibrated = await _widget.RecalibrateDisplayLayoutAsync();

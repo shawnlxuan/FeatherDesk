@@ -305,6 +305,17 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem
+                    Tag="Workspace"
+                    svc:Localized.Key="Settings.Nav.Workspace">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Style="{StaticResource SettingsNavImageIconStyle}">
+                            <ImageIcon.Source>
+                                <media:SvgImageSource UriSource="ms-appx:///Assets/SettingsNavIcons/workspace.svg" />
+                            </ImageIcon.Source>
+                        </ImageIcon>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
                     x:Name="FileWidgetNavItem"
                     Tag="AppearanceDetail"
                     svc:Localized.Key="Settings.Nav.FileWidget">
@@ -639,6 +650,9 @@
                             QuickAccessToggled="AppearanceDetailSection_QuickAccessToggled"
                             DesktopShortcutToggled="AppearanceDetailSection_DesktopShortcutToggled"
                             ManageOrphanFoldersRequested="ManageOrphanFoldersButton_Click" />
+                    </DataTemplate>
+                    <DataTemplate x:Key="WorkspaceSectionTemplate" x:DataType="viewModels:SettingsViewModel">
+                        <sections:WorkspaceSettingsSection x:Name="WorkspaceSection" Visibility="Collapsed" />
                     </DataTemplate>
                     <DataTemplate x:Key="DisplaysSectionTemplate" x:DataType="viewModels:SettingsViewModel">
                         <sections:DisplaySettingsSection x:Name="DisplaysSection" Visibility="Collapsed" />

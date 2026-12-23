@@ -159,6 +159,7 @@ public static class SettingsIpcMethods
     public const string WidgetMoveAll = "widget.move-all";
     public const string WidgetMoveAllUndo = "widget.move-all-undo";
     public const string WidgetApplyScreenBinding = "widget.apply-screen-binding";
+    public const string WidgetWorkspace = "widget.workspace";
     public const string WidgetRecalibrateDisplayLayout = "widget.recalibrate-display-layout";
     // (widget.folder-watcher-health removed in deep review R18, A-#27: the
     // host never sent it — runtime-health diagnostics ride the app facade,

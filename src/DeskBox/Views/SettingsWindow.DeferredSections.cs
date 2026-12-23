@@ -25,6 +25,10 @@ public sealed partial class SettingsWindow
             _ = ViewModel.RefreshQuickAccessStateAsync();
             _ = RefreshOrphanFoldersSummaryAsync();
         }
+        if (_currentSettingsSection == "Workspace" &&
+            _settingsSectionElements.TryGetValue("Workspace", out var workspace) &&
+            workspace is WorkspaceSettingsSection page)
+            page.Refresh();
         if (_currentSettingsSection == "Interaction")
         {
             SyncCapsuleModeEntryCard();
@@ -183,6 +187,9 @@ public sealed partial class SettingsWindow
                 break;
             case AiSettingsSection aiSettings:
                 aiSettings.Configure(_widgetActions, _hWnd, _localizationService);
+                break;
+            case WorkspaceSettingsSection workspace:
+                workspace.Configure(_widgetActions, _settingsService, _localizationService);
                 break;
             case DisplaySettingsSection displaySettings:
                 displaySettings.Configure(_widgetActions, _appActions);

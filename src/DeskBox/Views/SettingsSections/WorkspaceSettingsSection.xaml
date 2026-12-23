@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="DeskBox.Views.SettingsSections.WorkspaceSettingsSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:DeskBox.Controls"
+    xmlns:svc="using:DeskBox.Services"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Styles/SettingsOverviewResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="WorkspaceFileTemplate" x:DataType="svc:WorkspaceFile">
+                <TextBlock Text="{x:Bind Label}" ToolTipService.ToolTip="{x:Bind Path}"
+                           TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Style="{StaticResource SectionPanelStyle}">
+        <InfoBar x:Name="WorkspaceError" Severity="Error" IsOpen="False" />
+        <toolkit:SettingsCard x:Name="DesktopCard" HorizontalContentAlignment="Right"
+                              svc:Localized.HeaderKey="Settings.Workspace.Desktop">
+            <toolkit:SettingsCard.HeaderIcon>
+                <FontIcon Glyph="&#xE770;" />
+            </toolkit:SettingsCard.HeaderIcon>
+            <ToggleSwitch x:Name="EnabledSwitch" IsEnabled="False"
+                          svc:Localized.AutomationNameKey="Settings.Workspace.Desktop" />
+        </toolkit:SettingsCard>
+        <Border Style="{StaticResource SettingsGroupStyle}" Padding="18,10,18,16">
+            <StackPanel x:Name="DesktopOptionsPanel" Spacing="8">
+                <StackPanel x:Name="Options" Spacing="4">
+                    <CheckBox x:Name="IncludeShared" />
+                    <CheckBox x:Name="AutoSort" />
+                    <CheckBox x:Name="HideIcons" />
+                </StackPanel>
+                <TextBlock x:Name="FileNotice" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <controls:WrapFlowPanel HorizontalSpacing="8" VerticalSpacing="8">
+                    <Button x:Name="ApplyDesktop" Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Name="ShowWidget" Visibility="Collapsed" />
+                </controls:WrapFlowPanel>
+                <TextBlock x:Name="DesktopStatus" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </Border>
+        <toolkit:SettingsExpander x:Name="Categories" HorizontalContentAlignment="Stretch"
+                                  svc:Localized.HeaderKey="Settings.Workspace.Categories">
+            <toolkit:SettingsExpander.HeaderIcon>
+                <FontIcon Glyph="&#xE8EC;" />
+            </toolkit:SettingsExpander.HeaderIcon>
+            <toolkit:SettingsExpander.Items>
+                <toolkit:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                    <StackPanel Spacing="10">
+                        <StackPanel x:Name="CategoryPanel" Spacing="10" />
+                        <TextBlock x:Name="CategoryStatus" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+            </toolkit:SettingsExpander.Items>
+        </toolkit:SettingsExpander>
+        <toolkit:SettingsExpander x:Name="Layouts" HorizontalContentAlignment="Stretch"
+                                  svc:Localized.HeaderKey="Settings.Workspace.Layout">
+            <toolkit:SettingsExpander.HeaderIcon>
+                <FontIcon Glyph="&#xE8A9;" />
+            </toolkit:SettingsExpander.HeaderIcon>
+            <toolkit:SettingsExpander.Items>
+                <toolkit:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                    <StackPanel Spacing="10">
+                        <StackPanel x:Name="LayoutPanel" Spacing="10" />
+                        <TextBlock x:Name="LayoutStatus" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+            </toolkit:SettingsExpander.Items>
+        </toolkit:SettingsExpander>
+    </StackPanel>
+</UserControl>

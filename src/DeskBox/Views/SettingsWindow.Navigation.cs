@@ -1169,6 +1169,10 @@ public sealed partial class SettingsWindow
             _ = ViewModel.RefreshQuickAccessStateAsync();
             _ = RefreshOrphanFoldersSummaryAsync();
         }
+        if (sectionTag == "Workspace" && _settingsSectionElements[sectionTag] is WorkspaceSettingsSection workspace)
+        {
+            workspace.Refresh();
+        }
         if (sectionTag == "Displays")
         {
             DisplaysSection.Refresh();

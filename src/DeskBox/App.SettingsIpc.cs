@@ -63,7 +63,8 @@ public partial class App
                 applyTodoEnabled: enabled =>
                     (_todoSettings ?? throw new InvalidOperationException(
                         "Todo settings are not initialized.")).SetEnabledAsync(enabled),
-                openCustomWidgetStudio: (widgetId, initialIdea) => ShowCustomWidgetStudio(widgetId, initialIdea)),
+                openCustomWidgetStudio: (widgetId, initialIdea) => ShowCustomWidgetStudio(widgetId, initialIdea))
+            { WorkspaceHandler = ExecuteWorkspaceAsync },
             new InProcessSettingsAppActions(this, LocalizationService),
             pushEvent: (method, payload) =>
                 _settingsIpcServer?.SendEventAsync(method, payload) ?? Task.CompletedTask,

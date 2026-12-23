@@ -18,6 +18,75 @@ public sealed class LayoutWriteSyncTests : IDisposable
         Directory.CreateDirectory(_tempRoot);
     }
 
+    [Fact]
+    public async Task WorkspaceRouteRoundTripsDesktopLayoutAndSelectionThroughSettingsHost()
+    {
+        var main = new SettingsService(Path.Combine(_tempRoot, "main"));
+        var mirror = new SettingsService(Path.Combine(_tempRoot, "host"));
+        await main.LoadAsync();
+        await mirror.LoadAsync();
+        var state = new WorkspacePreferences();
+        Guid key = Guid.NewGuid();
+        var actions = new InProcessSettingsWidgetActions(null, main, null, null, new LocalizationService(main))
+        {
+            WorkspaceHandler = request =>
+            {
+                if (request.Desktop is { } desktop)
+                    state = state with { Takeover = desktop.Enabled, HideIcons = desktop.HideIcons };
+                if (request.Layout is { } layout)
+                {
+                    state = layout.Apply(state);
+                    main.Settings.WidgetLayout.WidgetDisplayScalingMode = SettingsService.WidgetDisplayScalingAdaptive;
+                }
+                if (request.Operation == WorkspaceOperation.AssignCategory)
+                {
+                    Assert.Equal("inbox", request.Category);
+                    Assert.Equal(key, Assert.Single(request.Items!));
+                }
+                return Task.FromResult(new WorkspaceReply(state, true, false,
+                    request.IncludeCategories ? [new(key, "sample", "sample.lnk")] : null,
+                    request.IncludeCategories ? [new("inbox", "Inbox")] : null));
+            }
+        };
+        var router = new SettingsIpcMethodRouter(main, null, null, widget: actions);
+        var pipe = "feather-workspace-" + Guid.NewGuid().ToString("N");
+        await using var server = SettingsIpcServer.Start(pipe, router.DispatchAsync);
+        await using var client = await SettingsIpcClient.ConnectAsync(pipe, TimeSpan.FromMilliseconds(200), attempts: 25);
+        IWorkspaceSettingsActions remote = new RemoteSettingsWidgetActions(client, mirror);
+        var desktop = await remote.ExecuteWorkspaceAsync(new(WorkspaceOperation.ApplyDesktop,
+            Desktop: new(true, false, true, true)));
+        Assert.True(desktop.State.Takeover);
+        Assert.False(desktop.State.HideIcons);
+        Assert.Null(desktop.Files);
+        var layout = await remote.ExecuteWorkspaceAsync(new(WorkspaceOperation.ApplyLayout,
+            Layout: new(70, 135, 12, true)));
+        Assert.Equal(12, layout.State.Gap);
+        Assert.Equal(SettingsService.WidgetDisplayScalingAdaptive, mirror.Settings.WidgetLayout.WidgetDisplayScalingMode);
+        var page = await remote.ExecuteWorkspaceAsync(new(WorkspaceOperation.Read, IncludeCategories: true));
+        Assert.Equal(key, Assert.Single(page.Files!).Key);
+        Assert.Equal("inbox", Assert.Single(page.Tags!).Id);
+        await remote.ExecuteWorkspaceAsync(new(WorkspaceOperation.AssignCategory, Category: "inbox", Items: [key]));
+        Assert.False(mirror.HasPendingSave);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new LayoutOptions(101, 120, 8, false).Apply(state));
+    }
+
+    [Fact]
+    public async Task WorkspaceTrayShortcutAndSearchEntriesAreAvailable()
+    {
+        var localization = new LocalizationService(new SettingsService(_tempRoot));
+        bool opened = false;
+        static Task Ignore() => Task.CompletedTask;
+        var menu = App.BuildTrayMenuEntriesCore(localization, true, false, null, Ignore, _ => Ignore(),
+            Ignore, Ignore, Ignore, Ignore, Ignore, Ignore,
+            onWorkspace: () => { opened = true; return Task.CompletedTask; });
+        var shortcut = Assert.Single(menu, entry => entry.Text == localization.T("Tray.FeatherWorkspace"));
+        Assert.True(shortcut.IsEnabled);
+        await shortcut.Action!();
+        Assert.True(opened);
+        Assert.Equal(3, SettingsSearchCatalog.Entries.Count(entry => entry.SectionTag == "Workspace"));
+        Assert.Null(typeof(App).Assembly.GetType("DeskBox.Views.FeatherWorkspaceWindow"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

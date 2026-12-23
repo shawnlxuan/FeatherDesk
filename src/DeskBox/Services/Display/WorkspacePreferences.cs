@@ -62,5 +62,7 @@ internal sealed record WorkspacePreferences
     }
 }
 
+[JsonSerializable(typeof(WorkspaceRequest))]
+[JsonSerializable(typeof(WorkspaceReply))]
 [JsonSerializable(typeof(WorkspacePreferences))]
 internal sealed partial class WorkspaceJson : JsonSerializerContext { }

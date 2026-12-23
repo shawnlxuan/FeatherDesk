@@ -244,7 +244,7 @@ public partial class App
             () => RunTraySettingsActionAsync(OpenSettingsFromTray),
             () => RunTrayMenuActionAsync(ExitApplication),
             () => RunTraySettingsActionAsync(OpenGlobalSearchFromTray),
-            () => RunTrayMenuActionAsync(OpenFeatherWorkspace));
+            () => RunTraySettingsActionAsync(() => ShowSettings("Workspace")));
     }
 
     internal static IReadOnlyList<NativeTrayMenuEntry> BuildTrayMenuEntriesCore(
