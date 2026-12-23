@@ -1314,7 +1314,7 @@ internal sealed partial class WidgetTopologyLayoutService
 
         if (settings.WidgetLayout.WidgetDisplayScalingMode == SettingsService.WidgetDisplayScalingAdaptive)
         {
-            ApplyAdaptiveWorkspace(profile, realized);
+            ApplyAdaptiveWorkspace(settings, profile, realized);
         }
         else
         {

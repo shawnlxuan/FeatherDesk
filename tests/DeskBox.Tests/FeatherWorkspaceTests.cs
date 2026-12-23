@@ -254,6 +254,107 @@ public sealed class FeatherWorkspaceTests
         Assert.Equal(380, a.Width);
     }
 
+    private static AdaptiveWorkspace.Card[] TwoColumns() =>
+    [
+        Card("weather", 1021, 67, 250, 273),
+        Card("search", 1278, 67, 309, 130),
+        Card("files", 1278, 121, 309, 527) with { FlexibleHeight = true },
+        Card("group", 1021, 348, 250, 300) with { FlexibleHeight = true },
+        Card("notes", 1021, 10, 566, 640) with
+        {
+            Compact = new AdaptiveWorkspace.Capsule(WidgetPositionAnchors.RightTop, null, 52)
+        },
+        Card("desktop", 1278, 654, 312, 289) with { FlexibleHeight = true },
+        Card("games", 1021, 654, 250, 289) with { FlexibleHeight = true }
+    ];
+
+    [Theory]
+    [InlineData(3200, 1904, 2)]
+    [InlineData(2560, 1380, 1.25)]
+    [InlineData(1920, 1032, 1)]
+    [InlineData(1080, 1872, 1.25)]
+    public void WideCapsulePreservesBothColumnsAndBottomRow(int w, int h, double dpi)
+    {
+        var cards = TwoColumns();
+        var b = AdaptiveWorkspace.Arrange(cards, w, h, dpi, AdaptiveWorkspace.Options.Default);
+        Assert.Equal((int)Math.Round(52 * dpi), b["notes"].Height);
+        Assert.True(b["notes"].Bottom <= b["weather"].Y);
+        Assert.Equal(b["weather"].Y, b["search"].Y);
+        Assert.Equal(b["weather"].X, b["group"].X);
+        Assert.Equal(b["games"].X, b["weather"].X);
+        Assert.Equal(b["search"].X, b["files"].X);
+        Assert.Equal(b["desktop"].X, b["search"].X);
+        Assert.Equal(b["games"].Y, b["desktop"].Y);
+        Assert.True(b["files"].Bottom <= b["desktop"].Y);
+        Assert.True(b["files"].Y >= b["search"].Bottom);
+        Assert.InRange(b["notes"].X - b["weather"].X, -1, 1);
+        foreach (var (id, box) in b)
+            Assert.DoesNotContain(b, p => p.Key != id && box.Intersects(p.Value));
+        var expanded = AdaptiveWorkspace.ExpandedBounds(cards[4], b["notes"], w, h, dpi, AdaptiveWorkspace.Options.Default);
+        Assert.True(expanded.Height > b["notes"].Height * 5);
+        if (w == 3200) Assert.Equal(1280, expanded.Height);
+    }
+
+    [Fact]
+    public void ShortScreenMovesOnlyTheOverflowIntoAnAdjacentColumn()
+    {
+        var cards = TwoColumns();
+        var b = AdaptiveWorkspace.Arrange(cards, 1366, 720, 1.5, AdaptiveWorkspace.Options.Default);
+        Assert.Equal(78, b["notes"].Height);
+        Assert.Equal(b["weather"].X, b["group"].X);
+        Assert.Equal(b["search"].X, b["files"].X);
+        Assert.Equal(b["weather"].Y, b["search"].Y);
+        Assert.True(b["notes"].Bottom <= b["weather"].Y);
+        Assert.Equal(b["games"].Right, b["desktop"].Right);
+        Assert.True(b["games"].Right <= b["weather"].X);
+        foreach (var (id, box) in b)
+        {
+            Assert.InRange(box.X, 0, 1366 - box.Width);
+            Assert.InRange(box.Y, 0, 720 - box.Height);
+            Assert.DoesNotContain(b, p => p.Key != id && box.Intersects(p.Value));
+        }
+    }
+
+    [Fact]
+    public void RecalibrationUsesVisibleCapsuleAndRetainsExpandedHeight()
+    {
+        var note = Widget("note", 12);
+        note.WidgetKind = WidgetKind.QuickCapture;
+        note.Height = 640;
+        note.Width = 570;
+        note.IsCollapsed = true;
+        var below = Widget("below", 12);
+        below.PositionMarginY = 100;
+        var settings = new AppSettings { Widgets = [note, below],
+            WidgetDisplayScalingMode = SettingsService.WidgetDisplayScalingAdaptive };
+        settings.WidgetShell.WidgetCollapseBehavior = WidgetCollapseBehaviorNames.Click;
+        settings.WidgetShell.WidgetCompactHeight = 52;
+        var service = new WidgetTopologyLayoutService();
+        var panel = Screen(3200, 1904, 2);
+        service.Activate(settings, panel);
+        for (int i = 0; i < 3; i++)
+        {
+            service.Recalibrate(settings, panel);
+            Assert.Equal(640, note.Height);
+            Assert.Equal(570, note.Width);
+            Assert.Equal(12, below.PositionMarginX);
+            Assert.Equal(100, below.PositionMarginY);
+            Assert.Equal(18, note.CompactPlacement!.PositionMarginY);
+            Assert.True(note.CompactPlacement.Y < below.Y);
+        }
+        var preview = WidgetTopologyLayoutService.PreviewWorkspace(settings, new());
+        Assert.NotNull(preview.Single(c => c.Id == "note").Compact);
+        Assert.Null(preview.Single(c => c.Id == "below").Compact);
+        note.IsCollapsed = false;
+        service.Recalibrate(settings, panel);
+        Assert.True(note.X + note.Width * 2 <= below.X || below.X + below.Width * 2 <= note.X ||
+            note.Y + note.Height * 2 <= below.Y || below.Y + below.Height * 2 <= note.Y);
+        note.IsCollapsed = true;
+        service.Recalibrate(settings, panel);
+        Assert.Equal(12, below.PositionMarginX);
+        Assert.Equal(640, note.Height);
+    }
+
     [Fact]
     public void InvalidWorkspaceReferenceCannotBecomeAnActiveTemplate()
     {

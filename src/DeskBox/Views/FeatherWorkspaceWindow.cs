@@ -137,7 +137,7 @@ internal sealed partial class FeatherWorkspaceWindow : Window
         _page.Children.Add(screens);
         var _canvas = new Canvas { Width = 600, Height = 300, Background = new SolidColorBrush(Colors.Transparent) };
         _page.Children.Add(new Viewbox { Child = _canvas, Stretch = Stretch.Uniform, MaxHeight = 300 });
-        Note(L("单屏预览包含整组展开的卡片，不会移动当前窗口。", "Single-display preview with cards expanded. Live windows stay in place."));
+        Note(L("单屏预览按当前收起状态排列。组合栏由系统单独排列。", "Preview uses current collapsed states. Docked capsules are arranged separately."));
         var remember = Toggle(L("优先使用各屏幕后来手动调整的布局", "Prefer newer manual edits on each display"), state.RememberEdits);
         var limits = new Grid { ColumnSpacing = 10 };
         _page.Children.Add(limits);
@@ -163,9 +163,9 @@ internal sealed partial class FeatherWorkspaceWindow : Window
         {
             if (screens.SelectedIndex < 0) return;
             var frame = frames[screens.SelectedIndex];
-            var source = live.Select(pair => new AdaptiveWorkspace.Card(pair.Key,
-                state.UseBaseline ? state.Baseline.GetValueOrDefault(pair.Key) ?? pair.Value : pair.Value)).ToArray();
-            var positions = AdaptiveWorkspace.Arrange(source, frame.w, frame.h, frame.dpi, Draft().Options);
+            var draft = Draft();
+            var source = WidgetTopologyLayoutService.PreviewWorkspace(Settings, draft);
+            var positions = AdaptiveWorkspace.Arrange(source, frame.w, frame.h, frame.dpi, draft.Options);
             _canvas.Children.Clear();
             double k = Math.Min(596d / frame.w, 296d / frame.h);
             double left = (600 - frame.w * k) / 2, top = (300 - frame.h * k) / 2;
@@ -194,6 +194,8 @@ internal sealed partial class FeatherWorkspaceWindow : Window
         }
         screens.SelectionChanged += (_, _) => Preview();
         foreach (var number in new[] { lower, upper, gap }) number.ValueChanged += (_, _) => Preview();
+        remember.Checked += (_, _) => Preview();
+        remember.Unchecked += (_, _) => Preview();
         screens.SelectedIndex = 0;
         ActionButton(L("应用智能自适应", "Apply adaptive layout"), () => Manager.ApplyWorkspaceLayoutAsync(Draft()));
         ActionButton(L("将当前布局设为基准", "Save current layout as baseline"), () =>
